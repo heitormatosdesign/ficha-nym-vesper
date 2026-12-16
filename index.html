@@ -150,6 +150,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
   <div class="mhp" id="mhp" aria-label="Pontos de vida"><button class="dmg" data-hp="-1" aria-label="Menos 1 PV">−</button><span class="mv2"><b id="mhpV"></b><small id="mhpM"></small><span class="mbar2"><i id="mhpBar"></i></span></span><button class="heal" data-hp="1" aria-label="Mais 1 PV">+</button></div>
     <button class="save" id="save" type="button" title="Sincronização"><i></i><span id="st">Carregando</span></button>
+  <button id="pdfB" class="pdfb" title="Baixar PDF para imprimir" aria-label="Baixar PDF">PDF</button>
   <button id="undo" title="Desfazer a última alteração" aria-label="Desfazer">↶<span class="ut"> Desfazer</span></button>
  </div>
 </nav>
@@ -549,6 +550,7 @@ tr:last-child td{border-bottom:0}
 @media(max-width:700px){.ng{grid-template-columns:1fr}.ent .eh{grid-template-columns:minmax(0,1fr) 44px}.ent .eh input[type=date]{grid-column:1/-1;grid-row:2}}
 </style>
 <section class="pane" id="p-notas" role="tabpanel" aria-labelledby="t-notas" hidden>
+ <div class="biobar"><div><h2 style="margin:0">Memórias do Nym</h2><p class="lbl" style="margin:4px 0 0">Gera um PDF caprichado, como um livreto: a autobiografia em primeira pessoa e tudo o que está nas Notas.</p></div><button id="bioB" class="lvup">Abrir autobiografia em PDF</button></div>
  <nav class="subnav" aria-label="Partes das notas"><a href="#notas-tracos">Quem é Nym</a><a href="#notas-historia">História do Nym</a><a href="#notas-diario">Diário da campanha</a><a href="#notas-pessoas">Pessoas e lugares</a></nav>
 
  <div class="sec" id="notas-tracos">
@@ -566,6 +568,7 @@ tr:last-child td{border-bottom:0}
  <div class="sec" id="notas-historia">
   <div class="sh"><h2>História do Nym</h2><span class="lbl">De onde veio, o que viveu e por que está na aventura.</span></div>
   <div class="ng">
+   <label class="nc w"><h3>Autobiografia, na voz do Nym</h3><p class="hint">Texto em primeira pessoa que abre o PDF de memórias. Comece um capítulo com "## " seguido do título.</p><textarea id="f-auto" data-k="n.auto" style="min-height:260px"></textarea></label>
    <label class="nc w"><h3>Antes da campanha</h3><textarea id="f-hist" data-k="n.hist" placeholder="Origem, a reclusão, o que o fez voltar ao mundo…"></textarea></label>
    <label class="nc"><h3>Objetivos</h3><p class="hint">O que Nym quer conseguir.</p><textarea id="f-obj" data-k="n.obj"></textarea></label>
    <label class="nc"><h3>Segredos e mistérios</h3><p class="hint">O que ninguém do grupo sabe, ou o que Nym ainda não entende.</p><textarea id="f-seg" data-k="n.seg"></textarea></label>
@@ -585,6 +588,7 @@ tr:last-child td{border-bottom:0}
 </main>
 <footer class="wrap" id="bk" hidden style="padding-block:0 60px;gap:8px;flex-wrap:wrap;align-items:center">
  <span class="lbl" style="flex:1 1 260px" id="bkTxt">A ficha fica salva neste navegador. Ative a sincronização para ter os mesmos dados no celular e no computador.</span>
+ <button id="bkPdf" style="border-color:var(--sv)">Baixar PDF para imprimir</button>
  <button id="bkSync" style="border-color:var(--sv)">Sincronização</button>
  <button id="bkOut">Baixar backup</button>
  <input id="bkIn" type="file" accept=".json,application/json" hidden aria-label="Arquivo de backup"><button type="button" id="bkInB">Carregar backup</button>
@@ -723,6 +727,94 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #tip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 24px));background:#2a2136;border:1px solid var(--sv);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.45;box-shadow:0 14px 40px #000b;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 #tip.on{opacity:1;transform:none}
 #tip b{display:block;font:600 13px Inter,sans-serif;color:var(--sv);margin-bottom:2px}
+.pdfb{padding:0 12px;font-size:13px;font-weight:600;letter-spacing:.02em}
+@media(max-width:700px){.pdfb{display:none}}
+#pr{display:none}
+@page{size:A4;margin:11mm 11mm 12mm}
+@media print{
+ :root,:root[data-theme]{color-scheme:light!important;background:#fff!important}
+ html,body{background:#fff!important;color:#1d1724!important;padding:0!important}
+ body>*:not(#pr){display:none!important}
+ #pr{display:block!important;font:9.6pt/1.4 Inter,Arial,sans-serif;color:#1d1724;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#pr *{box-sizing:border-box}
+#pr h1,#pr h2,#pr h3{font-family:Fondamento,Georgia,serif;font-weight:400;margin:0;color:#2b1d3d}
+#pr .p-pg3{break-before:page}
+#pr .p-hd{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;border-bottom:2px solid #2b1d3d;padding-bottom:8px;margin-bottom:10px}
+#pr .p-hd img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid #6b5390}
+#pr .p-hd h1{font-size:26pt;line-height:1}
+#pr .p-hd .p-sb{font:italic 10.5pt Fondamento,Georgia,serif;color:#5a4a70}
+#pr .p-meta{display:grid;grid-template-columns:repeat(3,auto);gap:2px 14px;font-size:8.5pt;text-align:right}
+#pr .p-meta span{color:#6c6378}#pr .p-meta b{font-weight:600}
+#pr h2{font-size:13pt;border-bottom:1px solid #cfc6db;padding-bottom:2px;margin:10px 0 6px}
+#pr .p-row{display:grid;gap:6px}
+#pr .p-bx{border:1.2px solid #b9aecb;border-radius:7px;padding:5px 6px;text-align:center;break-inside:avoid}
+#pr .p-bx .p-v{font:600 15pt/1.1 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#pr .p-bx .p-l{font-size:7.2pt;color:#6c6378;line-height:1.2}
+#pr .p-blank{display:block;height:20px;border-bottom:1px dashed #9b8fae;margin:2px 6px 0}
+#pr .p-at .p-m{font:600 17pt/1 Inter,Arial,sans-serif}
+#pr .p-at .p-s{font-size:7.5pt;color:#6c6378}
+#pr .p-at .p-s b{color:#1d1724}
+#pr table{width:100%;border-collapse:collapse;font-size:8.6pt}
+#pr th{text-align:left;font-weight:600;font-size:7.4pt;color:#6c6378;border-bottom:1px solid #cfc6db;padding:3px 4px}
+#pr td{border-bottom:1px solid #ebe6f1;padding:3px 4px;vertical-align:top}
+#pr tr{break-inside:avoid}
+#pr .p-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pr .p-sk{columns:2;column-gap:14px;font-size:8.6pt}
+#pr .p-sk div{display:flex;gap:6px;break-inside:avoid;padding:1px 0;border-bottom:1px dotted #e2dbea}
+#pr .p-sk i{width:8px;height:8px;border-radius:50%;border:1.2px solid #6b5390;margin-top:3px;flex:none}
+#pr .p-sk i.p-on{background:#6b5390}
+#pr .p-sk b{margin-left:auto;font-variant-numeric:tabular-nums}
+#pr .p-ck{display:inline-block;width:11px;height:11px;border:1.3px solid #6b5390;border-radius:50%;margin-right:3px;vertical-align:middle}
+#pr .p-ck.p-sq{border-radius:2px}
+#pr .p-res{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:8.8pt}
+#pr .p-res span:nth-child(odd){color:#4a3d5c;font-weight:600}
+#pr .p-ft{font-size:8.5pt}
+#pr .p-ft p{margin:0 0 4px;break-inside:avoid}
+#pr .p-ft b{color:#2b1d3d}
+#pr .p-sp{break-inside:avoid;border:1px solid #d9d0e5;border-radius:7px;padding:5px 8px;margin-bottom:5px;font-size:8.5pt}
+#pr .p-sp h3{font-size:11.5pt;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#pr .p-sp h3 small{font:600 7.4pt Inter,Arial,sans-serif;color:#6c6378}
+#pr .p-sp .p-mt{color:#5a4a70;font-size:7.8pt;margin:1px 0 2px}
+#pr .p-sp p{margin:0}
+#pr .p-spg{columns:2;column-gap:10px}
+#pr .p-nt{white-space:pre-wrap;font-size:8.8pt;margin:0 0 6px;break-inside:avoid-page}
+#pr .p-nt.p-e{color:#9b8fae}
+#pr h3.p-sm{font-size:11pt;margin:8px 0 2px}
+#pr .p-np{break-inside:avoid;margin-bottom:5px;font-size:8.6pt}
+#pr .p-eq{columns:2;column-gap:12px;font-size:8.6pt}
+#pr .p-eq div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #e2dbea;padding:1.5px 0;break-inside:avoid}
+#pr .p-foot{margin-top:8px;font-size:7pt;color:#9b8fae;text-align:right}
+#pr .p-die{width:14px;height:14px;vertical-align:-3px}
+.biobar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(120deg,#2a1d38,#1b1522);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+@media(max-width:640px){.biobar{grid-template-columns:1fr}.biobar button{width:100%}}
+#pr.bio{padding:0 3mm;font:10.6pt/1.62 Georgia,"Times New Roman",serif;color:#221a2b}
+#pr .b-cover{height:262mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;border:1px solid #cdbfe0;border-radius:4px;outline:4px double #e3d9ef;outline-offset:-12px;padding:20mm}
+#pr .b-cover img{width:62mm;height:62mm;border-radius:50%;object-fit:cover;border:2px solid #6b5390;box-shadow:0 0 0 6px #fff,0 0 0 7px #b9aecb;margin-bottom:12mm}
+#pr .b-cover h1{font:400 40pt/1 Fondamento,Georgia,serif;color:#2b1d3d;margin:0}
+#pr .b-cover .b-sub{font:italic 15pt Fondamento,Georgia,serif;color:#6b5390;margin-top:4mm}
+#pr .b-cover .b-q{font:italic 13pt Georgia,serif;color:#3b2f48;margin-top:16mm;max-width:120mm}
+#pr .b-cover .b-orn{color:#9b8fae;letter-spacing:.6em;margin:8mm 0 0}
+#pr .b-cover .b-id{font:9pt Inter,Arial,sans-serif;color:#6c6378;margin-top:auto;letter-spacing:.02em}
+#pr h2.b-ch{border:0;padding:0;font:400 21pt/1.1 Fondamento,Georgia,serif;color:#2b1d3d;margin:10mm 0 4mm;text-align:center;break-after:avoid}
+#pr h2.b-ch::after{content:"❦";display:block;font-size:11pt;color:#9b8fae;margin-top:2mm}
+#pr .b-part{margin-top:12mm;font:400 12pt Fondamento,Georgia,serif;color:#6b5390;text-align:center;margin-bottom:2mm}
+#pr p.b-p{margin:0 0 3mm;text-align:justify;hyphens:auto;orphans:3;widows:3}
+#pr p.b-p.b-first::first-letter{float:left;font:400 34pt/.9 Fondamento,Georgia,serif;color:#6b5390;padding:1mm 2mm 0 0}
+#pr .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+#pr .b-card{border:1px solid #dcd2e8;border-radius:6px;padding:4mm 5mm;break-inside:avoid;background:#fbf9fd}
+#pr .b-card h3{font:400 13pt Fondamento,Georgia,serif;color:#2b1d3d;margin:0 0 1.5mm}
+#pr .b-card p{margin:0;white-space:pre-wrap;font-size:9.8pt;line-height:1.5}
+#pr .b-wide{grid-column:1/-1}
+#pr .b-pe{break-inside:avoid;border-left:3px solid #b9aecb;padding:1mm 0 1mm 4mm;margin-bottom:4mm}
+#pr .b-pe b{font:400 13pt Fondamento,Georgia,serif;color:#2b1d3d}
+#pr .b-pe i{display:block;font:italic 9pt Inter,Arial,sans-serif;color:#6b5390;margin-bottom:1mm}
+#pr .b-pe span{white-space:pre-wrap;font-size:9.8pt}
+#pr ul.b-m{columns:2;column-gap:8mm;padding-left:5mm;margin:0;font-size:9.8pt}
+#pr ul.b-m li{break-inside:avoid;margin-bottom:2mm}
+#pr ul.b-m li::marker{color:#6b5390}
+#pr .b-end{text-align:center;margin-top:14mm;font:italic 12pt Georgia,serif;color:#3b2f48}
+#pr .b-end small{display:block;font:8pt Inter,Arial,sans-serif;color:#9b8fae;margin-top:6mm;font-style:normal}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -806,6 +898,7 @@ main.wrap{padding-top:32px;padding-bottom:120px}
   <button data-m="evolucao"><b>Evolução</b><span>Subir de nível e escolhas</span></button>
   <button data-m="mapas"><b>Mapas</b><span>Edrath e Nhaldrath</span></button>
   <button data-m="notas"><b>Notas</b><span>Traços, história, diário, pessoas</span></button>
+  <button data-m="pdf"><b>Baixar PDF</b><span>Ficha clara, pronta para imprimir</span></button>
   <button data-m="sync"><b>Sincronização</b><span>Usar a ficha em outros aparelhos</span></button>
  </div>
  <button id="maisX" style="width:100%;margin-top:10px">Fechar</button>
@@ -818,6 +911,7 @@ main.wrap{padding-top:32px;padding-bottom:120px}
  <button id="pkX" style="width:100%;margin-top:12px">Pronto</button>
 </dialog>
 <div id="tip" role="tooltip"></div>
+<div id="pr" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
 <dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
 
@@ -827,7 +921,7 @@ const AT=[['for','Força'],['des','Destreza'],['con','Constituição'],['int','I
 const SK=[['Acrobacia','des'],['Adestrar Animais','sab'],['Arcanismo','int'],['Atletismo','for'],['Atuação','car'],['Enganação','car'],['Furtividade','des'],['História','int'],['Intimidação','car'],['Intuição','sab'],['Investigação','int'],['Medicina','sab'],['Natureza','int'],['Percepção','sab'],['Persuasão','car'],['Prestidigitação','des'],['Religião','int'],['Sobrevivência','sab']];
 const SAVES=['con','car'];
 const ITEMS=[['Besta leve',1],['Virotes',20],['Adagas',2],['Varinha (foco arcano)',1],['Kit de herbalismo',1],['Estojo de pergaminhos',1],['Cobertor de inverno',1],['Roupas comuns',1],['Mochila',1],['Saco de dormir',1],['Kit de refeição',1],['Pederneira',1],['Odre',1],['Corda de cânhamo (15 m)',1],['Tochas',10],['Rações',10]];
-const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,kn:['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'],pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
+const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,kn:['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'],pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:'',auto:''},ses:[],npc:[],log:[]});
 const merge=(d,s)=>{for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))merge(d[k],s[k]);else d[k]=s[k]}return d};
 let S=DEF();
 const LK='nym-vesper-ficha';
@@ -1132,7 +1226,7 @@ function navSync(){const cur=($('.tab[aria-selected=true]')||{}).dataset?.t||'co
   b.classList.toggle('hg',k==='mais'?MORE.some(t=>$('#t-'+t).classList.contains('hg')):$('#t-'+k)?.classList.contains('hg'))});
  $$('.mlist [data-m]').forEach(b=>{b.classList.toggle('hg',!!$('#t-'+b.dataset.m)?.classList.contains('hg'));b.classList.toggle('on',b.dataset.m===cur)})}
 $('#bnav').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='mais'){navSync();try{ms.showModal()}catch(err){ms.setAttribute('open','')}return}$('#t-'+b.dataset.b).click();scrollTo({top:0});navSync()};
-$('.mlist').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ms.close();if(b.dataset.m==='sync'){($('#bkSync')||{click(){}}).click();return}$('#t-'+b.dataset.m).click();scrollTo({top:0});navSync()};
+$('.mlist').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ms.close();if(b.dataset.m==='pdf'){printSheet();return}if(b.dataset.m==='sync'){($('#bkSync')||{click(){}}).click();return}$('#t-'+b.dataset.m).click();scrollTo({top:0});navSync()};
 $('#maisX').onclick=()=>ms.close();
 $('#hqSave').onclick=()=>$('#save').click();$('#hqUndo').onclick=()=>$('#undo').click();
 ms.addEventListener('click',e=>{if(e.target===ms)ms.close()});
@@ -1275,6 +1369,82 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;if(e.target.closest&&e.target.closest('.ab,.die')){clearTimeout(lpT);tipHide()}});
 addEventListener('scroll',tipHide,{passive:true});
 try{if(!localStorage.getItem(LK+'-dica-ab')){setTimeout(()=>{show('Dica','✦','Toque e segure uma sigla sublinhada (PV, CD, CON…) ou um dado para ver o que significa.','info')},1500);localStorage.setItem(LK+'-dica-ab','1')}}catch(e){}
+/* PDF para impressão (fundo claro) */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function printSheet(np){
+ const M=A(),P=num(S.prof),cd=8+P+M.car,atk=P+M.car,fin=P+Math.max(M.for,M.des);
+ const fm=v=>v?(v>0?'+'+v:'−'+Math.abs(v)):'';
+ const rep=t=>t.replaceAll('{atk}',sg(atk)).replaceAll('{cd}',cd).replaceAll('{fin}',sg(fin)).replaceAll('{fm}',fm(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P));
+ const bx=(v,l,extra='')=>`<div class="p-bx"><div class="p-v">${v}</div><div class="p-l">${l}</div>${extra}</div>`;
+ const cks=(n,sq)=>Array.from({length:Math.max(0,n)},()=>`<span class="p-ck${sq?' p-sq':''}"></span>`).join('');
+ const perc=10+M.sab+(S.sk.includes('Percepção')?P:0);
+ const today=new Date().toLocaleDateString('pt-BR');
+ const sl=[1,2,3,4].filter(L=>num(S['s'+L+'max'])>0);
+ const n=S.n||{};
+ const note=(t,v)=>`<h3 class="p-sm">${t}</h3><p class="p-nt${v?'':' p-e'}">${v?esc(v):'—'}</p>`;
+ const pg1=`<section class="p-pg">
+  <div class="p-hd"><img src="${$('.por').src}" alt=""><div><h1>Nym Vesper</h1><div class="p-sb">Feiticeiro da Magia das Sombras · Changeling · Eremita</div></div>
+   <div class="p-meta"><span>Nível</span><span>XP</span><span>Tendência</span><b>${esc(S.nivel)}</b><b>${esc(S.xp)}</b><b>Caótico Neutro</b><span>Jogador</span><span>Espécie</span><span>Antecedente</span><b>Heitor</b><b>Changeling</b><b>Eremita</b></div></div>
+  <div class="p-row" style="grid-template-columns:repeat(5,1fr);margin-bottom:6px">
+   ${bx(esc(S.ca),'Classe de Armadura')}${bx(sg(M.des),'Iniciativa')}${bx(esc(S.desloc)+' m','Deslocamento')}${bx('+'+P,'Proficiência')}${bx(perc,'Percepção passiva')}
+  </div>
+  <div class="p-row" style="grid-template-columns:1.4fr 1fr 1fr 1fr 1fr">
+   ${bx(esc(S.pvMax),'PV máximos','<span class="p-blank"></span><div class="p-l">PV atuais</div>')}${bx('<span class="p-blank" style="margin-top:12px"></span>','PV temporários')}${bx(`${esc(S.dvMax)}d6`,'Dados de vida',`<div style="margin-top:3px">${cks(num(S.dvMax),1)}</div>`)}${bx(cd,'CD de magia')}${bx(sg(atk),'Ataque mágico')}
+  </div>
+  <h2>Atributos</h2>
+  <div class="p-row" style="grid-template-columns:repeat(6,1fr)">${AT.map(([k,nm])=>`<div class="p-bx p-at"><div class="p-l" style="font-size:8pt;color:#2b1d3d">${nm}</div><div class="p-m">${sg(M[k])}</div><div class="p-l">valor ${esc(S.a[k])}</div><div class="p-s">${SAVES.includes(k)?'● ':''}resist. <b>${sg(M[k]+(SAVES.includes(k)?P:0))}</b></div></div>`).join('')}</div>
+  <div class="p-two">
+   <div><h2>Perícias</h2><div class="p-sk">${SK.map(([nm,a])=>{const on=S.sk.includes(nm);return `<div><i class="${on?'p-on':''}"></i><span>${nm} <small style="color:#9b8fae">${a.toUpperCase()}</small></span><b>${sg(M[a]+(on?P:0))}</b></div>`}).join('')}</div>
+    <h2>Proficiências e idiomas</h2><div class="p-ft"><p><b>Sentidos:</b> visão no escuro 36 m</p><p><b>Armas:</b> adaga, dardo, funda, bordão, besta leve · <b>Armaduras:</b> nenhuma</p><p><b>Ferramentas:</b> kit de herbalismo</p><p><b>Idiomas:</b> Comum, Dracônico, Anão, Halfling</p></div></div>
+   <div><h2>Recursos</h2><div class="p-res">
+    ${sl.map(L=>`<span>Espaços de ${L}º</span><span>${cks(num(S['s'+L+'max']))}</span>`).join('')}
+    <span>Pontos de feitiçaria</span><span>${cks(num(S.ptsMax),1)}</span>
+    <span>Força do Túmulo</span><span>${cks(1)} 1 por descanso longo</span>
+    <span>Testes contra a morte</span><span>sucessos ${cks(3)} &nbsp; falhas ${cks(3,1)}</span>
+    <span>Concentração</span><span><span class="p-blank" style="display:inline-block;width:140px;margin:0"></span></span></div>
+    <h2>Características</h2><div class="p-ft">${FT.map(f=>`<p><b>${f[0]}</b> <small style="color:#9b8fae">${f[1]}</small> — ${esc(rep(f[2]))}</p>`).join('')}</div></div>
+  </div>
+  <h2>Ataques</h2>
+  <table><thead><tr><th>Nome</th><th>Acerto / CD</th><th>Dano</th><th>Notas</th></tr></thead><tbody>${ATK.map(a=>`<tr><td><b>${esc(a.n)}</b></td><td>${a.t==='cd'?'CD '+cd+' '+a.sv:sg(hitB(a,M,P))}</td><td>${a.d[0]}d${a.d[1]}${a.m?fm(dmM(a,M)):''} ${esc(a.ty)}</td><td style="color:#5a4a70">${esc(a.o)}</td></tr>`).join('')}</tbody></table>
+ </section>`;
+ const pg2=`<section class="p-pg"><h2 style="margin-top:0">Magias · CD ${cd} · ataque ${sg(atk)}</h2><div class="p-spg">${SP.map(s0=>{const a=s0.a!=null?ATK[s0.a]:null;return `<div class="p-sp"><h3>${esc(s0.n)} <small>${s0.l?s0.l+'º círculo':'Truque'}${s0.c?' · conc.':''}</small></h3><div class="p-mt">${esc(s0.mt)}${a?' · '+(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P)))+' · '+a.d[0]+'d'+a.d[1]+' '+a.ty:s0.sv?' · CD '+cd+' '+s0.sv:''}</div><p>${esc(rep(s0.tx))}</p></div>`}).join('')}</div>
+  <div class="p-two"><div><h2>Equipamento</h2><div class="p-eq">${S.it.map(i=>`<div><span>${esc(i.n)}</span><b>${esc(i.q)}</b></div>`).join('')}</div></div>
+  <div><h2>Moedas</h2><div class="p-row" style="grid-template-columns:repeat(5,1fr)">${[['pc','PC'],['pp','PP'],['pe','PE'],['po','PO'],['pl','PL']].map(([k,l])=>bx(esc(num(S.c[k])),l)).join('')}</div>
+   <h2>Mapas</h2><p class="p-nt">${esc((S.mapn&&S.mapn.edrath)||'')}${S.mapn&&S.mapn.nhaldrath?'\n'+esc(S.mapn.nhaldrath):''}</p></div></div></section>`;
+ const pg3=`<section class="p-pg p-pg3"><h2 style="margin-top:0">Quem é Nym</h2><div class="p-two"><div>${note('Personalidade',n.pers)}${note('Ideais',n.ide)}${note('Vínculos',n.vin)}</div><div>${note('Defeitos',n.def)}${note('Aparência e disfarces',n.apar)}${note('Descoberta do Eremita',n.desc)}</div></div>
+  <h2>História</h2>${note('Antes da campanha',n.hist)}<div class="p-two"><div>${note('Objetivos',n.obj)}</div><div>${note('Segredos e mistérios',n.seg)}</div></div>
+  ${(S.npc||[]).length?`<h2>Pessoas e lugares</h2><div class="p-two">${S.npc.map(p=>`<div class="p-np"><b>${esc(p.n)}</b>${p.r?` <span style="color:#6b5390">· ${esc(p.r)}</span>`:''}<br>${esc(p.x)}</div>`).join('')}</div>`:''}
+  ${(S.ses||[]).length?`<h2>Diário da campanha</h2>${S.ses.map(e=>`<div class="p-np"><b>${esc(e.t)}</b> <span style="color:#9b8fae">${esc(e.dt?e.dt.split('-').reverse().join('/'):'')}</span><br><span class="p-nt">${esc(e.x)}</span></div>`).join('')}`:''}
+  <div class="p-foot">Ficha do Nym Vesper · impressa em ${today}</div></section>`;
+ if(np===true&&bioMode)return;$('#pr').className='';$('#pr').innerHTML=pg1+pg2+pg3;if(np===true)return;
+ const done=()=>{try{window.print()}catch(e){show('PDF','—','Use o menu do navegador: Imprimir → Salvar como PDF.','fail')}};
+ const img=$('#pr img');if(img&&!img.complete)img.onload=done;else setTimeout(done,60);
+}
+addEventListener('beforeprint',()=>printSheet(true));
+$('#pdfB').onclick=()=>printSheet();const bkP=$('#bkPdf');if(bkP)bkP.onclick=()=>printSheet();
+/* PDF de memórias (autobiografia) */
+function bioSheet(){
+ const n=S.n||{},P=[],par=(t,first)=>String(t).split(/\n{2,}|\r?\n(?=\S)/).map(x=>x.trim()).filter(Boolean).map((x,i)=>`<p class="b-p${first&&i===0?' b-first':''}">${esc(x)}</p>`).join('');
+ const auto=(n.auto||'').trim();
+ let body='';
+ if(auto){const parts=auto.split(/^##\s+/m);let first=true;
+  parts.forEach((pt,i)=>{if(!pt.trim())return;let title='',text=pt;if(i>0||/^##/.test(auto)){const nl=pt.indexOf('\n');title=nl<0?pt:pt.slice(0,nl);text=nl<0?'':pt.slice(nl+1)}
+   body+=(title?`<h2 class="b-ch">${esc(title.trim())}</h2>`:'')+par(text,true);first=false})}
+ else if(n.hist){body=`<h2 class="b-ch">Minha história</h2>`+par(n.hist,true)}
+ const card=(t,v,w)=>v&&v.trim()?`<div class="b-card${w?' b-wide':''}"><h3>${t}</h3><p>${esc(v.trim())}</p></div>`:'';
+ const retrato=[card('Personalidade',n.pers),card('Ideais',n.ide),card('Vínculos',n.vin),card('Defeitos',n.def),card('Aparência e disfarces',n.apar,1),card('O que encontrei nas ruínas',n.desc,1),card('O que procuro',n.obj,1)].join('');
+ const pessoas=(S.npc||[]).filter(p=>p.n).map(p=>`<div class="b-pe"><b>${esc(p.n)}</b>${p.r?`<i>${esc(p.r)}</i>`:''}<span>${esc(p.x)}</span></div>`).join('');
+ const cron=(S.ses||[]).slice().reverse().map(e=>`<h2 class="b-ch" style="font-size:16pt;margin-top:6mm">${esc(e.t||'Sessão')}</h2>${e.dt?`<p class="b-p" style="text-align:center;color:#9b8fae;font-size:9pt">${esc(e.dt.split('-').reverse().join('/'))}</p>`:''}${par(e.x,true)}`).join('');
+ const mist=(n.seg||'').split('\n').map(x=>x.replace(/^[•\-\*]\s*/,'').trim()).filter(x=>x&&!/:$/.test(x));
+ const cover=`<section class="b-cover"><img src="${$('.por').src}" alt=""><h1>Nym Vesper</h1><div class="b-sub">Memórias de quem não tem um rosto só</div><div class="b-orn">✦ ✦ ✦</div><div class="b-q">“A verdade não precisa ser confortável.”</div><div class="b-id">Changeling · Feiticeiro da Magia das Sombras · Eremita · Nível ${esc(S.nivel)}</div></section>`;
+ const html=cover+(body?`<div class="b-part">Nas palavras de Nym</div>${body}`:'')+(retrato?`<div class="b-part">Retrato</div><h2 class="b-ch">Quem eu sou, por enquanto</h2><div class="b-grid">${retrato}</div>`:'')+(pessoas?`<div class="b-part">Pessoas e lugares</div><h2 class="b-ch">Quem e onde</h2>${pessoas}`:'')+(cron?`<div class="b-part">Crônicas</div>${cron}`:'')+(mist.length?`<div class="b-part">O que ainda não sei</div><h2 class="b-ch">Mistérios</h2><ul class="b-m">${mist.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'')+`<div class="b-end">Continuo fazendo a pergunta que o mundo prefere deixar sem resposta.<small>Memórias de Nym Vesper · ${new Date().toLocaleDateString('pt-BR')}</small></div>`;
+ const pr=$('#pr');pr.className='bio';pr.innerHTML=html;bioMode=true;
+ const go=()=>{try{window.print()}catch(e){show('PDF','—','Use o menu do navegador: Imprimir → Salvar como PDF.','fail')}};
+ const img=pr.querySelector('img');if(img&&!img.complete)img.onload=go;else setTimeout(go,60);
+}
+let bioMode=false;
+addEventListener('afterprint',()=>{bioMode=false;$('#pr').className=''});
+$('#bioB').onclick=bioSheet;
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
