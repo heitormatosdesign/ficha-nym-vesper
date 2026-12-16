@@ -89,7 +89,7 @@ button:disabled{opacity:.4;cursor:default}
     <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#2c2336"/><circle id="rT" cx="60" cy="60" r="52" stroke="var(--sv)"/><circle id="rH" cx="60" cy="60" r="52" stroke="var(--ac)"/></svg>
     <div class="c">
      <input id="f-pv" type="number" inputmode="numeric" data-k="pv" aria-label="PV atuais">
-     <div class="mx">de <input id="f-pvmax" type="number" inputmode="numeric" min="1" data-k="pvMax" aria-label="PV máximos"> PV</div>
+     <div class="mx">PV máx. <input id="f-pvmax" type="number" inputmode="numeric" min="1" data-k="pvMax" aria-label="PV máximos"></div>
     </div>
    </div>
    <div class="hpc">
@@ -207,9 +207,11 @@ main{padding-block:24px 120px}
    <h3 style="font-size:22px">Estado</h3>
    <label class="lbl" for="f-conc">Concentração ativa</label>
    <div class="conc" id="concBox"><input id="f-conc" data-k="conc" placeholder="Nenhuma"><button id="bConc" aria-label="Encerrar concentração">Encerrar</button></div>
-   <div class="lbl" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Teste de concentração: <span data-h="d20"></span> <b style="color:var(--ink)" data-c="sv-con"></b> · CD 10 ou metade do dano</div>
-   <div class="tum"><span>Força do Túmulo</span><button class="tog" id="tum"></button></div>
-   <div class="tum"><span style="display:flex;align-items:center;gap:6px">Dados de vida <span data-h="d6"></span></span><span class="pips" id="dvPips"></span></div>
+   <dl class="kv">
+    <dt>Teste de concentração<small>CD 10 ou metade do dano</small></dt><dd><span data-h="d20"></span><b data-c="sv-con"></b></dd>
+    <dt>Força do Túmulo</dt><dd><button class="tog" id="tum"></button></dd>
+    <dt>Dados de vida</dt><dd><span data-h="d6"></span><span class="pips" id="dvPips"></span></dd>
+   </dl>
    <div class="cv"><button id="bDV">Gastar dado de vida</button><button id="bLongo">Descanso longo</button></div>
   </div>
  </div>
@@ -245,7 +247,8 @@ main{padding-block:24px 120px}
 @media(max-width:700px){.legend .cn{text-align:left}.ar{grid-template-columns:minmax(0,1fr) auto auto}.ar .o{grid-column:1/-1;grid-row:2}}
 </style>
  <div class="sec">
-  <div class="sh"><h2>Ataques</h2><span class="legend" id="legend"></span></div>
+  <div class="sh"><h2>Ataques</h2></div>
+  <div class="legend" id="legend"></div>
   <div class="atk" id="atks"></div>
  </div>
 
@@ -338,12 +341,12 @@ tr:last-child td{border-bottom:0}
 </style>
 <section class="pane" id="p-personagem" role="tabpanel" aria-labelledby="t-personagem" hidden>
  <div class="sec">
-  <div class="sh"><h2>Atributos</h2><span class="lbl" style="display:flex;align-items:center;gap:6px">Testes e resistências: <span data-h="d20"></span> + o bônus. Edite o valor e tudo se recalcula.</span></div>
+  <div class="sh"><h2>Atributos</h2><span class="lbl">Testes e resistências: <span data-h="d20"></span> + o bônus. Edite o valor e tudo se recalcula.</span></div>
   <div class="attrs" id="attrs"></div>
   <p class="lbl" style="margin-top:10px">Carisma 18 só com atributos rolados; com 17 a CD vira 13 e o ataque +5 sozinhos.</p>
  </div>
  <div class="sec">
-  <div class="sh"><h2>Perícias</h2><span class="lbl" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Role <span data-h="d20"></span> + o bônus. O círculo marca a proficiência (<span data-c="profS"></span>).</span></div>
+  <div class="sh"><h2>Perícias</h2><span class="lbl">Role <span data-h="d20"></span> + o bônus. O círculo marca a proficiência (<span data-c="profS"></span>).</span></div>
   <div class="card"><div class="skl" id="skills"></div></div>
  </div>
  <div class="sec">
@@ -535,6 +538,60 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
 .opts button{text-align:left;display:flex;justify-content:space-between;gap:8px}
 .opts button span{color:var(--mu);font-size:14px}
 </style>
+<style>
+main.wrap{padding-top:32px;padding-bottom:120px}
+.sec{margin-bottom:36px}
+.sh{margin-bottom:14px}
+.n,.st .v,.st input,.ring .c input,.at .m,.rb strong,.gold b,.toast .tv,.coin input,.stp input{font-family:Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}
+.st .v,.st input{font-size:28px!important;font-weight:600!important}
+.st .v{display:flex;align-items:center;justify-content:center;gap:6px}
+.st .lbl{margin-top:4px}
+#f-pv{font-size:44px!important;font-weight:600!important;width:100px!important}
+.ring .mx input{font-size:14px!important}
+.ring .mx{gap:2px;margin-top:2px;font-size:12px}
+.ring .mx input{width:34px;font-size:14px;font-weight:600;padding:0}
+.at .m{font-size:32px!important;font-weight:600}
+.at .n{font-family:Fondamento,serif;font-size:17px;color:var(--ink)}
+.gold b{font-size:26px!important;font-weight:600}
+.toast .tv{font-size:44px!important;font-weight:600}
+.lbl .die{width:22px;height:22px;margin:0 2px}
+.ar{grid-template-columns:minmax(150px,220px) minmax(0,1fr) 120px 120px!important;padding:12px 14px!important}
+.rb{min-width:0!important;width:100%}
+.rb strong{font-size:19px!important;font-weight:600}
+.rb.cdb strong small{font-size:13px}
+.legend{margin:-4px 0 14px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);gap:6px 16px!important}
+.legend .cn{flex-basis:auto!important;margin-left:auto;text-align:right}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:4px 0 0}
+.kv dt,.kv dd{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--ln);margin:0}
+.kv dt{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.kv dt small{font-size:12px;color:var(--mu)}
+.kv dd{justify-content:flex-end;gap:8px}
+.kv dd b{font:600 18px Inter,sans-serif}
+.kv .die{width:26px;height:26px}
+.res{align-items:start}
+.spc{display:flex!important;flex-direction:column}
+.spc .cast{margin-top:auto;align-self:flex-start}
+.spc .meta{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr);gap:0;margin:4px 0 0;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.spc .meta div{padding:6px 8px;border-right:1px solid var(--ln)}
+.spc .meta div:last-child{border-right:0}
+.spc .meta dt{font-size:11px;color:var(--mu)}
+.spc .meta dd{margin:0;font-size:13px;color:var(--ink);line-height:1.3}
+.sx{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px}
+.sx div{display:flex;align-items:center;gap:6px}
+.sx span:first-child{color:var(--mu);font-size:12px}
+.sx b{font-weight:600}
+.sx small{color:var(--mu)}
+.spc p{line-height:1.6}
+.feat article{display:flex;flex-direction:column;gap:2px}
+.feat h3{margin-bottom:8px!important}
+.feat p{line-height:1.6;color:#ddd5e3}
+.at{padding:16px 8px 12px!important;gap:8px!important}
+.sk .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg{gap:4px!important}
+.nc .hint{line-height:1.45}
+@media(max-width:700px){.ar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}.ar .nm{grid-column:1/-1}.ar .o{grid-column:1/-1!important;grid-row:2!important}.legend .cn{margin-left:0;text-align:left;flex-basis:100%!important}}
+@media(max-width:420px){.spc .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.spc .meta div:nth-child(2){border-right:0}.spc .meta div:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+</style>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
 <dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
 
@@ -624,7 +681,8 @@ const FT=[
 
 /* construção estática */
 $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
-$('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${s.l}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><div class="meta">${s.mt.split(' · ').map(x=>`<span>${x}</span>`).join('')}<b data-c="spk-${i}"></b><span class="dd" data-h="spdice-${i}"></span></div><p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
+const ML=['Tempo','Alcance','Componentes','Duração'];
+$('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${s.l}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
 $('#feats').innerHTML=FT.map((f,i)=>`<article><div class="o">${f[1]}</div><h3>${f[0]}</h3><p data-c="ft-${i}"></p></article>`).join('');
 $('#attrs').innerHTML=AT.map(([k,n])=>`<div class="at"><span class="n">${n}</span><span class="m" data-c="m-${k}"></span><input id="f-${k}" type="number" inputmode="numeric" min="1" max="30" data-k="a.${k}" aria-label="Valor de ${n}"><span class="s${SAVES.includes(k)?' pf':''}">${SAVES.includes(k)?'● ':''}resist. <span data-c="sv-${k}"></span></span></div>`).join('');
 $('#skills').innerHTML=SK.map(([n,a],i)=>`<div class="sk" id="sk${i}"><button class="dot" data-skp="${i}" aria-label="Proficiência em ${n}"><i></i></button><div class="r"><span>${n}</span><b data-c="sk-${i}"></b></div><span class="a">${a.toUpperCase()}</span></div>`).join('');
@@ -860,7 +918,7 @@ $$('.tab').forEach(t=>t.onclick=()=>{go(t.dataset.t,1);t.scrollIntoView({inline:
 const h0=location.hash.slice(1);if(['combate','grimorio','personagem','inventario','mapas','notas'].includes(h0))go(h0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if($(`.tab[data-t="${h}"]`))go(h)});
 
-$('#legend').innerHTML=[4,6,8,10,12,20].map(n=>`<span>${die(n)}<small>d${n}</small></span>`).join('')+'<small class="cn">Crítico (20 natural): role o dobro de dados de dano.</small>';
+$('#legend').innerHTML=[4,6,8,10,12,20].map(n=>`<span>${die(n)}<small>d${n}</small></span>`).join('')+'<small class="cn">Crítico (20 natural): role o dobro de dados de dano</small>';
 applyAll();
 stt('Salvo neste navegador',true);
 
