@@ -781,7 +781,8 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #pr .p-sp .p-mt{color:#5a4a70;font-size:7.8pt;margin:1px 0 2px}
 #pr .p-sp p{margin:0}
 #pr .p-spg{columns:2;column-gap:10px}
-#pr .p-nt{white-space:pre-wrap;font-size:8.8pt;margin:0 0 6px;break-inside:avoid-page}
+#pr .p-nt{white-space:pre-wrap;font-size:8.8pt;margin:0 0 6px;orphans:3;widows:3}
+#pr h3.p-sm{break-after:avoid}
 #pr .p-nt.p-e{color:#9b8fae}
 #pr h3.p-sm{font-size:11pt;margin:8px 0 2px}
 #pr .p-np{break-inside:avoid;margin-bottom:5px;font-size:8.6pt}
@@ -1394,7 +1395,7 @@ function printSheet(np){
  const today=new Date().toLocaleDateString('pt-BR');
  const sl=[1,2,3,4].filter(L=>num(S['s'+L+'max'])>0);
  const n=S.n||{};
- const note=(t,v)=>`<h3 class="p-sm">${t}</h3><p class="p-nt${v?'':' p-e'}">${v?esc(v):'—'}</p>`;
+ const note=(t,v)=>`<div class="p-nb${!v||v.length<700?' p-blk':''}"><h3 class="p-sm">${t}</h3><p class="p-nt${v?'':' p-e'}">${v?esc(v):'—'}</p></div>`;
  const pg1=`<section class="p-pg">
   <div class="p-hd"><img src="${$('.por').src}" alt=""><div><h1>Nym Vesper</h1><div class="p-sb">Feiticeiro da Magia das Sombras · Changeling · Eremita</div></div>
    <div class="p-meta"><span>Nível</span><span>XP</span><span>Tendência</span><b>${esc(S.nivel)}</b><b>${esc(S.xp)}</b><b>Caótico Neutro</b><span>Jogador</span><span>Espécie</span><span>Antecedente</span><b>Heitor</b><b>Changeling</b><b>Eremita</b></div></div>
