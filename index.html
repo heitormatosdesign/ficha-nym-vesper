@@ -730,7 +730,8 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 .pdfb{padding:0 12px;font-size:13px;font-weight:600;letter-spacing:.02em}
 @media(max-width:700px){.pdfb{display:none}}
 #pr{display:none}
-@page{size:A4;margin:11mm 11mm 12mm}
+@page{size:A4;margin:13mm 13mm 15mm;@bottom-center{content:counter(page);font:8.5pt Georgia,serif;color:#9b8fae}}
+@page:first{@bottom-center{content:none}}
 @media print{
  :root,:root[data-theme]{color-scheme:light!important;background:#fff!important}
  html,body{background:#fff!important;color:#1d1724!important;padding:0!important}
@@ -740,13 +741,15 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #pr *{box-sizing:border-box}
 #pr h1,#pr h2,#pr h3{font-family:Fondamento,Georgia,serif;font-weight:400;margin:0;color:#2b1d3d}
 #pr .p-pg3{break-before:page}
-#pr .p-hd{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;border-bottom:2px solid #2b1d3d;padding-bottom:8px;margin-bottom:10px}
+#pr .p-hd{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:#f4f0f8;border:1px solid #ddd3ea;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 #pr .p-hd img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid #6b5390}
 #pr .p-hd h1{font-size:26pt;line-height:1}
 #pr .p-hd .p-sb{font:italic 10.5pt Fondamento,Georgia,serif;color:#5a4a70}
-#pr .p-meta{display:grid;grid-template-columns:repeat(3,auto);gap:2px 14px;font-size:8.5pt;text-align:right}
-#pr .p-meta span{color:#6c6378}#pr .p-meta b{font-weight:600}
-#pr h2{font-size:13pt;border-bottom:1px solid #cfc6db;padding-bottom:2px;margin:10px 0 6px}
+#pr .p-meta{display:grid;grid-template-columns:repeat(3,auto);gap:0 16px;font-size:9.5pt;text-align:left}
+#pr .p-meta span{color:#8a7f98;font-size:7.4pt;margin-top:3px}#pr .p-meta b{font-weight:600}
+#pr h2{font-size:13pt;border-bottom:1px solid #cfc6db;padding-bottom:2px;margin:10px 0 6px;break-after:avoid}
+#pr .p-brk{break-before:page;margin-top:0}
+#pr .p-blk{break-inside:avoid}
 #pr .p-row{display:grid;gap:6px}
 #pr .p-bx{border:1.2px solid #b9aecb;border-radius:7px;padding:5px 6px;text-align:center;break-inside:avoid}
 #pr .p-bx .p-v{font:600 15pt/1.1 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -788,32 +791,42 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #pr .p-die{width:14px;height:14px;vertical-align:-3px}
 .biobar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(120deg,#2a1d38,#1b1522);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;margin-bottom:18px}
 @media(max-width:640px){.biobar{grid-template-columns:1fr}.biobar button{width:100%}}
-#pr.bio{padding:0 3mm;font:10.6pt/1.62 Georgia,"Times New Roman",serif;color:#221a2b}
-#pr .b-cover{height:262mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;border:1px solid #cdbfe0;border-radius:4px;outline:4px double #e3d9ef;outline-offset:-12px;padding:20mm}
-#pr .b-cover img{width:62mm;height:62mm;border-radius:50%;object-fit:cover;border:2px solid #6b5390;box-shadow:0 0 0 6px #fff,0 0 0 7px #b9aecb;margin-bottom:12mm}
-#pr .b-cover h1{font:400 40pt/1 Fondamento,Georgia,serif;color:#2b1d3d;margin:0}
-#pr .b-cover .b-sub{font:italic 15pt Fondamento,Georgia,serif;color:#6b5390;margin-top:4mm}
-#pr .b-cover .b-q{font:italic 13pt Georgia,serif;color:#3b2f48;margin-top:16mm;max-width:120mm}
-#pr .b-cover .b-orn{color:#9b8fae;letter-spacing:.6em;margin:8mm 0 0}
-#pr .b-cover .b-id{font:9pt Inter,Arial,sans-serif;color:#6c6378;margin-top:auto;letter-spacing:.02em}
-#pr h2.b-ch{border:0;padding:0;font:400 21pt/1.1 Fondamento,Georgia,serif;color:#2b1d3d;margin:10mm 0 4mm;text-align:center;break-after:avoid}
-#pr h2.b-ch::after{content:"❦";display:block;font-size:11pt;color:#9b8fae;margin-top:2mm}
-#pr .b-part{margin-top:12mm;font:400 12pt Fondamento,Georgia,serif;color:#6b5390;text-align:center;margin-bottom:2mm}
-#pr p.b-p{margin:0 0 3mm;text-align:justify;hyphens:auto;orphans:3;widows:3}
-#pr p.b-p.b-first::first-letter{float:left;font:400 34pt/.9 Fondamento,Georgia,serif;color:#6b5390;padding:1mm 2mm 0 0}
-#pr .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-#pr .b-card{border:1px solid #dcd2e8;border-radius:6px;padding:4mm 5mm;break-inside:avoid;background:#fbf9fd}
-#pr .b-card h3{font:400 13pt Fondamento,Georgia,serif;color:#2b1d3d;margin:0 0 1.5mm}
-#pr .b-card p{margin:0;white-space:pre-wrap;font-size:9.8pt;line-height:1.5}
-#pr .b-wide{grid-column:1/-1}
-#pr .b-pe{break-inside:avoid;border-left:3px solid #b9aecb;padding:1mm 0 1mm 4mm;margin-bottom:4mm}
-#pr .b-pe b{font:400 13pt Fondamento,Georgia,serif;color:#2b1d3d}
-#pr .b-pe i{display:block;font:italic 9pt Inter,Arial,sans-serif;color:#6b5390;margin-bottom:1mm}
-#pr .b-pe span{white-space:pre-wrap;font-size:9.8pt}
-#pr ul.b-m{columns:2;column-gap:8mm;padding-left:5mm;margin:0;font-size:9.8pt}
-#pr ul.b-m li{break-inside:avoid;margin-bottom:2mm}
-#pr ul.b-m li::marker{color:#6b5390}
-#pr .b-end{text-align:center;margin-top:14mm;font:italic 12pt Georgia,serif;color:#3b2f48}
+#pr.bio{padding:0 2mm;font:10.8pt/1.66 Georgia,"Times New Roman",serif;color:#221a2b}
+#pr .b-cover{height:266mm;break-after:page;padding:6mm}
+#pr .b-fr{height:100%;border:1px solid #b9aecb;outline:1px solid #e3d9ef;outline-offset:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18mm 16mm}
+#pr .b-cover img{width:64mm;height:64mm;border-radius:50%;object-fit:cover;border:1.5px solid #6b5390;box-shadow:0 0 0 5px #fff,0 0 0 6px #cdbfe0;margin-bottom:14mm}
+#pr .b-cover h1{font:400 44pt/1 Fondamento,Georgia,serif;color:#2b1d3d;margin:0}
+#pr .b-sub{font:italic 15pt Fondamento,Georgia,serif;color:#6b5390;margin-top:5mm}
+#pr .b-orn{color:#9b8fae;font-size:14pt;margin:12mm 0 0}
+#pr .b-q{font:italic 13pt Georgia,serif;color:#3b2f48;margin-top:8mm;max-width:120mm}
+#pr .b-id{font:8.5pt Inter,Arial,sans-serif;color:#8a7f98;margin-top:auto;letter-spacing:.08em}
+#pr .b-part{text-align:center;margin:4mm 0 8mm;break-after:avoid}
+#pr .b-part.b-brk{break-before:page}
+#pr .b-part span{display:block;font:8.5pt Inter,Arial,sans-serif;letter-spacing:.22em;color:#8a7f98}
+#pr .b-part h2{font:400 26pt/1.1 Fondamento,Georgia,serif;color:#2b1d3d;margin:2mm 0 0;border:0;padding:0}
+#pr .b-part i{display:block;font-style:normal;color:#b9aecb;margin-top:2mm}
+#pr .b-chap{margin-bottom:5mm}
+#pr .b-keep{break-inside:avoid}
+#pr h2.b-ch{border:0;padding:0;font:400 18pt/1.15 Fondamento,Georgia,serif;color:#2b1d3d;margin:7mm 0 3mm;text-align:left}
+#pr h2.b-ch::before{content:"";display:block;width:14mm;height:1px;background:#b9aecb;margin-bottom:3mm}
+#pr p.b-p{margin:0 0 2.6mm;text-align:justify;hyphens:auto;orphans:3;widows:3;text-indent:6mm}
+#pr p.b-p.b-first{text-indent:0}
+#pr p.b-p.b-first::first-letter{float:left;font:400 33pt/.85 Fondamento,Georgia,serif;color:#6b5390;padding:1.2mm 2mm 0 0}
+#pr .b-ret{border-top:1px solid #cdbfe0}
+#pr .b-row{display:grid;grid-template-columns:42mm 1fr;gap:6mm;padding:4mm 0;border-bottom:1px solid #e6dff0;break-inside:avoid}
+#pr .b-k{font:400 13pt/1.2 Fondamento,Georgia,serif;color:#2b1d3d}
+#pr .b-v p{margin:0 0 1.6mm;font-size:10pt;line-height:1.55}
+#pr .b-v p:last-child{margin:0}
+#pr .b-pes{columns:2;column-gap:9mm}
+#pr .b-pe{break-inside:avoid;border-top:1px solid #e6dff0;padding:3mm 0 3.5mm}
+#pr .b-pe b{display:block;font:400 14pt/1.2 Fondamento,Georgia,serif;color:#2b1d3d}
+#pr .b-pe i{display:block;font:italic 9pt Georgia,serif;color:#6b5390;margin:.5mm 0 1.5mm}
+#pr .b-pe span{display:block;font-size:9.8pt;line-height:1.5}
+#pr ol.b-m{list-style:upper-roman;columns:2;column-gap:10mm;padding-left:9mm;margin:0;font-size:10pt;line-height:1.5}
+#pr ol.b-m li{break-inside:avoid;margin-bottom:2.4mm;padding-left:1mm}
+#pr ol.b-m li::marker{color:#6b5390;font-family:Fondamento,Georgia,serif}
+#pr .b-end{text-align:center;margin-top:16mm;font:italic 12.5pt Georgia,serif;color:#3b2f48;break-inside:avoid}
+#pr .b-end i{display:block;font-style:normal;color:#b9aecb;margin-bottom:4mm}
 #pr .b-end small{display:block;font:8pt Inter,Arial,sans-serif;color:#9b8fae;margin-top:6mm;font-style:normal}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
@@ -1404,16 +1417,16 @@ function printSheet(np){
     <span>Concentração</span><span><span class="p-blank" style="display:inline-block;width:140px;margin:0"></span></span></div>
     <h2>Características</h2><div class="p-ft">${FT.map(f=>`<p><b>${f[0]}</b> <small style="color:#9b8fae">${f[1]}</small> — ${esc(rep(f[2]))}</p>`).join('')}</div></div>
   </div>
-  <h2>Ataques</h2>
+  <h2 class="p-brk">Ataques</h2>
   <table><thead><tr><th>Nome</th><th>Acerto / CD</th><th>Dano</th><th>Notas</th></tr></thead><tbody>${ATK.map(a=>`<tr><td><b>${esc(a.n)}</b></td><td>${a.t==='cd'?'CD '+cd+' '+a.sv:sg(hitB(a,M,P))}</td><td>${a.d[0]}d${a.d[1]}${a.m?fm(dmM(a,M)):''} ${esc(a.ty)}</td><td style="color:#5a4a70">${esc(a.o)}</td></tr>`).join('')}</tbody></table>
  </section>`;
- const pg2=`<section class="p-pg"><h2 style="margin-top:0">Magias · CD ${cd} · ataque ${sg(atk)}</h2><div class="p-spg">${SP.map(s0=>{const a=s0.a!=null?ATK[s0.a]:null;return `<div class="p-sp"><h3>${esc(s0.n)} <small>${s0.l?s0.l+'º círculo':'Truque'}${s0.c?' · conc.':''}</small></h3><div class="p-mt">${esc(s0.mt)}${a?' · '+(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P)))+' · '+a.d[0]+'d'+a.d[1]+' '+a.ty:s0.sv?' · CD '+cd+' '+s0.sv:''}</div><p>${esc(rep(s0.tx))}</p></div>`}).join('')}</div>
+ const pg2=`<section class="p-pg"><h2>Magias · CD ${cd} · ataque ${sg(atk)}</h2><div class="p-spg">${SP.map(s0=>{const a=s0.a!=null?ATK[s0.a]:null;return `<div class="p-sp"><h3>${esc(s0.n)} <small>${s0.l?s0.l+'º círculo':'Truque'}${s0.c?' · conc.':''}</small></h3><div class="p-mt">${esc(s0.mt)}${a?' · '+(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P)))+' · '+a.d[0]+'d'+a.d[1]+' '+a.ty:s0.sv?' · CD '+cd+' '+s0.sv:''}</div><p>${esc(rep(s0.tx))}</p></div>`}).join('')}</div>
   <div class="p-two"><div><h2>Equipamento</h2><div class="p-eq">${S.it.map(i=>`<div><span>${esc(i.n)}</span><b>${esc(i.q)}</b></div>`).join('')}</div></div>
   <div><h2>Moedas</h2><div class="p-row" style="grid-template-columns:repeat(5,1fr)">${[['pc','PC'],['pp','PP'],['pe','PE'],['po','PO'],['pl','PL']].map(([k,l])=>bx(esc(num(S.c[k])),l)).join('')}</div>
    <h2>Mapas</h2><p class="p-nt">${esc((S.mapn&&S.mapn.edrath)||'')}${S.mapn&&S.mapn.nhaldrath?'\n'+esc(S.mapn.nhaldrath):''}</p></div></div></section>`;
  const pg3=`<section class="p-pg p-pg3"><h2 style="margin-top:0">Quem é Nym</h2><div class="p-two"><div>${note('Personalidade',n.pers)}${note('Ideais',n.ide)}${note('Vínculos',n.vin)}</div><div>${note('Defeitos',n.def)}${note('Aparência e disfarces',n.apar)}${note('Descoberta do Eremita',n.desc)}</div></div>
   <h2>História</h2>${note('Antes da campanha',n.hist)}<div class="p-two"><div>${note('Objetivos',n.obj)}</div><div>${note('Segredos e mistérios',n.seg)}</div></div>
-  ${(S.npc||[]).length?`<h2>Pessoas e lugares</h2><div class="p-two">${S.npc.map(p=>`<div class="p-np"><b>${esc(p.n)}</b>${p.r?` <span style="color:#6b5390">· ${esc(p.r)}</span>`:''}<br>${esc(p.x)}</div>`).join('')}</div>`:''}
+  ${(S.npc||[]).length?`<div class="p-blk"><h2>Pessoas e lugares</h2><div class="p-two">${S.npc.map(p=>`<div class="p-np"><b>${esc(p.n)}</b>${p.r?` <span style="color:#6b5390">· ${esc(p.r)}</span>`:''}<br>${esc(p.x)}</div>`).join('')}</div></div>`:''}
   ${(S.ses||[]).length?`<h2>Diário da campanha</h2>${S.ses.map(e=>`<div class="p-np"><b>${esc(e.t)}</b> <span style="color:#9b8fae">${esc(e.dt?e.dt.split('-').reverse().join('/'):'')}</span><br><span class="p-nt">${esc(e.x)}</span></div>`).join('')}`:''}
   <div class="p-foot">Ficha do Nym Vesper · impressa em ${today}</div></section>`;
  if(np===true&&bioMode)return;$('#pr').className='';$('#pr').innerHTML=pg1+pg2+pg3;if(np===true)return;
@@ -1424,20 +1437,27 @@ addEventListener('beforeprint',()=>printSheet(true));
 $('#pdfB').onclick=()=>printSheet();const bkP=$('#bkPdf');if(bkP)bkP.onclick=()=>printSheet();
 /* PDF de memórias (autobiografia) */
 function bioSheet(){
- const n=S.n||{},P=[],par=(t,first)=>String(t).split(/\n{2,}|\r?\n(?=\S)/).map(x=>x.trim()).filter(Boolean).map((x,i)=>`<p class="b-p${first&&i===0?' b-first':''}">${esc(x)}</p>`).join('');
- const auto=(n.auto||'').trim();
- let body='';
- if(auto){const parts=auto.split(/^##\s+/m);let first=true;
-  parts.forEach((pt,i)=>{if(!pt.trim())return;let title='',text=pt;if(i>0||/^##/.test(auto)){const nl=pt.indexOf('\n');title=nl<0?pt:pt.slice(0,nl);text=nl<0?'':pt.slice(nl+1)}
-   body+=(title?`<h2 class="b-ch">${esc(title.trim())}</h2>`:'')+par(text,true);first=false})}
- else if(n.hist){body=`<h2 class="b-ch">Minha história</h2>`+par(n.hist,true)}
- const card=(t,v,w)=>v&&v.trim()?`<div class="b-card${w?' b-wide':''}"><h3>${t}</h3><p>${esc(v.trim())}</p></div>`:'';
- const retrato=[card('Personalidade',n.pers),card('Ideais',n.ide),card('Vínculos',n.vin),card('Defeitos',n.def),card('Aparência e disfarces',n.apar,1),card('O que encontrei nas ruínas',n.desc,1),card('O que procuro',n.obj,1)].join('');
+ const n=S.n||{};
+ const paras=t=>String(t||'').split(/\n\s*\n|\r?\n(?=\S)/).map(x=>x.trim()).filter(Boolean);
+ const P=(x,c='')=>`<p class="b-p${c}">${esc(x)}</p>`;
+ const chap=(title,text)=>{const ps=paras(text);if(!title&&!ps.length)return'';return `<section class="b-chap"><div class="b-keep">${title?`<h2 class="b-ch">${esc(title)}</h2>`:''}${ps.length?P(ps[0],' b-first'):''}</div>${ps.slice(1).map(x=>P(x)).join('')}</section>`};
+ const part=(lbl,title,brk)=>`<div class="b-part${brk?' b-brk':''}"><span>${lbl}</span><h2>${title}</h2><i>✦</i></div>`;
+ const auto=(n.auto||'').trim();let body='';
+ if(auto){auto.split(/^##\s+/m).forEach((pt,i)=>{if(!pt.trim())return;if(i===0&&!/^##/.test(auto)){body+=chap('',pt);return}const nl=pt.indexOf('\n');body+=chap((nl<0?pt:pt.slice(0,nl)).trim(),nl<0?'':pt.slice(nl+1))})}
+ else if(n.hist)body=chap('Minha história',n.hist);
+ const row=(k,v)=>v&&v.trim()?`<div class="b-row"><div class="b-k">${k}</div><div class="b-v">${paras(v).map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:'';
+ const retrato=[row('Personalidade',n.pers),row('Ideais',n.ide),row('Vínculos',n.vin),row('Defeitos',n.def),row('Aparência e disfarces',n.apar),row('O que encontrei nas ruínas',n.desc),row('O que procuro',n.obj)].join('');
  const pessoas=(S.npc||[]).filter(p=>p.n).map(p=>`<div class="b-pe"><b>${esc(p.n)}</b>${p.r?`<i>${esc(p.r)}</i>`:''}<span>${esc(p.x)}</span></div>`).join('');
- const cron=(S.ses||[]).slice().reverse().map(e=>`<h2 class="b-ch" style="font-size:16pt;margin-top:6mm">${esc(e.t||'Sessão')}</h2>${e.dt?`<p class="b-p" style="text-align:center;color:#9b8fae;font-size:9pt">${esc(e.dt.split('-').reverse().join('/'))}</p>`:''}${par(e.x,true)}`).join('');
+ const cron=(S.ses||[]).slice().reverse().map(e=>chap((e.t||'Sessão')+(e.dt?' · '+e.dt.split('-').reverse().join('/'):''),e.x)).join('');
  const mist=(n.seg||'').split('\n').map(x=>x.replace(/^[•\-\*]\s*/,'').trim()).filter(x=>x&&!/:$/.test(x));
- const cover=`<section class="b-cover"><img src="${$('.por').src}" alt=""><h1>Nym Vesper</h1><div class="b-sub">Memórias de quem não tem um rosto só</div><div class="b-orn">✦ ✦ ✦</div><div class="b-q">“A verdade não precisa ser confortável.”</div><div class="b-id">Changeling · Feiticeiro da Magia das Sombras · Eremita · Nível ${esc(S.nivel)}</div></section>`;
- const html=cover+(body?`<div class="b-part">Nas palavras de Nym</div>${body}`:'')+(retrato?`<div class="b-part">Retrato</div><h2 class="b-ch">Quem eu sou, por enquanto</h2><div class="b-grid">${retrato}</div>`:'')+(pessoas?`<div class="b-part">Pessoas e lugares</div><h2 class="b-ch">Quem e onde</h2>${pessoas}`:'')+(cron?`<div class="b-part">Crônicas</div>${cron}`:'')+(mist.length?`<div class="b-part">O que ainda não sei</div><h2 class="b-ch">Mistérios</h2><ul class="b-m">${mist.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'')+`<div class="b-end">Continuo fazendo a pergunta que o mundo prefere deixar sem resposta.<small>Memórias de Nym Vesper · ${new Date().toLocaleDateString('pt-BR')}</small></div>`;
+ const cover=`<section class="b-cover"><div class="b-fr"><img src="${$('.por').src}" alt=""><h1>Nym Vesper</h1><div class="b-sub">Memórias de quem não tem um rosto só</div><div class="b-orn">✦</div><div class="b-q">“A verdade não precisa ser confortável.”</div><div class="b-id">Changeling · Feiticeiro da Magia das Sombras · Eremita</div></div></section>`;
+ const html=cover
+  +(body?part('Parte I','Nas palavras de Nym')+body:'')
+  +(retrato?part('Parte II','Retrato')+`<div class="b-ret">${retrato}</div>`:'')
+  +(pessoas?part('Parte III','Pessoas e lugares',1)+`<div class="b-pes">${pessoas}</div>`:'')
+  +(cron?part('Parte IV','Crônicas da campanha')+cron:'')
+  +(mist.length?`<div class="b-keep">`+part(cron?'Parte V':'Parte IV','O que ainda não sei')+`<ol class="b-m">${mist.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></div>`:'')
+  +`<div class="b-end"><i>✦</i>Continuo fazendo a pergunta que o mundo prefere deixar sem resposta.<small>Memórias de Nym Vesper · ${new Date().toLocaleDateString('pt-BR')}</small></div>`;
  const pr=$('#pr');pr.className='bio';pr.innerHTML=html;bioMode=true;
  const go=()=>{try{window.print()}catch(e){show('PDF','—','Use o menu do navegador: Imprimir → Salvar como PDF.','fail')}};
  const img=pr.querySelector('img');if(img&&!img.complete)img.onload=go;else setTimeout(go,60);
