@@ -271,7 +271,7 @@ main{padding-block:24px 120px}
 @media(max-width:700px){.legend .cn{text-align:left}.ar{grid-template-columns:minmax(0,1fr) auto auto}.ar .o{grid-column:1/-1;grid-row:2}}
 </style>
  <div class="sec">
-  <div class="sh"><h2>Ataques</h2></div>
+  <div class="sh"><h2>Ataques</h2><span class="atkhint">Toque e segure um ataque para ver como ele funciona.</span></div>
   <div class="legend" id="legend"></div>
   <div class="atk" id="atks"></div>
  </div>
@@ -829,6 +829,21 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #pr .b-end{text-align:center;margin-top:16mm;font:italic 12.5pt Georgia,serif;color:#3b2f48;break-inside:avoid}
 #pr .b-end i{display:block;font-style:normal;color:#b9aecb;margin-bottom:4mm}
 #pr .b-end small{display:block;font:8pt Inter,Arial,sans-serif;color:#9b8fae;margin-top:6mm;font-style:normal}
+.ar{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+dialog.ainfo{width:min(560px,calc(100% - 32px));max-width:none}
+.ai-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.ai-h h2{font-size:28px;margin:0}
+.ai-h button{width:44px;padding:0;flex:none}
+.ai-r{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--ln)}
+.ai-k{font:400 17px/1.2 Fondamento,Georgia,serif;color:var(--sv)}
+.ai-v p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.ai-v p:last-child{margin:0}
+.ai-v .die{width:24px;height:24px;vertical-align:-6px}
+.ai-v .ai-s{font-size:13px;color:var(--mu)}
+.ai-mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:14px}
+.ai-mt small{display:block;font-size:11.5px;color:var(--mu)}
+.atkhint{font-size:13px;color:var(--mu)}
+@media(max-width:700px){.ai-r{grid-template-columns:1fr;gap:4px}}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -923,6 +938,10 @@ main.wrap{padding-top:32px;padding-bottom:120px}
  <div class="flt" id="pkLv"><button data-pl="0">Truques</button><button data-pl="1">1º</button><button data-pl="2">2º</button><button data-pl="3">3º</button><button data-pl="4">4º</button></div>
  <div class="pkl" id="pkList"></div>
  <button id="pkX" style="width:100%;margin-top:12px">Pronto</button>
+</dialog>
+<dialog id="ainfo" class="sheet ainfo"><div class="grab"></div>
+ <div class="ai-h"><div><h2 id="aiT"></h2><div class="lbl" id="aiS"></div></div><button id="aiX" aria-label="Fechar">✕</button></div>
+ <div id="aiB"></div>
 </dialog>
 <div id="tip" role="tooltip"></div>
 <div id="pr" aria-hidden="true"></div>
@@ -1315,7 +1334,7 @@ function buildSpells(force){
  const kn=new Set(S.kn);
  SP=CAT.filter(c=>c.sub||kn.has(c.id)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n,'pt'));
  ATK=[];SP.forEach(s=>{s.a=null;if(s.k){s.a=ATK.length;ATK.push({...s.k,n:s.n})}});WPN.forEach(w=>ATK.push(w));
- $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
+ $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar" data-ai="${i}"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
  $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):j===2?x.replace(/\b([VSM])\b/g,m=>`<abbr class="ab" data-t="${COMP[m]}">${m}</abbr>`):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
  const lv=[...new Set(SP.map(s=>s.l))].sort();if(spFl!=='all'&&!lv.includes(+spFl))spFl='all';
  $('#flt').innerHTML=`<button data-fl="all" aria-pressed="${spFl==='all'}">Todas</button>`+lv.map(l=>`<button data-fl="${l}" aria-pressed="${spFl===String(l)}">${l?l+'º círculo':'Truques'}</button>`).join('');
@@ -1466,7 +1485,40 @@ function bioSheet(){
 let bioMode=false;
 addEventListener('afterprint',()=>{bioMode=false;$('#pr').className=''});
 $('#bioB').onclick=bioSheet;
+/* toque e segure num ataque: explicação detalhada */
+const AINM={for:'Força',des:'Destreza',con:'Constituição',int:'Inteligência',sab:'Sabedoria',car:'Carisma'};
+function repTx(t){const M=A(),P=num(S.prof),cdA=at=>8+P+M[at];
+ return String(t||'').replaceAll('{atk}',sg(P+M.car)).replaceAll('{cd}',cdA('car')).replaceAll('{fin}',sg(P+Math.max(M.for,M.des))).replaceAll('{fm}',(v=>v?(v>0?'+'+v:'−'+Math.abs(v)):'')(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P)).replaceAll('{cdint}',cdA('int')).replaceAll('{cdsab}',cdA('sab')).replaceAll('{atkint}',sg(P+M.int)).replaceAll('{atksab}',sg(P+M.sab))}
+function atkInfo(i){const a=ATK[i];if(!a)return;const sp=SP.find(s=>s.a===i)||null;const M=A(),P=num(S.prof);
+ const at=a.t==='fin'?(M.for>M.des?'for':'des'):a.t==='des'?'des':a.t==='for'?'for':(a.at||'car');
+ const am=M[at],cd=8+P+am,hb=hitB(a,M,P),dm=a.m?dmM(a,M):0;
+ const rows=[];const row=(k,html)=>rows.push(`<div class="ai-r"><div class="ai-k">${k}</div><div class="ai-v">${html}</div></div>`);
+ if(sp){const L=['Tempo','Alcance','Componentes','Duração'];const mt=sp.mt.split(' · ');row('Como lançar',`<div class="ai-mt">${mt.map((x,j)=>`<span><small>${L[j]||''}</small>${esc(x)}</span>`).join('')}</div>`)}
+ else row('Arma',esc(a.o));
+ if(a.t==='cd')row('Quem rola',`<p>Você <b>não rola para acertar</b>. Diga ao mestre: “teste de ${SVN[a.sv]||a.sv}, CD ${cd}”.</p><p>O alvo rola ${die(20)} + o próprio bônus. Se tirar <b>menos que ${cd}</b>, falha e sofre o efeito completo.</p><p class="ai-s">CD ${cd} = 8 + proficiência ${P} + ${AINM[at]} ${sg(am)}</p>`);
+ else if(a.t==='auto')row('Quem rola','<p><b>Ninguém rola para acertar</b>: os dardos acertam sempre, mesmo contra CA alta ou alvo escondido atrás de meia cobertura.</p>');
+ else row('Para acertar',`<p>Role ${die(20)} <b>${sg(hb)}</b>. Se o total for <b>igual ou maior que a CA</b> do alvo, acertou.</p><p class="ai-s">${sg(hb)} = proficiência ${P} + ${AINM[at]} ${sg(am)}${a.t==='fin'?' (acuidade: usa Força ou Destreza, a maior)':''}</p><p>20 natural no ${die(20)} é <b>crítico</b>: role o dobro de dados de dano. 1 natural erra sempre.</p>`);
+ let dmg='';
+ if(a.flat)dmg=`<p>Causa <b>${Math.max(1,a.flat+dm)}</b> de dano ${esc(a.ty)} (1 + ${AINM[at]}), sem rolar dados.</p>`;
+ else if(a.t==='auto')dmg=`<p>Cada dardo: ${die(4)} + 1 de ${esc(a.ty)}. Com ${a.d[0]} dardos, role ${a.d[0]}d4 e some ${a.d[0]}. Pode dividir os dardos entre alvos.</p>`;
+ else{dmg=`<p>Role ${dieHTML(a.d[0],a.d[1],dm)} de <b>${esc(a.ty)}</b>${dm?` (${a.d[0]}d${a.d[1]} ${sg(dm)} de ${AINM[at]})`:''}.</p>`;
+  if(a.t==='cd')dmg+=a.half?'<p>Se o alvo <b>passar</b> no teste, sofre <b>metade</b> do dano (arredondada para baixo).</p>':'<p>Se o alvo passar no teste, não sofre dano nem efeito.</p>';
+  if(a.up&&sp&&sp.l)dmg+=`<p>Lançada com espaço de círculo maior: <b>+${a.up}d${a.d[1]}</b> por círculo acima do ${sp.l}º.</p>`;
+  if(sp&&!sp.l)dmg+='<p class="ai-s">Truque: o dano ganha mais 1 dado nos níveis de personagem 5, 11 e 17.</p>'}
+ row('Dano',dmg);
+ if(sp){row('Efeito completo',`<p>${esc(repTx(sp.tx))}</p>`);if(sp.c)row('Concentração','<p>Só uma magia de concentração por vez. Ao levar dano, role resistência de Constituição contra 10 ou metade do dano (o maior); falhou, a magia acaba.</p>');if(sp.tp)row('Dica',`<p>${esc(repTx(sp.tp))}</p>`)}
+ else if(a.ammo){const it=S.it.find(x=>x.n===a.ammo);row('Munição',`<p>Cada disparo gasta 1 ${esc(a.ammo.toLowerCase().replace(/s$/,''))}. Restam <b>${it?esc(it.q):0}</b>. Use o botão Disparar para descontar.</p>`)}
+ const d=$('#ainfo');$('#aiT').textContent=a.n;$('#aiS').textContent=sp?(sp.l?sp.l+'º círculo':'Truque')+(sp.c?' · concentração':'')+(sp.en?' · '+sp.en:''):'Ataque com arma';
+ $('#aiB').innerHTML=rows.join('');try{d.showModal()}catch(e){d.setAttribute('open','')}}
+let aiT=null,aiOn=false,aiX=0,aiY=0;
+document.addEventListener('pointerdown',e=>{aiOn=false;const r=e.target.closest&&e.target.closest('.ar');if(!r||e.target.closest('.ab,.die,button'))return;aiX=e.clientX;aiY=e.clientY;clearTimeout(aiT);aiT=setTimeout(()=>{aiOn=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}atkInfo(+r.dataset.ai)},450)},true);
+document.addEventListener('pointermove',e=>{if(aiT&&Math.hypot(e.clientX-aiX,e.clientY-aiY)>8){clearTimeout(aiT);aiT=null}},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(aiT);aiT=null},true));
+document.addEventListener('click',e=>{if(aiOn){e.stopPropagation();e.preventDefault();aiOn=false}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ar'))e.preventDefault()});
+$('#aiX').onclick=()=>$('#ainfo').close();$('#ainfo').addEventListener('click',e=>{if(e.target===$('#ainfo'))$('#ainfo').close()});
 /* itens */
+
 function renderItems(){
  const box=$('#items');box.textContent='';
  S.it.forEach(it=>{
