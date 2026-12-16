@@ -133,6 +133,7 @@ button:disabled{opacity:.4;cursor:default}
    <button class="tab" role="tab" id="t-grimorio" data-t="grimorio" aria-selected="false">Grimório</button>
    <button class="tab" role="tab" id="t-personagem" data-t="personagem" aria-selected="false">Personagem</button>
    <button class="tab" role="tab" id="t-inventario" data-t="inventario" aria-selected="false">Inventário</button>
+   <button class="tab" role="tab" id="t-evolucao" data-t="evolucao" aria-selected="false">Evolução</button>
    <button class="tab" role="tab" id="t-mapas" data-t="mapas" aria-selected="false">Mapas</button>
    <button class="tab" role="tab" id="t-notas" data-t="notas" aria-selected="false">Notas</button>
   </div>
@@ -193,6 +194,10 @@ main{padding-block:24px 120px}
    <div class="pips" id="s1Pips"></div>
    <div class="rh"><h3>Espaços de 2º círculo</h3><label class="mxi">máx <input id="f-s2max" type="number" inputmode="numeric" min="0" data-k="s2max"></label></div>
    <div class="pips" id="s2Pips"></div>
+   <div class="sl" data-need="3"><div class="rh"><h3>Espaços de 3º círculo</h3><label class="mxi">máx <input id="f-s3max" type="number" inputmode="numeric" min="0" data-k="s3max"></label></div>
+   <div class="pips" id="s3Pips"></div></div>
+   <div class="sl" data-need="4"><div class="rh"><h3>Espaços de 4º círculo</h3><label class="mxi">máx <input id="f-s4max" type="number" inputmode="numeric" min="0" data-k="s4max"></label></div>
+   <div class="pips" id="s4Pips"></div></div>
    <span class="lbl">Toque para gastar ou devolver. Tracejado: criado com pontos.</span>
   </div>
   <div class="card rc">
@@ -203,6 +208,10 @@ main{padding-block:24px 120px}
     <button data-cv="p2">3 pts → espaço 2º</button>
     <button data-cv="s1">Espaço 1º → 1 pt</button>
     <button data-cv="s2">Espaço 2º → 2 pts</button>
+    <button data-cv="p3" data-need="3">5 pts → espaço 3º</button>
+    <button data-cv="s3" data-need="3">Espaço 3º → 3 pts</button>
+    <button data-cv="p4" data-need="4">6 pts → espaço 4º</button>
+    <button data-cv="s4" data-need="4">Espaço 4º → 4 pts</button>
    </div>
   </div>
   <div class="card rc">
@@ -416,6 +425,50 @@ tr:last-child td{border-bottom:0}
 </section>
 
 <style>
+.evh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px 20px;margin-bottom:22px}
+.evh .big{font:400 clamp(28px,4vw,40px)/1.05 Fondamento,serif}
+.evh .big b{font:600 1em Inter,sans-serif;color:var(--sv)}
+.evh p{margin:6px 0 0;color:var(--mu);font-size:15px;max-width:62ch}
+.lvup{border-color:var(--ac);background:#3a1622;font-size:16px;padding:0 20px;min-height:52px}
+.tl{display:grid;gap:10px}
+.lvl{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:0}
+.lvl>summary{padding:12px 16px;min-height:56px;display:flex;align-items:center;gap:12px;font-weight:400;list-style:none;cursor:pointer}
+.lvl>summary::-webkit-details-marker{display:none}
+.lvl .ln{font:600 15px Inter,sans-serif;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ln);flex:none}
+.lvl .lt{font:400 21px/1.1 Fondamento,serif}
+.lvl .ls{font-size:13px;color:var(--mu);margin-left:auto;text-align:right}
+.lvl.next{border-color:var(--ac)}.lvl.next .ln{border-color:var(--ac);background:#3a1622}
+.lvl.done{opacity:.55}.lvl.done .ln{background:var(--sv);color:#1b1522;border-color:var(--sv)}
+.lvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 16px 16px}
+.lvb h4{margin:0 0 6px;font:600 13px Inter,sans-serif;color:var(--mu)}
+.lvb ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px;line-height:1.5}
+.lvb .ch li::marker{color:var(--ac)}.lvb .gt li::marker{color:var(--sv)}
+.opg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.op{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.op.rec{border-color:var(--sv);box-shadow:0 0 0 3px #bba7dd1a}
+.op h3{font-size:20px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.op h3 small{font:italic 13px Inter,sans-serif;color:var(--mu)}
+.op p{margin:0;font-size:14.5px;line-height:1.55;color:#ddd5e3}
+.op .why{font-size:13.5px;color:var(--sv)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bd{font-size:12px;border:1px solid var(--ln);border-radius:99px;padding:1px 8px;color:var(--mu)}
+.bd.r{border-color:var(--sv);color:var(--sv)}
+.note{font-size:14px;color:var(--mu);margin:-4px 0 14px;max-width:75ch;line-height:1.55}
+.callout{background:#2e2340;border:1px solid var(--sv);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px;line-height:1.55}
+@media(max-width:640px){.evh{grid-template-columns:1fr}.lvb{grid-template-columns:1fr}.lvl .ls{display:none}}
+</style>
+<section class="pane" id="p-evolucao" role="tabpanel" aria-labelledby="t-evolucao" hidden>
+ <div class="evh"><div><div class="big" id="evNow"></div><p id="evTxt"></p></div><button class="lvup" id="lvUp"></button></div>
+ <div class="sec"><div class="sh"><h2>Nível a nível</h2><span class="lbl">Regras do Livro do Jogador 2014, Xanathar e opcionais de Tasha (confirme com o mestre).</span></div><div class="tl" id="tl"></div></div>
+ <div class="sec"><div class="sh"><h2>Atributo ou talento</h2><span class="lbl">Níveis 4, 8, 12, 16 e 19</span></div><div class="callout" id="asiRec"></div><div class="opg" id="opFeat"></div></div>
+ <div class="sec"><div class="sh"><h2>Truque novo</h2><span class="lbl">Níveis 4 e 10</span></div><div class="opg" id="opCan"></div></div>
+ <div class="sec"><div class="sh"><h2>Magias de 1º e 2º círculo</h2><span class="lbl">Para a magia nova do nível 4 ou para trocar uma que você não usa</span></div><p class="note">A cada nível você pode trocar 1 magia conhecida por outra da lista. Raio de Bruxa perde força com o tempo e é a candidata natural à troca.</p><div class="opg" id="opS12"></div></div>
+ <div class="sec"><div class="sh"><h2>Magias de 3º círculo</h2><span class="lbl">A partir do nível 5</span></div><div class="opg" id="opS3"></div></div>
+ <div class="sec"><div class="sh"><h2>Metamagia</h2><span class="lbl">Nova no nível 10; troca possível nos níveis de atributo (opcional de Tasha)</span></div><p class="note">Nym já tem Duplicada e Elevada.</p><div class="opg" id="opMeta"></div></div>
+ <div class="sec"><div class="sh"><h2>Mais adiante na Magia das Sombras</h2></div><div class="opg" id="opFar"></div></div>
+</section>
+
+<style>
 .msw{display:flex;gap:6px;flex-wrap:wrap}
 .msw button{border-radius:99px;font-family:Fondamento,serif;font-size:18px}
 .msw button[aria-pressed=true]{border-color:var(--ac);background:#2e2340}
@@ -564,11 +617,12 @@ main.wrap{padding-top:32px;padding-bottom:120px}
 .rb.cdb strong small{font-size:13px}
 .legend{margin:-4px 0 14px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);gap:6px 16px!important}
 .legend .cn{flex-basis:auto!important;margin-left:auto;text-align:right}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:4px 0 0}
+.kv{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,auto);margin:4px 0 0}
 .kv dt,.kv dd{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--ln);margin:0}
 .kv dt{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .kv dt small{font-size:12px;color:var(--mu)}
-.kv dd{justify-content:flex-end;gap:8px}
+.kv dd{justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-block:6px}
+#dvPips{gap:4px}#dvPips .pip{width:22px;height:22px}
 .kv dd b{font:600 18px Inter,sans-serif}
 .kv .die{width:26px;height:26px}
 .res{align-items:start}
@@ -621,7 +675,7 @@ const AT=[['for','Força'],['des','Destreza'],['con','Constituição'],['int','I
 const SK=[['Acrobacia','des'],['Adestrar Animais','sab'],['Arcanismo','int'],['Atletismo','for'],['Atuação','car'],['Enganação','car'],['Furtividade','des'],['História','int'],['Intimidação','car'],['Intuição','sab'],['Investigação','int'],['Medicina','sab'],['Natureza','int'],['Percepção','sab'],['Persuasão','car'],['Prestidigitação','des'],['Religião','int'],['Sobrevivência','sab']];
 const SAVES=['con','car'];
 const ITEMS=[['Besta leve',1],['Virotes',20],['Adagas',2],['Varinha (foco arcano)',1],['Kit de herbalismo',1],['Estojo de pergaminhos',1],['Cobertor de inverno',1],['Roupas comuns',1],['Mochila',1],['Saco de dormir',1],['Kit de refeição',1],['Pederneira',1],['Odre',1],['Corda de cânhamo (15 m)',1],['Tochas',10],['Rações',10]];
-const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
+const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
 const merge=(d,s)=>{for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))merge(d[k],s[k]);else d[k]=s[k]}return d};
 let S=DEF();
 const LK='nym-vesper-ficha';
@@ -729,11 +783,9 @@ $('#amt').onkeydown=e=>{if(e.key==='Enter')$('#bDano').click()};
 $('#bDV').onclick=()=>{if(S.dv<=0){show('Dados de vida','—','Nenhum disponível','fail');return}push();S.dv--;applyAll();save();const m=mod(S.a.con);show('Gaste um dado de vida',die(6)+(m?'<small> '+sg(m)+'</small>':''),'Role o d6'+(m?' '+sg(m):'')+' e coloque o resultado em Cura.','')};
 
 /* recursos */
-function conv(t){const M=num(S.ptsMax);let msg='';
- if(t==='p1'){if(S.pts<2)msg='Precisa de 2 pontos';else{push();S.pts-=2;S.s1++}}
- if(t==='p2'){if(S.pts<3)msg='Precisa de 3 pontos';else{push();S.pts-=3;S.s2++}}
- if(t==='s1'){if(S.s1<1)msg='Sem espaço de 1º';else if(S.pts>=M)msg='Pontos já no máximo';else{push();S.s1--;S.pts=Math.min(M,S.pts+1)}}
- if(t==='s2'){if(S.s2<1)msg='Sem espaço de 2º';else if(S.pts>=M)msg='Pontos já no máximo';else{push();S.s2--;S.pts=Math.min(M,S.pts+2)}}
+function conv(t){const M=num(S.ptsMax),L=+t.slice(1),cost={1:2,2:3,3:5,4:6}[L];let msg='';
+ if(t[0]==='p'){if(S.pts<cost)msg=`Precisa de ${cost} pontos`;else{push();S.pts-=cost;S['s'+L]++}}
+ else{if(S['s'+L]<1)msg=`Sem espaço de ${L}º`;else if(S.pts>=M)msg='Pontos já no máximo';else{push();S['s'+L]--;S.pts=Math.min(M,S.pts+L)}}
  if(msg)show('Fonte de Magia','—',msg,'fail');else{recompute();save()}}
 $('#tum').onclick=()=>{push();S.tum=!S.tum;recompute();save()};
 $('#bConc').onclick=()=>{if(!S.conc)return;push();S.conc='';applyAll();save()};
@@ -747,8 +799,7 @@ function ask(h,p,opts){$('#dH').textContent=h;$('#dP').textContent=p;const o=$('
 function cast(i){const s=SP[i];
  if(!s.l)return resolve(s,0);
  const o=[];
- if(s.l<=1)o.push(['Espaço de 1º',`${S.s1} disponível(is)`,()=>{S.s1--;resolve(s,1)},S.s1<1]);
- o.push(['Espaço de 2º',`${S.s2} disponível(is)`,()=>{S.s2--;resolve(s,2)},S.s2<1]);
+ for(let L=Math.max(1,s.l);L<=4;L++){if(L>2&&!num(S['s'+L+'max'])&&!S['s'+L])continue;const k='s'+L;o.push([`Espaço de ${L}º`,`${S[k]} disponível(is)${L>s.l?' · conjurada em nível maior':''}`,()=>{S[k]--;resolve(s,L)},S[k]<1])}
  if(s.pt)o.push(['2 pontos de feitiçaria',`Nym enxerga dentro · ${S.pts} pontos`,()=>{S.pts-=2;resolve(s,'pt')},S.pts<2]);
  const cc=s.c&&S.conc?`Isso encerra a concentração em ${S.conc}.`:s.c?'Magia de concentração.':'';
  ask('Lançar '+s.n,('Como pagar? '+cc).trim(),o.map(x=>[x[0],x[1],()=>{push();x[2]()},x[3]]));
@@ -758,8 +809,8 @@ function resolve(s,how){
  if(s.c){if(S.conc&&S.conc!==s.n)extra=`Concentração em ${S.conc} encerrada. `;S.conc=s.n}
  const M=A(),P=num(S.prof),cd=8+P+M.car;
  if(s.a!=null){const a=ATK[s.a];
-  if(a.t==='cd')show(s.n,'CD '+cd,`${extra}Resistência de ${a.sv==='CON'?'Constituição':'Inteligência'}. Se falhar: ${a.d[0]}d${a.d[1]} ${a.ty}${a.n==='Despedaçar'?' (passou: metade)':''}.`,'info');
-  else{const up=how===2&&s.n==='Raio de Bruxa';show(s.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>',`${extra}Ataque contra a CA. Acertou: ${up?2:a.d[0]}d${a.d[1]} ${a.ty}.`,'')}
+  if(a.t==='cd')show(s.n,'CD '+cd,`${extra}Resistência de ${a.sv==='CON'?'Constituição':'Inteligência'}. Se falhar: ${a.d[0]+(a.n==='Despedaçar'&&how>2?how-2:0)}d${a.d[1]} ${a.ty}${a.n==='Despedaçar'?' (passou: metade)':''}.`,'info');
+  else{const up=s.n==='Raio de Bruxa'&&how>1?how:0;show(s.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>',`${extra}Ataque contra a CA. Acertou: ${up||a.d[0]}d${a.d[1]} ${a.ty}.`,'')}
  }else show(s.n,'✦',(extra+(s.l?'Lançada'+(how==='pt'?' com 2 pontos':how?` com espaço de ${how}º`:''):'Truque usado')).trim(),'info');
  applyAll();save();
 }
@@ -852,6 +903,84 @@ vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
 vw.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e);mZoom(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
 vw.addEventListener('dblclick',e=>{const p=rel(e);mZoom(2,p.x,p.y)});
 
+/* evolução */
+const LV={3:[2,3,4,4,[4,2,0,0]],4:[2,4,5,5,[4,3,0,0]],5:[3,5,5,6,[4,3,2,0]],6:[3,6,5,7,[4,3,3,0]],7:[3,7,5,8,[4,3,3,1]],8:[3,8,5,9,[4,3,3,2]],9:[4,9,5,10,[4,3,3,3]],10:[4,10,6,11,[4,3,3,3]]};
+const TL={
+ 4:{t:'Atributo ou talento',g:['PV: +1d6 (ou 4) + Constituição','Pontos de feitiçaria: 4','Espaços: 4 de 1º e 3 de 2º círculo','Truques conhecidos: 5','Magias conhecidas: 5'],c:['+2 em um atributo, +1 em dois, ou um talento','1 truque novo','1 magia nova de 1º ou 2º círculo','Pode trocar 1 magia conhecida','Opcional (Tasha): trocar 1 Metamagia ou 1 truque']},
+ 5:{t:'Magias de 3º círculo',g:['PV: +1d6 (ou 4) + Constituição','Proficiência +3: CD de magia e ataque mágico sobem 1','2 espaços de 3º círculo','Pontos de feitiçaria: 5','Truques mais fortes: Toque Arrepiante 2d8, Infestação 2d6','Magias conhecidas: 6','Opcional (Tasha): Orientação Mágica, 1 ponto para rolar de novo um teste de atributo que falhou'],c:['1 magia nova de 1º a 3º círculo','Pode trocar 1 magia conhecida']},
+ 6:{t:'Cão do Mau Agouro',g:['PV: +1d6 (ou 4) + Constituição','Cão do Mau Agouro: ação bônus e 3 pontos, um cão sombrio persegue um alvo que você vê a até 36 m; perto dele, o alvo tem desvantagem nas resistências contra suas magias','3 espaços de 3º círculo','Pontos de feitiçaria: 6','Magias conhecidas: 7'],c:['1 magia nova de 1º a 3º círculo','Pode trocar 1 magia conhecida']},
+ 7:{t:'Magias de 4º círculo',g:['PV: +1d6 (ou 4) + Constituição','1 espaço de 4º círculo','Pontos de feitiçaria: 7','Magias conhecidas: 8'],c:['1 magia nova de 1º a 4º círculo','Pode trocar 1 magia conhecida']},
+ 8:{t:'Atributo ou talento',g:['PV: +1d6 (ou 4) + Constituição','2 espaços de 4º círculo','Pontos de feitiçaria: 8','Magias conhecidas: 9'],c:['+2 em um atributo, +1 em dois, ou um talento','1 magia nova de 1º a 4º círculo','Pode trocar 1 magia conhecida','Opcional (Tasha): trocar 1 Metamagia ou 1 truque']},
+ 9:{t:'Magias de 5º círculo',g:['PV: +1d6 (ou 4) + Constituição','Proficiência +4','1 espaço de 5º círculo','Pontos de feitiçaria: 9','Magias conhecidas: 10'],c:['1 magia nova de 1º a 5º círculo','Pode trocar 1 magia conhecida']},
+ 10:{t:'Terceira Metamagia',g:['PV: +1d6 (ou 4) + Constituição','2 espaços de 5º círculo','Pontos de feitiçaria: 10','Truques conhecidos: 6','Magias conhecidas: 11'],c:['1 opção nova de Metamagia','1 truque novo','1 magia nova de 1º a 5º círculo','Pode trocar 1 magia conhecida']}};
+const OP={
+ feat:[
+  ['Toque Sombrio','Shadow Touched',['Tasha','+1 CAR'],'Ganha Invisibilidade e uma magia de 1º círculo de ilusão ou necromancia (por exemplo Imagem Silenciosa ou Raio de Enfermidade). Cada uma 1 vez grátis por descanso longo e depois com espaços. Não contam no limite de magias conhecidas.','Combina com a origem sombria e soma 2 magias à lista curta do feiticeiro.',1],
+  ['Toque Feérico','Fey Touched',['Tasha','+1 CAR'],'Ganha Passo Nebuloso e uma magia de 1º círculo de adivinhação ou encantamento (por exemplo Comando ou Sussurros Dissonantes). Mesmas regras de uso do Toque Sombrio.','Passo Nebuloso salva um feiticeiro de 14 PV todo combate.',1],
+  ['Conjurador de Guerra','War Caster',['Livro do Jogador'],'Vantagem nos testes de Constituição para manter concentração, conjura com as mãos ocupadas e pode usar uma magia no lugar de um ataque de oportunidade.','Bom para quem usa muita concentração: Lâmina Sombria, Força Fantasmagórica, Escuridão.',0],
+  ['Ator','Actor',['Livro do Jogador','+1 CAR'],'Vantagem em Enganação e Atuação para se passar por outra pessoa e imita vozes e sons.','Feito para um changeling que troca de rosto.',0],
+  ['Sortudo','Lucky',['Livro do Jogador'],'3 pontos de sorte por descanso longo para rolar de novo um ataque, teste ou resistência, ou forçar nova rolagem de um ataque contra você.','Sobrevivência pura, sem aumentar atributo.',0],
+  ['Telepático','Telepathic',['Tasha','+1 CAR'],'Fala telepaticamente a até 18 m e ganha Detectar Pensamentos 1 vez grátis por descanso longo.','Útil em infiltração, mais fraco que os dois "Toques".',0]],
+ can:[
+  ['Lasca Mental','Mind Sliver',['Tasha'],'Resistência de Inteligência; falhou: 1d6 psíquico e −1d4 no próximo teste de resistência do alvo.','Use antes de Força Fantasmagórica: o alvo fica mais fácil de prender.',1],
+  ['Mão Mágica','Mage Hand',['Livro do Jogador'],'Mão espectral que pega e manipula objetos a até 9 m.','Utilidade que nenhum truque atual do Nym cobre.',1],
+  ['Lâmina Trovejante','Booming Blade',['Tasha'],'Ataque corpo a corpo com arma; se o alvo se mover, sofre trovão extra.','Funciona com a Lâmina Sombria, que é uma arma.',0],
+  ['Mensagem','Message',['Livro do Jogador'],'Sussurra uma mensagem a até 36 m e recebe a resposta.','Ótima para emboscadas e para o grupo combinar no escuro.',0],
+  ['Raio de Fogo','Fire Bolt',['Livro do Jogador'],'Ataque à distância de 36 m, 1d10 fogo.','O maior dano de truque, sem a desvantagem do Toque Arrepiante de perto.',0]],
+ s12:[
+  ['Escudo','Shield',['1º','reação'],'+5 na CA até o seu próximo turno, inclusive contra o ataque que ativou.','Com CA 11 e 14 PV, é a melhor defesa disponível.',1],
+  ['Passo Nebuloso','Misty Step',['2º','ação bônus'],'Teleporta 9 m para um lugar que você vê.','Fuga e reposicionamento, sem gastar a ação.',1],
+  ['Imobilizar Pessoa','Hold Person',['2º','conc.'],'Resistência de Sabedoria; falhou: humanoide paralisado e acertos de perto viram crítico.','Com Magia Duplicada prende dois alvos.',0],
+  ['Imagem Espelhada','Mirror Image',['2º'],'Três cópias ilusórias que desviam ataques. Sem concentração.','Defesa forte e no tema de ilusão.',0],
+  ['Invisibilidade','Invisibility',['2º','conc.'],'Um alvo fica invisível até atacar ou conjurar.','Pule se pegar o talento Toque Sombrio, que já a dá.',0],
+  ['Sugestão','Suggestion',['2º','conc.'],'Resistência de Sabedoria; o alvo segue uma sugestão razoável por até 8 horas.','Muito forte fora de combate.',0],
+  ['Teia','Web',['2º','conc.'],'Área de 6 m que deixa criaturas impedidas.','Controle de grupo, sem pegar aliados se bem posicionada.',0]],
+ s3:[
+  ['Padrão Hipnótico','Hypnotic Pattern',['3º','conc.'],'Cubo de 9 m; quem falhar em Sabedoria fica enfeitiçado e incapacitado.','Ilusão que encerra lutas inteiras.',1],
+  ['Contramágica','Counterspell',['3º','reação'],'Anula uma magia sendo conjurada.','Essencial contra conjuradores inimigos.',1],
+  ['Medo','Fear',['3º','conc.'],'Cone de 9 m; quem falhar em Sabedoria larga o que segura e foge.','Ilusão no tema sombrio.',0],
+  ['Bola de Fogo','Fireball',['3º'],'Esfera de 6 m, 8d6 fogo; passou na resistência, metade.','Dano em área clássico.',0],
+  ['Velocidade','Haste',['3º','conc.'],'Um aliado ganha ação extra, +2 CA e o dobro de deslocamento.','Melhor num guerreiro do grupo.',0],
+  ['Passo Trovejante','Thunder Step',['3º'],'Teleporta 27 m levando um aliado e causa 3d10 trovão onde saiu.','Fuga com dano.',0],
+  ['Voo','Fly',['3º','conc.'],'Um alvo voa a 18 m por até 10 minutos.','Exploração e fuga.',0]],
+ meta:[
+  ['Sutil','Subtle Spell',['1 ponto'],'Conjura sem componentes verbais e somáticos.','Ninguém percebe a magia: ideal para um changeling disfarçado.',1],
+  ['Acelerada','Quickened Spell',['2 pontos'],'Magia de 1 ação vira ação bônus.','Dois efeitos fortes no mesmo turno.',1],
+  ['Cuidadosa','Careful Spell',['1 ponto'],'Até CAR criaturas passam automaticamente na resistência.','Protege aliados do Despedaçar.',0],
+  ['Busca','Seeking Spell',['2 pontos','Tasha'],'Rola de novo um ataque de magia que errou.','Bom para Toque Arrepiante e Raio de Bruxa.',0],
+  ['Estendida','Extended Spell',['1 ponto'],'Duração dobrada, até 24 horas.','Pouco usada no dia a dia.',0],
+  ['Transmutada','Transmuted Spell',['1 ponto','Tasha'],'Troca o tipo de dano entre ácido, frio, fogo, elétrico, veneno e trovão.','Contorna resistências.',0]],
+ far:[
+  ['Cão do Mau Agouro','Nível 6',['3 pontos'],'Invoca um lobo atroz sombrio de tamanho médio, com PV temporários iguais à metade do seu nível de feiticeiro. Ele atravessa criaturas e objetos e caça o alvo até 5 minutos.','',0],
+  ['Caminhar nas Sombras','Nível 14',['ação bônus'],'Na penumbra ou no escuro, teleporta até 36 m para outro ponto escuro.','',0],
+  ['Forma Umbral','Nível 18',['6 pontos'],'Por 1 minuto, resistência a todo dano exceto energia e radiante e atravessa objetos.','',0]]};
+const opCard=([n,en,b,tx,why,rec])=>{const a=mk('article',{className:'op'+(rec?' rec':'')});const h=mk('h3',{textContent:n});h.append(mk('small',{textContent:en}));a.append(h);
+ const bd=mk('div',{className:'badges'});if(rec)bd.append(mk('span',{className:'bd r',textContent:'Boa para o Nym'}));b.forEach(x=>bd.append(mk('span',{className:'bd',textContent:x})));a.append(bd,mk('p',{textContent:tx}));if(why)a.append(mk('p',{className:'why',textContent:why}));return a};
+[['opFeat','feat'],['opCan','can'],['opS12','s12'],['opS3','s3'],['opMeta','meta'],['opFar','far']].forEach(([id,k])=>{const b=$('#'+id);OP[k].forEach(o=>b.append(opCard(o)))});
+function renderEvo(){const n=num(S.nivel),nx=n+1;
+ $('#evNow').innerHTML='Nível <b>'+n+'</b>'+(TL[nx]?' → <b>'+nx+'</b>':'');
+ $('#evTxt').textContent=TL[nx]?`No nível ${nx}: ${TL[nx].t.toLowerCase()}. "Subir de nível" atualiza sozinho o que é garantido (PV, proficiência, pontos, espaços e dados de vida); as escolhas ficam com você.`:'A ficha automatiza a subida até o nível 10.';
+ const b=$('#lvUp');b.textContent=TL[nx]?'Subir para o nível '+nx:'Nível máximo da ficha';b.disabled=!(TL[nx]&&LV[n]);
+ const tl=$('#tl');tl.textContent='';
+ Object.keys(TL).map(Number).forEach(L=>{const d=mk('details',{className:'lvl'+(L===nx?' next':L<=n?' done':'')});d.open=L===nx;
+  const su=mk('summary');su.append(mk('span',{className:'ln',textContent:L}),mk('span',{className:'lt',textContent:TL[L].t}),mk('span',{className:'ls',textContent:L<=n?'Concluído':L===nx?'Próximo nível':'Mais adiante'}));
+  const body=mk('div',{className:'lvb'});[['Garantido','gt',TL[L].g],['Você escolhe','ch',TL[L].c]].forEach(([h,c,arr])=>{const w=mk('div');w.append(mk('h4',{textContent:h}));const ul=mk('ul',{className:c});arr.forEach(x=>ul.append(mk('li',{textContent:x})));w.append(ul);body.append(w)});
+  d.append(su,body);tl.append(d)});
+ const car=num(S.a.car);
+ $('#asiRec').textContent=car>=20?'Carisma já está em 20: um talento rende mais que aumentar atributo.':car%2===0?`Carisma ${car} é par: +2 em Carisma (vai a ${car+2}) aumenta em 1 a CD e o ataque de todas as magias. É a escolha mais forte agora; os talentos abaixo valem mais no nível 8.`:`Carisma ${car} é ímpar: um talento com +1 CAR (Toque Sombrio ou Toque Feérico) leva a ${car+1}, aumenta CD e ataque e ainda dá duas magias. É a melhor troca.`;
+}
+function levelUp(){const n=num(S.nivel),nx=n+1;if(!LV[n]||!LV[nx])return;const m=mod(S.a.con);
+ $('#dH').textContent='Subir para o nível '+nx;$('#dP').textContent=`PV novos: role ${'1d6'}${m?' '+sg(m):''} ou use a média (${4+m}).`;
+ const o=$('#dO');o.textContent='';const inp=mk('input',{type:'number',inputMode:'numeric',min:'1',max:'6',placeholder:'Resultado do d6'});inp.setAttribute('aria-label','Resultado do d6');
+ const go=hp=>{dlg.close();push();const [p0,pt0,,,sl0]=LV[n],[p1,pt1,,,sl1]=LV[nx];S.nivel=nx;S.prof=p1;S.ptsMax=num(S.ptsMax)+(pt1-pt0);S.pts=Math.min(S.ptsMax,num(S.pts)+(pt1-pt0));
+  [1,2,3,4].forEach((L,i)=>{const d=sl1[i]-sl0[i];S['s'+L+'max']=num(S['s'+L+'max'])+d;S['s'+L]=num(S['s'+L])+d});
+  S.pvMax=num(S.pvMax)+hp;S.pv=num(S.pv)+hp;S.dvMax=nx;S.dv=num(S.dv)+1;applyAll();save();renderEvo();show('Nível '+nx,'✦',`+${hp} PV. Veja abaixo o que escolher.`,'info')};
+ const b1=mk('button');b1.append(mk('b',{textContent:'Usar a média'}),mk('span',{textContent:'+'+Math.max(1,4+m)+' PV'}));b1.onclick=()=>go(Math.max(1,4+m));
+ const b2=mk('button');b2.append(mk('b',{textContent:'Usar o que rolei'}),mk('span',{textContent:'d6'+(m?' '+sg(m):'')}));b2.onclick=()=>{const v=num(inp.value);if(v<1||v>6){inp.focus();return}go(Math.max(1,v+m))};
+ const c=mk('button',{textContent:'Cancelar'});c.onclick=()=>dlg.close();
+ o.append(inp,b2,b1,c);try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+$('#lvUp').onclick=levelUp;
+
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
@@ -908,7 +1037,7 @@ function recompute(){
  const rep=t=>t.replaceAll('{atk}',sg(atk)).replaceAll('{cd}',cd).replaceAll('{fin}',sg(fin)).replaceAll('{fm}',fm(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P));
  SP.forEach((s,i)=>{c('spd-'+i,rep(s.tx));const a=s.a!=null?ATK[s.a]:null;c('spk-'+i,a?(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P))):'');$(`[data-sp="${i}"]`).classList.toggle('cc',S.conc===s.n);
   h('spdice-'+i,a?dieHTML(a.d[0],a.d[1],0):'');
-  const btn=$(`[data-cast="${i}"]`);if(s.l)btn.disabled=!(S.s2>0||(s.l<=1&&S.s1>0)||(s.pt&&S.pts>=2))});
+  const btn=$(`[data-cast="${i}"]`);if(s.l)btn.disabled=!([1,2,3,4].some(L=>L>=s.l&&S['s'+L]>0)||(s.pt&&S.pts>=2))});
  FT.forEach((f,i)=>c('ft-'+i,rep(f[2])));
  c('gold',(num(S.c.pc)/100+num(S.c.pp)/10+num(S.c.pe)/2+num(S.c.po)+num(S.c.pl)*10).toLocaleString('pt-BR',{maximumFractionDigits:2}));
  const mx=Math.max(1,num(S.pvMax)),f=Math.max(0,Math.min(1,num(S.pv)/mx)),ft=Math.min(1,(num(S.pv)+num(S.pvTemp))/mx);
@@ -919,23 +1048,24 @@ function recompute(){
  pips($('#msPips'),S.ms,3,'','ms');
  pips($('#mfPips'),S.mf,3,'x','mf');
  pips($('#s1Pips'),S.s1,num(S.s1max),'','s1');
- pips($('#s2Pips'),S.s2,num(S.s2max),'','s2');
+ pips($('#s2Pips'),S.s2,num(S.s2max),'','s2');pips($('#s3Pips'),S.s3,num(S.s3max),'','s3');pips($('#s4Pips'),S.s4,num(S.s4max),'','s4');
+ $$('[data-need]').forEach(el=>{const L=el.dataset.need;el.hidden=!num(S['s'+L+'max'])&&!S['s'+L]});
  pips($('#ptPips'),S.pts,num(S.ptsMax),'x','pts');
  $('#tum').textContent=S.tum?'Usada':'Disponível';$('#tum').classList.toggle('on',!S.tum);
  $('#concBox').classList.toggle('on',!!S.conc);$('#bConc').disabled=!S.conc;
 }
 function applyAll(){
  $$('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.k);el.value=v??''});
- renderItems();renderSes();renderNpc();renderMap();recompute();$$('.nc textarea').forEach(grow);
+ renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();$$('.nc textarea').forEach(grow);
 }
 
 /* descanso longo */
-$('#bLongo').onclick=()=>ask('Descanso longo','Recupera PV, espaços, pontos, Força do Túmulo e metade dos dados de vida. Zera PV temporários, testes contra a morte e concentração; espaços criados com pontos somem.',[['Descansar','8 horas',()=>{push();S.pv=num(S.pvMax);S.pvTemp=0;S.s1=num(S.s1max);S.s2=num(S.s2max);S.pts=num(S.ptsMax);S.tum=false;S.conc='';S.ms=0;S.mf=0;S.dv=Math.min(num(S.dvMax),S.dv+Math.max(1,Math.floor(num(S.dvMax)/2)));show('Descanso longo','✦','Tudo recuperado','info');applyAll();save()}]]);
+$('#bLongo').onclick=()=>ask('Descanso longo','Recupera PV, espaços, pontos, Força do Túmulo e metade dos dados de vida. Zera PV temporários, testes contra a morte e concentração; espaços criados com pontos somem.',[['Descansar','8 horas',()=>{push();S.pv=num(S.pvMax);S.pvTemp=0;S.s1=num(S.s1max);S.s2=num(S.s2max);S.s3=num(S.s3max);S.s4=num(S.s4max);S.pts=num(S.ptsMax);S.tum=false;S.conc='';S.ms=0;S.mf=0;S.dv=Math.min(num(S.dvMax),S.dv+Math.max(1,Math.floor(num(S.dvMax)/2)));show('Descanso longo','✦','Tudo recuperado','info');applyAll();save()}]]);
 
 /* abas */
 const go=(t,sc)=>{if(sc){const y=$('.bar').offsetTop;if(scrollY>y)scrollTo({top:y})}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);if(t==='notas')$$('#p-notas textarea').forEach(grow);if(t==='mapas'){mSize();grow($('#mNote'))}};
 $$('.tab').forEach(t=>t.onclick=()=>{go(t.dataset.t,1);t.scrollIntoView({inline:'nearest',block:'nearest'});if(location.hash!=='#'+t.dataset.t)history.replaceState(null,'','#'+t.dataset.t)});
-const h0=location.hash.slice(1);if(['combate','grimorio','personagem','inventario','mapas','notas'].includes(h0))go(h0);
+const h0=location.hash.slice(1);if(['combate','grimorio','personagem','inventario','evolucao','mapas','notas'].includes(h0))go(h0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if($(`.tab[data-t="${h}"]`))go(h)});
 
 $('#legend').innerHTML=[4,6,8,10,12,20].map(n=>`<span>${die(n)}<small>d${n}</small></span>`).join('')+'<small class="cn">Crítico (20 natural): role o dobro de dados de dano</small>';
