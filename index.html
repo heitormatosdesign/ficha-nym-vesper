@@ -307,9 +307,10 @@ main{padding-block:24px 120px}
 <section class="pane" id="p-grimorio" role="tabpanel" aria-labelledby="t-grimorio" hidden>
  <div class="sec">
   <div class="sh"><h2>Grimório</h2>
-   <div class="flt" id="flt"><button data-fl="all" aria-pressed="true">Todas</button><button data-fl="0" aria-pressed="false">Truques</button><button data-fl="1" aria-pressed="false">1º círculo</button><button data-fl="2" aria-pressed="false">2º círculo</button></div>
+   <button class="pkb" id="pkOpen">Escolher magias</button>
   </div>
-  <p class="lbl" style="margin:-4px 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
+  <div class="flt" id="flt" style="margin-bottom:10px"></div>
+  <p class="lbl" style="margin:0 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
   <div class="spl" id="spells"></div>
  </div>
  <div class="sec">
@@ -474,7 +475,7 @@ tr:last-child td{border-bottom:0}
  <div class="sec"><div class="sh"><h2>Nível a nível</h2><span class="lbl">Regras do Livro do Jogador 2014, Xanathar e opcionais de Tasha (confirme com o mestre).</span></div><div class="tl" id="tl"></div></div>
  <div class="sec"><div class="sh"><h2>Atributo ou talento</h2><span class="lbl">Níveis 4, 8, 12, 16 e 19</span></div><div class="callout" id="asiRec"></div><div class="opg" id="opFeat"></div></div>
  <div class="sec"><div class="sh"><h2>Truque novo</h2><span class="lbl">Níveis 4 e 10</span></div><div class="opg" id="opCan"></div></div>
- <div class="sec"><div class="sh"><h2>Magias de 1º e 2º círculo</h2><span class="lbl">Para a magia nova do nível 4 ou para trocar uma que você não usa</span></div><p class="note">A cada nível você pode trocar 1 magia conhecida por outra da lista. Raio de Bruxa perde força com o tempo e é a candidata natural à troca.</p><div class="opg" id="opS12"></div></div>
+ <div class="sec"><div class="sh"><h2>Magias de 1º e 2º círculo</h2><span class="lbl">Para a magia nova do nível 4 ou para trocar uma que você não usa</span></div><p class="note">Toque em Aprender para colocar a magia no Grimório. Para trocar uma que já conhece, abra Magias → Escolher magias e toque em Esquecer. Raio de Bruxa perde força com o tempo e é a candidata natural à troca.</p><div class="opg" id="opS12"></div></div>
  <div class="sec"><div class="sh"><h2>Magias de 3º círculo</h2><span class="lbl">A partir do nível 5</span></div><div class="opg" id="opS3"></div></div>
  <div class="sec"><div class="sh"><h2>Metamagia</h2><span class="lbl">Nova no nível 10; troca possível nos níveis de atributo (opcional de Tasha)</span></div><p class="note">Nym já tem Duplicada e Elevada.</p><div class="opg" id="opMeta"></div></div>
  <div class="sec"><div class="sh"><h2>Mais adiante na Magia das Sombras</h2></div><div class="opg" id="opFar"></div></div>
@@ -697,6 +698,25 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
 .mv2 b{color:var(--hp,var(--ink))}
 .mbar2{display:block;width:54px;height:4px;border-radius:4px;background:#2c2336;margin-top:4px;overflow:hidden}
 .mbar2 i{display:block;height:100%;background:var(--hp,var(--ac));transition:width .3s}
+.pkb{border-color:var(--sv);background:#2e2340}
+dialog.pick{width:min(640px,calc(100% - 32px));max-width:none}
+.pkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pkc{display:flex;gap:8px;font-size:13px}
+.pkc span{border:1px solid var(--ln);border-radius:99px;padding:3px 10px;color:var(--ink)}
+.pkc .ov{border-color:var(--ac);color:#ffc2cd}
+#pkLv{margin-bottom:10px}
+.pkl{display:grid;gap:8px;max-height:58vh;overflow:auto;padding-right:2px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pn2);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+.pr.kn{border-color:var(--sv)}
+.pr b{font:400 19px Fondamento,serif}
+.pr small{color:var(--mu);font-style:italic;font-size:12.5px}
+.pr p{margin:4px 0 0;font-size:13.5px;color:var(--mu);line-height:1.45}
+.pr button{min-width:104px}
+button.ln{border-color:var(--sv)}
+button.fg{color:#ffc2cd;border-color:#6b2a39}
+.bd.k{border-color:var(--sv);color:var(--ink)}
+.op button.ln{justify-self:start;margin-top:6px}
+@media(max-width:700px){.pkl{max-height:none}.pr{padding:10px}.pr button{min-width:0;padding:0 12px;font-size:14px}}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -784,6 +804,13 @@ main.wrap{padding-top:32px;padding-bottom:120px}
  </div>
  <button id="maisX" style="width:100%;margin-top:10px">Fechar</button>
 </dialog>
+<dialog id="pick" class="sheet pick"><div class="grab"></div>
+ <div class="pkh"><h2>Escolher magias</h2><div class="pkc" id="pkCount"></div></div>
+ <p class="lbl" style="margin:4px 0 10px">Ao subir de nível você aprende as novas e pode trocar 1: toque em Esquecer numa e Aprender em outra.</p>
+ <div class="flt" id="pkLv"><button data-pl="0">Truques</button><button data-pl="1">1º</button><button data-pl="2">2º</button><button data-pl="3">3º</button><button data-pl="4">4º</button></div>
+ <div class="pkl" id="pkList"></div>
+ <button id="pkX" style="width:100%;margin-top:12px">Pronto</button>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
 <dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
 
@@ -793,7 +820,7 @@ const AT=[['for','Força'],['des','Destreza'],['con','Constituição'],['int','I
 const SK=[['Acrobacia','des'],['Adestrar Animais','sab'],['Arcanismo','int'],['Atletismo','for'],['Atuação','car'],['Enganação','car'],['Furtividade','des'],['História','int'],['Intimidação','car'],['Intuição','sab'],['Investigação','int'],['Medicina','sab'],['Natureza','int'],['Percepção','sab'],['Persuasão','car'],['Prestidigitação','des'],['Religião','int'],['Sobrevivência','sab']];
 const SAVES=['con','car'];
 const ITEMS=[['Besta leve',1],['Virotes',20],['Adagas',2],['Varinha (foco arcano)',1],['Kit de herbalismo',1],['Estojo de pergaminhos',1],['Cobertor de inverno',1],['Roupas comuns',1],['Mochila',1],['Saco de dormir',1],['Kit de refeição',1],['Pederneira',1],['Odre',1],['Corda de cânhamo (15 m)',1],['Tochas',10],['Rações',10]];
-const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
+const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,kn:['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'],pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
 const merge=(d,s)=>{for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))merge(d[k],s[k]);else d[k]=s[k]}return d};
 let S=DEF();
 const LK='nym-vesper-ficha';
@@ -842,25 +869,6 @@ const die=s=>{const [p,y,col]=SH[s];return `<svg class="die" viewBox="0 0 40 40"
 const dieHTML=(n,s,b)=>`<span class="dg">${n>1?'<small>'+n+'×</small>':''}${die(s)}${b?'<small>'+sg(b)+'</small>':''}</span>`;
 const dieTxt=(n,s,b)=>n+'d'+s+(b?' '+sg(b):'');
 /* dados dos ataques e magias */
-const ATK=[
- {n:'Toque Arrepiante',t:'sp',d:[1,8],ty:'necrótico',o:'Truque · 36 m · alvo não se cura até o seu próximo turno'},
- {n:'Infestação',t:'cd',sv:'CON',d:[1,6],ty:'veneno',o:'Truque · 9 m · alvo anda 1,5 m em direção aleatória'},
- {n:'Despedaçar',t:'cd',sv:'CON',d:[3,8],ty:'trovejante',o:'2º · 18 m · esfera de 3 m · passou = metade'},
- {n:'Lâmina Sombria',t:'fin',d:[2,8],m:1,ty:'psíquico',o:'2º · ação bônus · conc. · vantagem no escuro/penumbra'},
- {n:'Raio de Bruxa',t:'sp',d:[1,12],ty:'elétrico',o:'1º · 9 m · conc. · depois 1d12 automático com a ação'},
- {n:'Força Fantasmagórica',t:'cd',sv:'INT',d:[1,6],ty:'psíquico',o:'2º · 18 m · conc. · 1d6 por turno, ilusão que só o alvo vê'},
- {n:'Besta leve',t:'des',d:[1,8],m:1,ty:'perfurante',ammo:'Virotes',o:'24/96 m · duas mãos · gasta 1 virote'},
- {n:'Adaga',t:'fin',d:[1,4],m:1,ty:'perfurante',o:'Acuidade · leve · arremesso 6/18 m'}];
-const SP=[
- {n:'Toque Arrepiante',en:'Chill Touch',l:0,a:0,mt:'Ação · 36 m · V, S · 1 rodada',tx:'Mão fantasma gelada. Acertou: 1d8 necrótico; o alvo não recupera PV até o início do seu próximo turno. Morto-vivo atingido tem desvantagem para atacar você.',tp:'Com inimigo a 1,5 m, o ataque tem desvantagem. Ótimo contra quem se cura.'},
- {n:'Infestação',en:'Infestation',l:0,a:1,mt:'Ação · 9 m · V, S, M · instantânea',tx:'Falhou na resistência de Constituição: 1d6 veneno e o alvo anda 1,5 m em direção aleatória (1d4: N, S, L, O), sem gastar movimento nem provocar ataque de oportunidade.',tp:'Use contra CA alta, ou com o alvo à beira de um penhasco. Mortos-vivos costumam ser imunes a veneno.'},
- {n:'Ilusão Menor',en:'Minor Illusion',l:0,mt:'Ação · 9 m · S, M · 1 min',tx:'Um som ou a imagem de um objeto parado de até 1,5 m. Quem desconfiar gasta uma ação: Investigação contra CD {cd}. Tocar na imagem a revela.',tp:'Sem componente verbal: disfarçado, dá para lançar sem ninguém ouvir.'},
- {n:'Prestidigitação',en:'Prestidigitation',l:0,mt:'Ação · 3 m · V, S · até 1 h',tx:'Pequenos efeitos: acender ou apagar tochas, limpar, esquentar ou temperar comida, marcar, faísca, cheiro, bibelô ilusório. Até 3 efeitos duradouros.',tp:'Apague as tochas inimigas: você enxerga 36 m no escuro e a Lâmina Sombria ganha vantagem.'},
- {n:'Raio de Bruxa',en:'Witch Bolt',l:1,c:1,a:4,mt:'Ação · 9 m · V, S, M · conc. 1 min',tx:'Acertou: 1d12 elétrico. Nos turnos seguintes, use a ação para causar 1d12 automático. Acaba se usar a ação para outra coisa, o alvo passar de 9 m ou ficar atrás de cobertura total.',tp:'Num espaço de 2º, o primeiro dano vira 2d12.'},
- {n:'Escuridão',en:'Darkness',l:2,c:1,pt:2,mt:'Ação · 18 m · V, M · conc. 10 min',tx:'Esfera de 4,5 m de raio que visão no escuro não atravessa. Lançada com 2 pontos, Nym enxerga dentro: vantagem para ele, desvantagem contra ele.',tp:'Aliados ficam cegos dentro. Combine um sinal com o grupo.'},
- {n:'Força Fantasmagórica',en:'Phantasmal Force',l:2,c:1,a:5,mt:'Ação · 18 m · V, S, M · conc. 1 min',tx:'Falhou na resistência de Inteligência: só o alvo vê uma ilusão de até um cubo de 3 m e acredita nela. 1d6 psíquico por turno se puder ferir. Saída: ação + Investigação CD {cd}.',tp:'Funciona em mortos-vivos e constructos. Elevada (3 pontos) dá desvantagem no teste.'},
- {n:'Lâmina Sombria',en:'Shadow Blade',l:2,c:1,mt:'Ação bônus · pessoal · V, S · conc. 1 min',tx:'Cria uma lâmina de sombra: ataque {fin}, 2d8 {fm} psíquico. Vantagem com o alvo na penumbra ou no escuro. Acuidade, leve, arremesso 6/18 m.',tp:'Usa Destreza, não Carisma. No turno em que a cria, a outra magia só pode ser um truque.'},
- {n:'Despedaçar',en:'Shatter',l:2,a:2,mt:'Ação · 18 m · V, S, M · instantânea',tx:'Esfera de 3 m: resistência de Constituição; falhou 3d8 trovejante, passou metade. Pedra, cristal e metal têm desvantagem.',tp:'Pega aliados na área e faz muito barulho.'}];
 const FT=[
  ['Conjuração','Feiticeiro','Carisma · CD {cd} · ataque {atk}. Magias conhecidas, sempre disponíveis. Ao subir de nível, pode trocar uma.'],
  ['Fonte de Magia','Feiticeiro','Pontos de feitiçaria por descanso longo. Ação bônus: 2 pontos = espaço de 1º, 3 = espaço de 2º; ou gaste um espaço e ganhe pontos igual ao círculo.'],
@@ -872,9 +880,6 @@ const FT=[
  ['Descoberta','Eremita','Nym descobriu algo único na reclusão. Anote na aba Notas depois de combinar com o mestre.']];
 
 /* construção estática */
-$('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
-const ML=['Tempo','Alcance','Componentes','Duração'];
-$('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${s.l}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
 $('#feats').innerHTML=FT.map((f,i)=>`<article><div class="o">${f[1]}</div><h3>${f[0]}</h3><p data-c="ft-${i}"></p></article>`).join('');
 $('#attrs').innerHTML=AT.map(([k,n])=>`<div class="at"><span class="n">${n}</span><span class="m" data-c="m-${k}"></span><input id="f-${k}" type="number" inputmode="numeric" min="1" max="30" data-k="a.${k}" aria-label="Valor de ${n}"><span class="s${SAVES.includes(k)?' pf':''}">${SAVES.includes(k)?'● ':''}resist. <span data-c="sv-${k}"></span></span></div>`).join('');
 $('#skills').innerHTML=SK.map(([n,a],i)=>`<div class="sk" id="sk${i}"><button class="dot" data-skp="${i}" aria-label="Proficiência em ${n}"><i></i></button><div class="r"><span>${n}</span><b data-c="sk-${i}"></b></div><span class="a">${a.toUpperCase()}</span></div>`).join('');
@@ -888,7 +893,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.hp){hp(+b.dataset.hp)}
  if(b.dataset.cv){conv(b.dataset.cv)}
  if(b.dataset.cast){cast(+b.dataset.cast)}
- if(b.dataset.fl){$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.spc').forEach(c=>c.hidden=b.dataset.fl!=='all'&&c.dataset.l!==b.dataset.fl)}
+ if(b.dataset.fl){spFl=b.dataset.fl;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.spc').forEach(c=>c.hidden=spFl!=='all'&&c.dataset.l!==spFl)}
 });
 const hitB=(a,M,P)=>a.t==='sp'?P+M.car:a.t==='fin'?P+Math.max(M.for,M.des):P+M.des;
 const dmM=(a,M)=>a.t==='fin'?Math.max(M.for,M.des):M.des;
@@ -926,9 +931,10 @@ function resolve(s,how){
  let extra='';
  if(s.c){if(S.conc&&S.conc!==s.n)extra=`Concentração em ${S.conc} encerrada. `;S.conc=s.n}
  const M=A(),P=num(S.prof),cd=8+P+M.car;
- if(s.a!=null){const a=ATK[s.a];
-  if(a.t==='cd')show(s.n,'CD '+cd,`${extra}Resistência de ${a.sv==='CON'?'Constituição':'Inteligência'}. Se falhar: ${a.d[0]+(a.n==='Despedaçar'&&how>2?how-2:0)}d${a.d[1]} ${a.ty}${a.n==='Despedaçar'?' (passou: metade)':''}.`,'info');
-  else{const up=s.n==='Raio de Bruxa'&&how>1?how:0;show(s.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>',`${extra}Ataque contra a CA. Acertou: ${up||a.d[0]}d${a.d[1]} ${a.ty}.`,'')}
+ if(s.a!=null){const a=ATK[s.a],L0=Math.max(1,s.l),nd=a.d[0]+(a.up&&how>L0?(how-L0)*a.up:0);
+  if(a.t==='cd')show(s.n,'CD '+cd,`${extra}Resistência de ${SVN[a.sv]||a.sv}. Se falhar: ${nd}d${a.d[1]} ${a.ty}${a.half?' (passou: metade)':''}.`,'info');
+  else show(s.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>',`${extra}Ataque contra a CA. Acertou: ${nd}d${a.d[1]} ${a.ty}.`,'')
+ }else if(s.sv){show(s.n,'CD '+cd,`${extra}Resistência de ${SVN[s.sv]}.`,'info')
  }else show(s.n,'✦',(extra+(s.l?'Lançada'+(how==='pt'?' com 2 pontos':how?` com espaço de ${how}º`:''):'Truque usado')).trim(),'info');
  applyAll();save();
 }
@@ -1074,7 +1080,7 @@ const OP={
   ['Forma Umbral','Nível 18',['6 pontos'],'Por 1 minuto, resistência a todo dano exceto energia e radiante e atravessa objetos.','',0]]};
 const opCard=([n,en,b,tx,why,rec])=>{const a=mk('article',{className:'op'+(rec?' rec':'')});const h=mk('h3',{textContent:n});h.append(mk('small',{textContent:en}));a.append(h);
  const bd=mk('div',{className:'badges'});if(rec)bd.append(mk('span',{className:'bd r',textContent:'Boa para o Nym'}));b.forEach(x=>bd.append(mk('span',{className:'bd',textContent:x})));a.append(bd,mk('p',{textContent:tx}));if(why)a.append(mk('p',{className:'why',textContent:why}));return a};
-[['opFeat','feat'],['opCan','can'],['opS12','s12'],['opS3','s3'],['opMeta','meta'],['opFar','far']].forEach(([id,k])=>{const b=$('#'+id);OP[k].forEach(o=>b.append(opCard(o)))});
+[['opFeat','feat'],['opMeta','meta'],['opFar','far']].forEach(([id,k])=>{const b=$('#'+id);OP[k].forEach(o=>b.append(opCard(o)))});
 function renderEvo(){const n=num(S.nivel),nx=n+1;
  $('#evNow').innerHTML='Nível <b>'+n+'</b>'+(TL[nx]?' → <b>'+nx+'</b>':'');
  $('#evTxt').textContent=TL[nx]?`No nível ${nx}: ${TL[nx].t.toLowerCase()}. "Subir de nível" atualiza sozinho o que é garantido (PV, proficiência, pontos, espaços e dados de vida); as escolhas ficam com você.`:'A ficha automatiza a subida até o nível 10.';
@@ -1139,6 +1145,94 @@ $('#f-nivel').addEventListener('change',e=>{const want=Math.round(num(e.target.v
  S.dvMax=want;S.dv=Math.min(want,num(S.dv)+Math.max(0,want-old));
  S.glow=['nivel','dv','pts','evo',...(p1!==p0?['prof']:[]),...[1,2,3,4].filter((L,i)=>sl1[i]!==sl0[i]).map(L=>'s'+L)];
  lvOld=want;applyAll();save();show('Nível '+want,'✦','Proficiência, pontos, espaços e dados de vida ajustados. Ajuste o PV máximo se precisar.','info')});
+const SVN={CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',DES:'Destreza',CAR:'Carisma'};
+const CAT=[
+ {id:'toque',n:'Toque Arrepiante',en:'Chill Touch',l:0,mt:'Ação · 36 m · V, S · 1 rodada',k:{t:'sp',d:[1,8],ty:'necrótico',o:'Truque · 36 m · alvo não se cura até o seu próximo turno'},tx:'Mão fantasma gelada. Acertou: 1d8 necrótico; o alvo não recupera PV até o início do seu próximo turno. Morto-vivo atingido tem desvantagem para atacar você.',tp:'Com inimigo a 1,5 m, o ataque tem desvantagem. Ótimo contra quem se cura.'},
+ {id:'infest',n:'Infestação',en:'Infestation',l:0,mt:'Ação · 9 m · V, S, M · instantânea',k:{t:'cd',sv:'CON',d:[1,6],ty:'veneno',o:'Truque · 9 m · alvo anda 1,5 m em direção aleatória'},tx:'Falhou na resistência de Constituição: 1d6 veneno e o alvo anda 1,5 m em direção aleatória (1d4: N, S, L, O), sem gastar movimento nem provocar ataque de oportunidade.',tp:'Use contra CA alta, ou com o alvo à beira de um penhasco. Mortos-vivos costumam ser imunes a veneno.'},
+ {id:'ilusao',n:'Ilusão Menor',en:'Minor Illusion',l:0,mt:'Ação · 9 m · S, M · 1 min',tx:'Um som ou a imagem de um objeto parado de até 1,5 m. Quem desconfiar gasta uma ação: Investigação contra CD {cd}. Tocar na imagem a revela.',tp:'Sem componente verbal: disfarçado, dá para lançar sem ninguém ouvir.'},
+ {id:'presti',n:'Prestidigitação',en:'Prestidigitation',l:0,mt:'Ação · 3 m · V, S · até 1 h',tx:'Pequenos efeitos: acender ou apagar tochas, limpar, esquentar ou temperar comida, marcar, faísca, cheiro, bibelô ilusório. Até 3 efeitos duradouros.',tp:'Apague as tochas inimigas: você enxerga 36 m no escuro e a Lâmina Sombria ganha vantagem.'},
+ {id:'lasca',n:'Lasca Mental',en:'Mind Sliver',l:0,rec:1,mt:'Ação · 18 m · V · 1 rodada',k:{t:'cd',sv:'INT',d:[1,6],ty:'psíquico',o:'Truque · 18 m · −1d4 no próximo teste de resistência'},tx:'Falhou na resistência de Inteligência: 1d6 psíquico e o alvo subtrai 1d4 do próximo teste de resistência antes do fim do seu próximo turno.',tp:'Use antes de Força Fantasmagórica: o alvo fica mais fácil de prender.'},
+ {id:'mao',n:'Mão Mágica',en:'Mage Hand',l:0,rec:1,mt:'Ação · 9 m · V, S · 1 min',tx:'Mão espectral que pega, abre e carrega objetos de até 5 kg a até 9 m. Não ataca.',tp:'Abrir portas e pegar itens de longe, sem se expor.'},
+ {id:'mensagem',n:'Mensagem',en:'Message',l:0,mt:'Ação · 36 m · V, S, M · 1 rodada',tx:'Sussurra uma mensagem a uma criatura a até 36 m; só ela ouve e pode responder sussurrando.',tp:'Combinar emboscadas no escuro.'},
+ {id:'raioFogo',n:'Raio de Fogo',en:'Fire Bolt',l:0,mt:'Ação · 36 m · V, S · instantânea',k:{t:'sp',d:[1,10],ty:'fogo',o:'Truque · 36 m · acende objetos inflamáveis'},tx:'Ataque mágico à distância: 1d10 fogo. Objetos inflamáveis que ninguém carrega pegam fogo.',tp:'O maior dano de truque, sem a desvantagem do Toque Arrepiante de perto.'},
+ {id:'raioGelo',n:'Raio de Gelo',en:'Ray of Frost',l:0,mt:'Ação · 18 m · V, S · instantânea',k:{t:'sp',d:[1,8],ty:'frio',o:'Truque · 18 m · alvo perde 3 m de deslocamento'},tx:'Ataque mágico à distância: 1d8 frio e o alvo perde 3 m de deslocamento até o início do seu próximo turno.',tp:'Bom para fugir de quem corre atrás de você.'},
+ {id:'toqueChoc',n:'Toque Chocante',en:'Shocking Grasp',l:0,mt:'Ação · toque · V, S · instantânea',k:{t:'sp',d:[1,8],ty:'elétrico',o:'Truque · toque · alvo fica sem reações'},tx:'Ataque mágico corpo a corpo, com vantagem contra quem usa armadura de metal: 1d8 elétrico e o alvo não pode usar reações até o turno dele.',tp:'Para escapar sem levar ataque de oportunidade.'},
+ {id:'lamTrov',n:'Lâmina Trovejante',en:'Booming Blade',l:0,mt:'Ação · 1,5 m · S, M · 1 rodada',tx:'Ataque corpo a corpo com uma arma. Se acertar e o alvo se mover por vontade própria antes do seu próximo turno, sofre 1d8 trovejante.',tp:'Funciona com a Lâmina Sombria, que é uma arma.'},
+ {id:'raio',n:'Raio de Bruxa',en:'Witch Bolt',l:1,c:1,mt:'Ação · 9 m · V, S, M · conc. 1 min',k:{t:'sp',d:[1,12],up:1,ty:'elétrico',o:'1º · 9 m · conc. · depois 1d12 automático com a ação'},tx:'Acertou: 1d12 elétrico. Nos turnos seguintes, use a ação para causar 1d12 automático. Acaba se usar a ação para outra coisa, o alvo passar de 9 m ou ficar atrás de cobertura total.',tp:'Perde força com o tempo: boa candidata para trocar.'},
+ {id:'escudo',n:'Escudo',en:'Shield',l:1,rec:1,mt:'Reação · pessoal · V, S · 1 rodada',tx:'+5 na CA até o início do seu próximo turno, inclusive contra o ataque que ativou, e Mísseis Mágicos não te atingem.',tp:'Com CA 11, é a melhor defesa disponível.'},
+ {id:'misseis',n:'Mísseis Mágicos',en:'Magic Missile',l:1,mt:'Ação · 36 m · V, S · instantânea',tx:'Três dardos que nunca erram, cada um com 1d4+1 de energia; podem ir para alvos diferentes. +1 dardo por círculo acima do 1º.',tp:'Dano garantido para acabar com quem está quase caindo.'},
+ {id:'silImg',n:'Imagem Silenciosa',en:'Silent Image',l:1,c:1,mt:'Ação · 18 m · V, S, M · conc. 10 min',tx:'Imagem de até um cubo de 4,5 m, sem som nem cheiro, que você move com uma ação. Investigação contra CD {cd} revela.',tp:'Ilusão grande e duradoura: muros falsos, esconderijos, distrações.'},
+ {id:'raioEnf',n:'Raio de Enfermidade',en:'Ray of Sickness',l:1,mt:'Ação · 18 m · V, S · instantânea',k:{t:'sp',d:[2,8],up:1,ty:'veneno',o:'1º · 18 m · resistência de CON ou envenenado'},tx:'Ataque mágico à distância: 2d8 veneno, e o alvo faz resistência de Constituição ou fica envenenado até o fim do seu próximo turno.',tp:'Dano alto para o 1º círculo.'},
+ {id:'ondaTrov',n:'Onda Trovejante',en:'Thunderwave',l:1,mt:'Ação · cubo de 4,5 m · V, S · instantânea',k:{t:'cd',sv:'CON',d:[2,8],up:1,ty:'trovejante',o:'1º · cubo de 4,5 m a partir de você · empurra 3 m'},tx:'Cubo de 4,5 m saindo de você: resistência de Constituição; falhou 2d8 trovejante e é empurrado 3 m; passou, metade.',tp:'Afasta quem te cercou.'},
+ {id:'absorver',n:'Absorver Elementos',en:'Absorb Elements',l:1,mt:'Reação · pessoal · S · 1 rodada',tx:'Ao sofrer dano ácido, frio, fogo, elétrico ou trovejante: resistência a esse tipo até o seu próximo turno, e seu próximo ataque corpo a corpo causa +1d6 dele.',tp:'Protege de bolas de fogo e baforadas.'},
+ {id:'escuridao',n:'Escuridão',en:'Darkness',l:2,c:1,pt:2,sub:1,mt:'Ação · 18 m · V, M · conc. 10 min',tx:'Esfera de 4,5 m de raio que visão no escuro não atravessa. Lançada com 2 pontos, Nym enxerga dentro: vantagem para ele, desvantagem contra ele.',tp:'Vem da Magia das Sombras e não conta no limite. Aliados ficam cegos dentro.'},
+ {id:'forca',n:'Força Fantasmagórica',en:'Phantasmal Force',l:2,c:1,mt:'Ação · 18 m · V, S, M · conc. 1 min',k:{t:'cd',sv:'INT',d:[1,6],ty:'psíquico',o:'2º · 18 m · conc. · 1d6 por turno, ilusão que só o alvo vê'},tx:'Falhou na resistência de Inteligência: só o alvo vê uma ilusão de até um cubo de 3 m e acredita nela. 1d6 psíquico por turno se puder ferir. Saída: ação + Investigação CD {cd}.',tp:'Funciona em mortos-vivos e constructos. Elevada (3 pontos) dá desvantagem no teste.'},
+ {id:'lamina',n:'Lâmina Sombria',en:'Shadow Blade',l:2,c:1,mt:'Ação bônus · pessoal · V, S · conc. 1 min',k:{t:'fin',d:[2,8],m:1,ty:'psíquico',o:'2º · ação bônus · conc. · vantagem no escuro/penumbra'},tx:'Cria uma lâmina de sombra: ataque {fin}, 2d8 {fm} psíquico. Vantagem com o alvo na penumbra ou no escuro. Acuidade, leve, arremesso 6/18 m.',tp:'Usa Destreza, não Carisma. No turno em que a cria, a outra magia só pode ser um truque.'},
+ {id:'despedacar',n:'Despedaçar',en:'Shatter',l:2,mt:'Ação · 18 m · V, S, M · instantânea',k:{t:'cd',sv:'CON',d:[3,8],up:1,half:1,ty:'trovejante',o:'2º · 18 m · esfera de 3 m · passou = metade'},tx:'Esfera de 3 m: resistência de Constituição; falhou 3d8 trovejante, passou metade. Pedra, cristal e metal têm desvantagem.',tp:'Pega aliados na área e faz muito barulho.'},
+ {id:'passoNeb',n:'Passo Nebuloso',en:'Misty Step',l:2,rec:1,mt:'Ação bônus · pessoal · V · instantânea',tx:'Teleporta até 9 m para um espaço desocupado que você vê.',tp:'Fuga e reposicionamento, sem gastar a ação.'},
+ {id:'imobilizar',n:'Imobilizar Pessoa',en:'Hold Person',l:2,c:1,sv:'SAB',mt:'Ação · 18 m · V, S, M · conc. 1 min',tx:'Resistência de Sabedoria; falhou: o humanoide fica paralisado e acertos a até 1,5 m viram crítico. Repete o teste no fim de cada turno dele.',tp:'Com Magia Duplicada prende dois.'},
+ {id:'imgEsp',n:'Imagem Espelhada',en:'Mirror Image',l:2,rec:1,mt:'Ação · pessoal · V, S · 1 min',tx:'Três duplicatas ilusórias; cada ataque contra você pode acertar uma delas no lugar. Sem concentração.',tp:'Defesa forte e no tema de ilusão.'},
+ {id:'invis',n:'Invisibilidade',en:'Invisibility',l:2,c:1,mt:'Ação · toque · V, S, M · conc. 1 h',tx:'Uma criatura fica invisível até atacar ou conjurar. +1 alvo por círculo acima do 2º.',tp:'Pule se pegar o talento Toque Sombrio, que já a dá.'},
+ {id:'sugestao',n:'Sugestão',en:'Suggestion',l:2,c:1,sv:'SAB',mt:'Ação · 9 m · V, M · conc. 8 h',tx:'Resistência de Sabedoria; falhou: o alvo segue uma sugestão razoável de uma ou duas frases.',tp:'Muito forte fora de combate.'},
+ {id:'teia',n:'Teia',en:'Web',l:2,c:1,sv:'DES',mt:'Ação · 18 m · V, S, M · conc. 1 h',tx:'Cubo de 6 m de teias: terreno difícil, e quem estiver nelas faz resistência de Destreza para não ficar impedido.',tp:'Controle de grupo.'},
+ {id:'raioArd',n:'Raio Ardente',en:'Scorching Ray',l:2,mt:'Ação · 36 m · V, S · instantânea',k:{t:'sp',d:[2,6],ty:'fogo',o:'2º · 36 m · 3 raios, um ataque para cada'},tx:'Três raios, cada um com seu próprio ataque mágico: 2d6 fogo por acerto. +1 raio por círculo acima do 2º.',tp:'Maior dano de alvo único no 2º círculo.'},
+ {id:'acoite',n:'Açoite Mental de Tasha',en:"Tasha's Mind Whip",l:2,mt:'Ação · 27 m · V · 1 rodada',k:{t:'cd',sv:'INT',d:[3,6],half:1,ty:'psíquico',o:'2º · 27 m · limita o próximo turno do alvo'},tx:'Resistência de Inteligência; falhou: 3d6 psíquico e no próximo turno o alvo só faz uma coisa e não usa reações. Passou: metade.',tp:'Trava um chefe por um turno.'},
+ {id:'padrao',n:'Padrão Hipnótico',en:'Hypnotic Pattern',l:3,c:1,rec:1,sv:'SAB',mt:'Ação · 36 m · S, M · conc. 1 min',tx:'Cubo de 9 m: quem falhar na resistência de Sabedoria fica enfeitiçado e incapacitado até sofrer dano ou ser sacudido.',tp:'Ilusão que encerra lutas inteiras.'},
+ {id:'contra',n:'Contramágica',en:'Counterspell',l:3,rec:1,mt:'Reação · 18 m · S · instantânea',tx:'Interrompe uma magia sendo conjurada. Se for de 4º círculo ou mais, faça um teste de Carisma contra CD 10 + o círculo dela.',tp:'Essencial contra conjuradores inimigos.'},
+ {id:'medo',n:'Medo',en:'Fear',l:3,c:1,sv:'SAB',mt:'Ação · cone de 9 m · V, S, M · conc. 1 min',tx:'Cone de 9 m: quem falhar na resistência de Sabedoria larga o que segura, fica amedrontado e foge de você.',tp:'Ilusão no tema sombrio.'},
+ {id:'bolaFogo',n:'Bola de Fogo',en:'Fireball',l:3,mt:'Ação · 45 m · V, S, M · instantânea',k:{t:'cd',sv:'DES',d:[8,6],up:1,half:1,ty:'fogo',o:'3º · 45 m · esfera de 6 m · passou = metade'},tx:'Esfera de 6 m de raio: resistência de Destreza; falhou 8d6 fogo, passou metade.',tp:'Dano em área clássico.'},
+ {id:'velocidade',n:'Velocidade',en:'Haste',l:3,c:1,mt:'Ação · 9 m · V, S, M · conc. 1 min',tx:'Um aliado ganha +2 de CA, deslocamento dobrado, vantagem em resistências de Destreza e uma ação extra limitada. Quando acaba, ele perde um turno.',tp:'Melhor num guerreiro do grupo.'},
+ {id:'passoTrov',n:'Passo Trovejante',en:'Thunder Step',l:3,mt:'Ação · 27 m · V · instantânea',k:{t:'cd',sv:'CON',d:[3,10],up:1,half:1,ty:'trovejante',o:'3º · teleporta 27 m · explosão de 3 m onde saiu'},tx:'Teleporta até 27 m, podendo levar um aliado. Quem estiver a até 3 m de onde você saiu faz resistência de Constituição: 3d10 trovejante, metade se passar.',tp:'Fuga com dano.'},
+ {id:'voo',n:'Voo',en:'Fly',l:3,c:1,mt:'Ação · toque · V, S, M · conc. 10 min',tx:'Uma criatura ganha deslocamento de voo de 18 m.',tp:'Exploração e fuga.'},
+ {id:'lentidao',n:'Lentidão',en:'Slow',l:3,c:1,sv:'SAB',mt:'Ação · 36 m · V, S, M · conc. 1 min',tx:'Até 6 criaturas num cubo de 12 m: quem falhar na resistência de Sabedoria fica com metade do deslocamento, −2 na CA e nas resistências de Destreza, sem reações e com ações limitadas.',tp:'Enfraquece um grupo inteiro.'},
+ {id:'invisMaior',n:'Invisibilidade Maior',en:'Greater Invisibility',l:4,c:1,mt:'Ação · toque · V, S · conc. 1 min',tx:'Uma criatura fica invisível mesmo atacando ou conjurando.',tp:'Seus ataques com vantagem e os dos inimigos com desvantagem.'},
+ {id:'porta',n:'Porta Dimensional',en:'Dimension Door',l:4,mt:'Ação · 150 m · V · instantânea',tx:'Teleporta até 150 m, podendo levar um aliado.',tp:'Fuga longa.'},
+ {id:'assassino',n:'Assassino Fantasmagórico',en:'Phantasmal Killer',l:4,c:1,mt:'Ação · 36 m · V, S · conc. 1 min',k:{t:'cd',sv:'SAB',d:[4,10],up:1,ty:'psíquico',o:'4º · 36 m · amedrontado, 4d10 por turno'},tx:'Resistência de Sabedoria; falhou: o alvo fica amedrontado e sofre 4d10 psíquico no fim de cada turno em que falhar de novo.',tp:'O medo levado ao extremo, no tema do Nym.'},
+ {id:'polimorfia',n:'Polimorfia',en:'Polymorph',l:4,c:1,sv:'SAB',mt:'Ação · 18 m · V, S, M · conc. 1 h',tx:'Transforma uma criatura em uma fera. Um inimigo faz resistência de Sabedoria para evitar.',tp:'Neutraliza um inimigo ou fortalece um aliado.'},
+ {id:'banimento',n:'Banimento',en:'Banishment',l:4,c:1,sv:'CAR',mt:'Ação · 18 m · V, S, M · conc. 1 min',tx:'Resistência de Carisma; falhou: o alvo some para outro plano enquanto durar. Criaturas de outros planos não voltam se durar 1 minuto.',tp:'Tira o chefe da luta.'}];
+const WPN=[{n:'Besta leve',t:'des',d:[1,8],m:1,ty:'perfurante',ammo:'Virotes',o:'24/96 m · duas mãos · gasta 1 virote'},{n:'Adaga',t:'fin',d:[1,4],m:1,ty:'perfurante',o:'Acuidade · leve · arremesso 6/18 m'}];
+const KN0=['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'];
+let ATK=[],SP=[],knSig='',spFl='all';
+const ML=['Tempo','Alcance','Componentes','Duração'];
+function buildSpells(force){
+ if(!Array.isArray(S.kn))S.kn=KN0.slice();
+ const sig=S.kn.join(',');if(!force&&sig===knSig)return;knSig=sig;
+ const kn=new Set(S.kn);
+ SP=CAT.filter(c=>c.sub||kn.has(c.id)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n,'pt'));
+ ATK=[];SP.forEach(s=>{s.a=null;if(s.k){s.a=ATK.length;ATK.push({...s.k,n:s.n})}});WPN.forEach(w=>ATK.push(w));
+ $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
+ $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
+ const lv=[...new Set(SP.map(s=>s.l))].sort();if(spFl!=='all'&&!lv.includes(+spFl))spFl='all';
+ $('#flt').innerHTML=`<button data-fl="all" aria-pressed="${spFl==='all'}">Todas</button>`+lv.map(l=>`<button data-fl="${l}" aria-pressed="${spFl===String(l)}">${l?l+'º círculo':'Truques'}</button>`).join('');
+ $$('.spc').forEach(c=>c.hidden=spFl!=='all'&&c.dataset.l!==spFl);
+ renderPick();renderEvoSpells();
+}
+/* limites pelo nível */
+function lim(){const n=num(S.nivel),r=LV[n]||LV[Math.max(3,Math.min(10,n))]||LV[3];let mx=0;r[4].forEach((v,i)=>{if(v>0)mx=i+1});if(n>=9)mx=5;return{c:r[2],s:r[3],mx}}
+function cnt(){const kn=new Set(S.kn||[]);let c=0,s=0;CAT.forEach(x=>{if(kn.has(x.id)&&!x.sub){x.l?s++:c++}});return{c,s}}
+let pkL=0;
+function learn(id){const x=CAT.find(c=>c.id===id);if(!x||(S.kn||[]).includes(id))return;const L=lim(),C=cnt();push();S.kn=[...S.kn,id];buildSpells();recompute();save();
+ const over=x.l?C.s+1>L.s:C.c+1>L.c;show(x.n,'✦',over?`Aprendida. Você passou do limite (${x.l?L.s+' magias':L.c+' truques'}): esqueça uma, a não ser que um talento dê magia extra.`:'Aprendida e já está no Grimório'+(x.k?' e nos Ataques':'')+'.',over?'fail':'info')}
+function forget(id){const x=CAT.find(c=>c.id===id);if(!x)return;push();S.kn=S.kn.filter(k=>k!==id);buildSpells();recompute();save();show(x.n,'✦','Esquecida. Escolha outra no lugar.','info')}
+function renderPick(){const box=$('#pkList');if(!box)return;const L=lim(),C=cnt(),kn=new Set(S.kn||[]);
+ const cc=$('#pkCount');cc.textContent='';const a=mk('span',{className:C.c>L.c?'ov':'',textContent:`Truques ${C.c} de ${L.c}`}),b=mk('span',{className:C.s>L.s?'ov':'',textContent:`Magias ${C.s} de ${L.s}`});cc.append(a,b);
+ $$('#pkLv button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pl===pkL));
+ box.textContent='';
+ CAT.filter(x=>x.l===pkL&&!x.sub).sort((p,q)=>(kn.has(q.id)-kn.has(p.id))||(q.rec||0)-(p.rec||0)||p.n.localeCompare(q.n,'pt')).forEach(x=>{
+  const r=mk('div',{className:'pr'+(kn.has(x.id)?' kn':'')});const t=mk('div');const h=mk('b',{textContent:x.n});t.append(h,mk('small',{textContent:' '+x.en}));
+  const bd=mk('div',{className:'badges'});if(kn.has(x.id))bd.append(mk('span',{className:'bd k',textContent:'Conhecida'}));if(x.rec)bd.append(mk('span',{className:'bd r',textContent:'Boa para o Nym'}));if(x.c)bd.append(mk('span',{className:'bd',textContent:'conc.'}));t.append(bd,mk('p',{textContent:x.tp}));
+  const btn=mk('button');if(kn.has(x.id)){btn.textContent='Esquecer';btn.className='fg';btn.onclick=()=>forget(x.id)}else if(x.l>L.mx){btn.textContent='Nível '+({1:1,2:3,3:5,4:7}[x.l]||'?');btn.disabled=true}else{btn.textContent='Aprender';btn.className='ln';btn.onclick=()=>learn(x.id)}
+  r.append(t,btn);box.append(r)});
+ if(pkL===2)box.append(mk('p',{className:'lbl',textContent:'Escuridão vem da Magia das Sombras: está sempre no Grimório e não conta no limite.'}))}
+function renderEvoSpells(){const kn=new Set(S.kn||[]),L=lim();
+ [['opCan',x=>x.l===0],['opS12',x=>x.l===1||x.l===2],['opS3',x=>x.l===3]].forEach(([id,f])=>{const box=$('#'+id);if(!box)return;box.textContent='';
+  CAT.filter(x=>f(x)&&!x.sub&&!kn.has(x.id)).sort((p,q)=>(q.rec||0)-(p.rec||0)).forEach(x=>{const c=opCard([x.n,x.en,[x.l?x.l+'º':'Truque',...(x.c?['conc.']:[])],x.tx.replace(/\{[a-z]+\}/g,'—'),x.tp,x.rec]);
+   const b=mk('button',{className:'ln'});if(x.l>L.mx){b.textContent='A partir do nível '+({1:1,2:3,3:5,4:7}[x.l]);b.disabled=true}else{b.textContent='Aprender';b.onclick=()=>learn(x.id)}c.append(b);box.append(c)})})}
+
+const pk=$('#pick');
+$('#pkOpen').onclick=()=>{renderPick();try{pk.showModal()}catch(e){pk.setAttribute('open','')}};
+$('#pkLv').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;pkL=+b.dataset.pl;renderPick()};
+$('#pkX').onclick=()=>pk.close();pk.addEventListener('click',e=>{if(e.target===pk)pk.close()});
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
@@ -1193,7 +1287,7 @@ function recompute(){
   h('dm-'+i,dieHTML(a.d[0],a.d[1],a.m?dmM(a,M):0));$('#ah'+i).classList.toggle('cdb',a.t==='cd')});
  const am=S.it.find(x=>x.n==='Virotes');c('ammo',am?am.q:0);
  const rep=t=>t.replaceAll('{atk}',sg(atk)).replaceAll('{cd}',cd).replaceAll('{fin}',sg(fin)).replaceAll('{fm}',fm(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P));
- SP.forEach((s,i)=>{c('spd-'+i,rep(s.tx));const a=s.a!=null?ATK[s.a]:null;c('spk-'+i,a?(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P))):'');$(`[data-sp="${i}"]`).classList.toggle('cc',S.conc===s.n);
+ SP.forEach((s,i)=>{c('spd-'+i,rep(s.tx));const a=s.a!=null?ATK[s.a]:null;c('spk-'+i,a?(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P))):s.sv?'CD '+cd+' '+s.sv:'');$(`[data-sp="${i}"]`).classList.toggle('cc',S.conc===s.n);
   h('spdice-'+i,a?dieHTML(a.d[0],a.d[1],0):'');
   const btn=$(`[data-cast="${i}"]`);if(s.l)btn.disabled=!([1,2,3,4].some(L=>L>=s.l&&S['s'+L]>0)||(s.pt&&S.pts>=2))});
  FT.forEach((f,i)=>c('ft-'+i,rep(f[2])));
@@ -1215,7 +1309,7 @@ function recompute(){
 }
 function applyAll(){
  $$('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.k);el.value=v??''});
- renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();applyGlow();try{if(document.activeElement!==$('#f-nivel'))lvOld=num(S.nivel)}catch(e){}$$('.nc textarea').forEach(grow);
+ buildSpells();renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();applyGlow();try{if(document.activeElement!==$('#f-nivel'))lvOld=num(S.nivel)}catch(e){}$$('.nc textarea').forEach(grow);
 }
 
 /* descanso longo */
