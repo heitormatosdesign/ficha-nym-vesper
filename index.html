@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120e17">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -112,6 +113,7 @@ button:disabled{opacity:.4;cursor:default}
      <button id="bDano" class="dmg">Dano</button>
      <button id="bCura" class="heal">Cura</button>
     </div>
+    <div class="hpst" id="hpSt"><i></i><span id="hpStT"></span></div>
     <label class="tmp">PV temporários <input id="f-pvtemp" type="number" inputmode="numeric" min="0" data-k="pvTemp"></label>
    </div>
    <div class="zero" id="zero" hidden><b>0 PV.</b> Força do Túmulo: resistência de Carisma (d20 <span data-c="saveCar"></span>) contra CD 5 + dano. Não vale contra radiante nem crítico.
@@ -146,7 +148,7 @@ button:disabled{opacity:.4;cursor:default}
    <button class="tab" role="tab" id="t-mapas" data-t="mapas" aria-selected="false">Mapas</button>
    <button class="tab" role="tab" id="t-notas" data-t="notas" aria-selected="false">Notas</button>
   </div>
-  <div class="mhp" id="mhp" aria-label="Pontos de vida"><button class="dmg" data-hp="-1" aria-label="Menos 1 PV">−</button><span class="mv2"><b id="mhpV"></b><small id="mhpM"></small></span><button class="heal" data-hp="1" aria-label="Mais 1 PV">+</button></div>
+  <div class="mhp" id="mhp" aria-label="Pontos de vida"><button class="dmg" data-hp="-1" aria-label="Menos 1 PV">−</button><span class="mv2"><b id="mhpV"></b><small id="mhpM"></small><span class="mbar2"><i id="mhpBar"></i></span></span><button class="heal" data-hp="1" aria-label="Mais 1 PV">+</button></div>
     <button class="save" id="save" type="button" title="Sincronização"><i></i><span id="st">Carregando</span></button>
   <button id="undo" title="Desfazer a última alteração" aria-label="Desfazer">↶<span class="ut"> Desfazer</span></button>
  </div>
@@ -638,6 +640,7 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
  .hpc{width:auto!important;gap:8px!important}
  .hpc .q button,.amt button{min-height:42px;padding:0 6px}
  .tmp input{width:58px}
+ .hpst{font-size:12.5px;padding:3px 10px 3px 8px}
  .bar{position:fixed!important;left:0;right:0;top:0;padding-top:env(safe-area-inset-top);transform:translateY(-110%);transition:transform .22s ease}
  .bar.stuck{transform:none}
  .hq{display:flex!important}
@@ -685,6 +688,15 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
  .mlist button.on{border-color:var(--ac)}
  #bk{padding-bottom:20px!important}
 }
+#f-pv{color:var(--hp,var(--ink))!important;transition:color .3s}
+#f-pv:focus{border-color:transparent!important;box-shadow:none!important;outline:none;text-decoration:underline 2px;text-underline-offset:6px}
+.ring circle#rH{transition:stroke-dashoffset .4s,stroke .4s;filter:none}
+.ring{border-radius:50%;box-shadow:0 0 34px -6px var(--hp,transparent);transition:box-shadow .4s}
+.hpst{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--hp,var(--ink));justify-self:start;border:1px solid color-mix(in srgb,var(--hp,#888) 45%,transparent);background:color-mix(in srgb,var(--hp,#888) 12%,transparent);border-radius:99px;padding:4px 12px 4px 10px}
+.hpst i{width:9px;height:9px;border-radius:50%;background:var(--hp,var(--ink))}
+.mv2 b{color:var(--hp,var(--ink))}
+.mbar2{display:block;width:54px;height:4px;border-radius:4px;background:#2c2336;margin-top:4px;overflow:hidden}
+.mbar2 i{display:block;height:100%;background:var(--hp,var(--ac));transition:width .3s}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -1078,7 +1090,7 @@ function renderEvo(){const n=num(S.nivel),nx=n+1;
 function levelUp(){const n=num(S.nivel),nx=n+1;if(!LV[n]||!LV[nx])return;const m=mod(S.a.con);
  $('#dH').textContent='Subir para o nível '+nx;$('#dP').textContent=`PV novos: role ${'1d6'}${m?' '+sg(m):''} ou use a média (${4+m}).`;
  const o=$('#dO');o.textContent='';const inp=mk('input',{type:'number',inputMode:'numeric',min:'1',max:'6',placeholder:'Resultado do d6'});inp.setAttribute('aria-label','Resultado do d6');
- const go=hp=>{dlg.close();push();const [p0,pt0,,,sl0]=LV[n],[p1,pt1,,,sl1]=LV[nx];S.nivel=nx;S.prof=p1;S.ptsMax=num(S.ptsMax)+(pt1-pt0);S.pts=Math.min(S.ptsMax,num(S.pts)+(pt1-pt0));
+ const go=hp=>{dlg.close();push();const [p0,pt0,,,sl0]=LV[n],[p1,pt1,,,sl1]=LV[nx];S.nivel=nx;try{lvOld=nx}catch(e){}S.prof=p1;S.ptsMax=num(S.ptsMax)+(pt1-pt0);S.pts=Math.min(S.ptsMax,num(S.pts)+(pt1-pt0));
   [1,2,3,4].forEach((L,i)=>{const d=sl1[i]-sl0[i];S['s'+L+'max']=num(S['s'+L+'max'])+d;S['s'+L]=num(S['s'+L])+d});
   S.pvMax=num(S.pvMax)+hp;S.pv=num(S.pv)+hp;S.dvMax=nx;S.dv=num(S.dv)+1;S.glow=['nivel','pv','dv','pts','evo',...(p1!==p0?['prof']:[]),...[1,2,3,4].filter((L,i)=>sl1[i]!==sl0[i]).map(L=>'s'+L)];renderEvo();applyAll();save();show('Nível '+nx,'✦',`+${hp} PV. O que mudou está brilhando; toque para apagar.`,'info')};
  const b1=mk('button');b1.append(mk('b',{textContent:'Usar a média'}),mk('span',{textContent:'+'+Math.max(1,4+m)+' PV'}));b1.onclick=()=>go(Math.max(1,4+m));
@@ -1096,6 +1108,10 @@ function applyGlow(){const on=new Set(S.glow||[]);
 }
 function unglow(e){const g=e.target.closest&&e.target.closest('.glow');if(!g||!S.glow)return;const k=g.dataset.gk;S.glow=S.glow.filter(x=>x!==k);applyGlow();save();try{localStorage.setItem(LK,JSON.stringify(S))}catch(err){}}
 document.addEventListener('pointerdown',unglow,true);document.addEventListener('focusin',unglow,true);
+/* cor da vida: verde → amarelo → laranja → vermelho */
+function hpCol(f){f=Math.max(0,Math.min(1,f));const st=[[0,0],[.15,0],[.35,28],[.6,50],[1,128]];let h=0;
+ for(let i=1;i<st.length;i++){if(f<=st[i][0]){const [a,ha]=st[i-1],[b,hb]=st[i];h=ha+(hb-ha)*((f-a)/(b-a||1));break}}
+ const l=h<40?58:h<70?56:50,sa=h>90?62:80;return `hsl(${h.toFixed(0)} ${sa}% ${l}%)`}
 /* navegação mobile */
 const MORE=['evolucao','mapas','notas'],ms=$('#mais');
 function navSync(){const cur=($('.tab[aria-selected=true]')||{}).dataset?.t||'combate';
@@ -1110,6 +1126,19 @@ ms.addEventListener('click',e=>{if(e.target===ms)ms.close()});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 new MutationObserver(navSync).observe(document.querySelector('.tabs'),{attributes:true,subtree:true,attributeFilter:['aria-selected','class']});
 const barIO=new IntersectionObserver(([en])=>$('.bar').classList.toggle('stuck',!en.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});barIO.observe($('.vit'));
+/* nível digitado: aplica a tabela da classe em toda a ficha */
+let lvOld=num(S.nivel);$('#f-nivel').addEventListener('focus',()=>{lvOld=num(S.nivel)});
+$('#f-nivel').addEventListener('change',e=>{const want=Math.round(num(e.target.value));
+ const old=lvOld;
+ if(!LV[want]){show('Nível','—','A ficha calcula do nível 3 ao 10. Valor mantido.','fail');S.nivel=old;applyAll();save();return}
+ if(want===old)return;
+ if(want===old+1){S.nivel=old;applyAll();levelUp();lvOld=old;return}
+ const [p0,pt0,,,sl0]=LV[old]||LV[3],[p1,pt1,,,sl1]=LV[want];
+ S.nivel=want;S.prof=p1;S.ptsMax=pt1;S.pts=Math.min(pt1,num(S.pts)+Math.max(0,pt1-pt0));
+ [1,2,3,4].forEach((L,i)=>{S['s'+L+'max']=sl1[i];S['s'+L]=Math.min(sl1[i],num(S['s'+L])+Math.max(0,sl1[i]-sl0[i]))});
+ S.dvMax=want;S.dv=Math.min(want,num(S.dv)+Math.max(0,want-old));
+ S.glow=['nivel','dv','pts','evo',...(p1!==p0?['prof']:[]),...[1,2,3,4].filter((L,i)=>sl1[i]!==sl0[i]).map(L=>'s'+L)];
+ lvOld=want;applyAll();save();show('Nível '+want,'✦','Proficiência, pontos, espaços e dados de vida ajustados. Ajuste o PV máximo se precisar.','info')});
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
@@ -1140,7 +1169,7 @@ $('#addF').onsubmit=e=>{e.preventDefault();const n=$('#addN').value.trim();if(!n
 document.addEventListener('focusin',e=>{if(e.target.dataset?.k)snap=JSON.stringify(S)});
 document.addEventListener('input',e=>{const el=e.target,k=el.dataset?.k;if(!k)return;if(snap){H.push(snap);if(H.length>50)H.shift();snap=null;$('#undo').disabled=false}
  set(k,el.type==='number'?(el.value===''?0:num(el.value)):el.value);
- if(k==='nivel'){const n=Math.max(1,num(S.nivel));S.dvMax=n;S.dv=Math.min(S.dv,n)}
+ if(k==='nivel'){/* tratado no change */}
  recompute();save()});
 
 /* círculos */
@@ -1171,7 +1200,8 @@ function recompute(){
  c('gold',(num(S.c.pc)/100+num(S.c.pp)/10+num(S.c.pe)/2+num(S.c.po)+num(S.c.pl)*10).toLocaleString('pt-BR',{maximumFractionDigits:2}));
  const mx=Math.max(1,num(S.pvMax)),f=Math.max(0,Math.min(1,num(S.pv)/mx)),ft=Math.min(1,(num(S.pv)+num(S.pvTemp))/mx);
  const rH=$('#rH'),rT=$('#rT');rH.style.strokeDasharray=rT.style.strokeDasharray=C;rH.style.strokeDashoffset=C*(1-f);rT.style.strokeDashoffset=C*(1-ft);
- rH.style.stroke=f<=.25?'#ff3355':'var(--ac)';$('#mhpV').textContent=num(S.pv)+(num(S.pvTemp)?'+'+num(S.pvTemp):'');$('#mhpM').textContent='de '+num(S.pvMax);
+ const hc=hpCol(num(S.pv)/mx);document.documentElement.style.setProperty('--hp',hc);rH.style.stroke=hc;
+ $('#hpStT').textContent=num(S.pv)<=0?'Caído':f>=1?'Ileso':f>.6?'Levemente ferido':f>.35?'Ferido':f>.15?'Muito ferido':'Em perigo';$('#mhpBar').style.width=f*100+'%';$('#mhpV').textContent=num(S.pv)+(num(S.pvTemp)?'+'+num(S.pvTemp):'');$('#mhpM').textContent='de '+num(S.pvMax);
  $('#zero').hidden=num(S.pv)>0;
  pips($('#dvPips'),S.dv,num(S.dvMax),'','dv');
  pips($('#msPips'),S.ms,3,'','ms');
@@ -1185,7 +1215,7 @@ function recompute(){
 }
 function applyAll(){
  $$('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.k);el.value=v??''});
- renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();applyGlow();$$('.nc textarea').forEach(grow);
+ renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();applyGlow();try{if(document.activeElement!==$('#f-nivel'))lvOld=num(S.nivel)}catch(e){}$$('.nc textarea').forEach(grow);
 }
 
 /* descanso longo */
