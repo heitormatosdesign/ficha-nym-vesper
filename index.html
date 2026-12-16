@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha do Nym Vesper</title>
+<meta name="claude:search" content="Ficha de personagem digital e interativa de D&D 5e para Nym Vesper, feiticeiro da Magia das Sombras. Mostra qual dado físico usar em cada ataque com ícones de polígonos, gasta espaços de magia ao lançar, controla PV, moedas e quantidades de itens, e recalcula valores ao editar atributos. Inclui traços de personalidade, história do personagem, diário de sessões e lista de pessoas e lugares, e mapas de Edrath e Nhaldrath com zoom e marcador da posição do personagem. Visual de grimório noturno com letras caligráficas Fondamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120e17;--pn:#1b1522;--pn2:#241c2d;--ln:#352a40;--ink:#f1ebf3;--mu:#a99cb5;--sv:#bba7dd;--ac:#e4506a;--au:#d9b46a;--ok:#7fd1a4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fondamento,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:28px}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:16px;width:100%}
+input:focus,textarea:focus{border-color:var(--sv);outline:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sv);outline-offset:2px}
+button{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--sv)}
+button:disabled{opacity:.4;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.lbl{font-size:13px;color:var(--mu)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);background:radial-gradient(120% 90% at 85% 0%,#2a1d38 0%,var(--bg) 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,48px)}
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.por{width:clamp(110px,16vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--ln),0 0 0 6px var(--bg),0 0 0 7px #4a3a5c,0 20px 50px #000a}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.sub{font-family:Fondamento,serif;font-style:italic;color:var(--sv);font-size:clamp(17px,2vw,21px);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:4px 10px;color:var(--mu);background:#0006}
+.chip b{color:var(--ink);font-weight:500}
+.lv{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 10px}
+.lv input{width:58px;padding:2px 6px;border-radius:99px;font-size:14px;text-align:center;background:transparent}
+.lv input.xp{width:78px}
+.vit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#1b1522cc;border:1px solid var(--ln);border-radius:20px;padding:20px}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c input{width:96px;font:400 52px/1 Fondamento,serif;text-align:center;background:transparent;border-color:transparent;padding:0}
+.ring .c input:hover{border-color:var(--ln)}
+.ring .mx{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;color:var(--mu)}
+.ring .mx input{width:46px;padding:0 4px;font-size:14px;text-align:center;background:transparent;border-color:transparent}
+.ring .mx input:hover{border-color:var(--ln)}
+.hpc{display:grid;gap:10px}
+.hpc .q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hpc .q button{padding:0;font-variant-numeric:tabular-nums}
+.dmg{border-color:#6b2a39;color:#ffc2cd}.dmg:hover{border-color:var(--ac);background:#3a1622}
+.heal{border-color:#2c5a44;color:#bdf0d4}.heal:hover{border-color:var(--ok);background:#14301f}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.tmp{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}
+.tmp input{width:70px;text-align:center;padding:4px}
+.zero{grid-column:1/-1;background:#3a1622;border:1px solid var(--ac);border-radius:12px;padding:10px 12px;font-size:14px}
+.zero[hidden]{display:none}
+.ds{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.id{grid-template-columns:1fr}.vit{grid-template-columns:1fr;justify-items:center}.hpc{width:100%}}
+</style>
+<header class="hero">
+ <div class="wrap hgrid">
+  <div class="id">
+   <img class="por" alt="Retrato do Nym Vesper" src="data:image/jpeg;base64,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">
+   <div>
+    <h1>Nym Vesper</h1>
+    <div class="sub">Feiticeiro da Magia das Sombras</div>
+    <div class="chips">
+     <span class="chip lv">Nível <input id="f-nivel" type="number" inputmode="numeric" min="1" max="20" data-k="nivel" aria-label="Nível"></span>
+     <span class="chip lv">XP <input id="f-xp" class="xp" type="number" inputmode="numeric" min="0" data-k="xp" aria-label="Experiência"></span>
+     <span class="chip"><b>Changeling</b> (Eberron)</span>
+     <span class="chip"><b>Eremita</b></span>
+     <span class="chip"><b>Caótico Neutro</b></span>
+     <span class="chip">Jogador <b>Heitor</b></span>
+    </div>
+   </div>
+  </div>
+  <div class="vit">
+   <div class="ring" aria-label="Pontos de vida">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#2c2336"/><circle id="rT" cx="60" cy="60" r="52" stroke="var(--sv)"/><circle id="rH" cx="60" cy="60" r="52" stroke="var(--ac)"/></svg>
+    <div class="c">
+     <input id="f-pv" type="number" inputmode="numeric" data-k="pv" aria-label="PV atuais">
+     <div class="mx">de <input id="f-pvmax" type="number" inputmode="numeric" min="1" data-k="pvMax" aria-label="PV máximos"> PV</div>
+    </div>
+   </div>
+   <div class="hpc">
+    <div class="q">
+     <button class="dmg" data-hp="-5">−5</button><button class="dmg" data-hp="-1">−1</button><button class="heal" data-hp="1">+1</button><button class="heal" data-hp="5">+5</button>
+    </div>
+    <div class="amt">
+     <input id="amt" type="number" inputmode="numeric" min="0" placeholder="Valor" aria-label="Valor de dano ou cura">
+     <button id="bDano" class="dmg">Dano</button>
+     <button id="bCura" class="heal">Cura</button>
+    </div>
+    <label class="tmp">PV temporários <input id="f-pvtemp" type="number" inputmode="numeric" min="0" data-k="pvTemp"></label>
+   </div>
+   <div class="zero" id="zero" hidden><b>0 PV.</b> Força do Túmulo: resistência de Carisma (d20 <span data-c="saveCar"></span>) contra CD 5 + dano. Não vale contra radiante nem crítico.
+    <div class="ds" style="margin-top:8px"><span class="lbl">Teste contra a morte: <span data-h="d20"></span> 10+ sucesso</span><span class="lbl">Sucessos</span><span class="pips" id="msPips"></span><span class="lbl">Falhas</span><span class="pips" id="mfPips"></span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:#120e17ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;gap:4px;align-items:center;padding-block:6px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.tab{flex:none;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--mu);white-space:nowrap;font-family:Fondamento,serif;font-size:19px;padding:0 12px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ac)}
+.sp{flex:1}
+.save{font-size:13px;color:var(--mu);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.save.w i{background:var(--au)}
+#undo{padding:0 12px;font-size:14px}
+@media(max-width:640px){.save span,.ut{display:none}}
+</style>
+<nav class="bar" aria-label="Seções da ficha">
+ <div class="wrap">
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-combate" data-t="combate" aria-selected="true">Combate</button>
+   <button class="tab" role="tab" id="t-grimorio" data-t="grimorio" aria-selected="false">Grimório</button>
+   <button class="tab" role="tab" id="t-personagem" data-t="personagem" aria-selected="false">Personagem</button>
+   <button class="tab" role="tab" id="t-inventario" data-t="inventario" aria-selected="false">Inventário</button>
+   <button class="tab" role="tab" id="t-mapas" data-t="mapas" aria-selected="false">Mapas</button>
+   <button class="tab" role="tab" id="t-notas" data-t="notas" aria-selected="false">Notas</button>
+  </div>
+    <span class="save" id="save"><i></i><span id="st">Carregando</span></span>
+  <button id="undo" title="Desfazer a última alteração" aria-label="Desfazer">↶<span class="ut"> Desfazer</span></button>
+ </div>
+</nav>
+
+<style>
+main{padding-block:24px 120px}
+.pane[hidden],.spc[hidden]{display:none}
+.sec{margin-bottom:28px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sh .lbl{max-width:60ch}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.st{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 8px;text-align:center;display:grid;gap:2px;align-content:center}
+.st .v{font:400 34px/1.05 Fondamento,serif}
+.st .v.ac{color:var(--sv)}
+.st input{text-align:center;font:400 32px/1 Fondamento,serif;padding:0;background:transparent;border-color:transparent}
+.st input:hover{border-color:var(--ln)}
+.pips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pip{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--sv);background:transparent;position:relative}
+.pip::after{content:"";position:absolute;inset:-7px}
+.pip.on{background:var(--sv);box-shadow:0 0 12px #bba7dd66}
+.pip.x{border-color:var(--ac)}.pip.x.on{background:var(--ac);box-shadow:0 0 12px #e4506a55}
+.pip.ex{border-style:dashed}
+#msPips .pip,#mfPips .pip{width:22px;height:22px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.rc{display:grid;gap:10px;align-content:start}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rh h3{font-size:22px}
+.rh .mxi{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mu)}
+.rh .mxi input{width:50px;padding:2px 4px;text-align:center;font-size:14px}
+.conc{display:flex;gap:8px;align-items:center}
+.conc input{flex:1}
+.conc.on input{border-color:var(--sv);box-shadow:0 0 0 3px #bba7dd22}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cv button{font-size:13px;padding:0 6px;min-height:40px}
+.tum{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tog{min-width:120px}
+.tog.on{border-color:var(--ok);color:var(--ok)}
+</style>
+<main class="wrap">
+<section class="pane" id="p-combate" role="tabpanel" aria-labelledby="t-combate">
+ <div class="sec stats">
+  <label class="st"><input id="f-ca" type="number" inputmode="numeric" data-k="ca" aria-label="Classe de armadura"><span class="lbl">Classe de armadura</span></label>
+  <div class="st"><span class="v"><span data-h="d20"></span> <span data-c="ini"></span></span><span class="lbl">Iniciativa</span></div>
+  <label class="st"><input id="f-desloc" type="number" inputmode="decimal" step="1.5" data-k="desloc" aria-label="Deslocamento em metros"><span class="lbl">Deslocamento (m)</span></label>
+  <div class="st"><span class="v ac" data-c="cd"></span><span class="lbl">CD de magia</span></div>
+  <div class="st"><span class="v ac" data-c="atkM"></span><span class="lbl">Ataque mágico</span></div>
+  <div class="st"><span class="v" data-c="pp"></span><span class="lbl">Percepção passiva</span></div>
+ </div>
+
+ <div class="sec res">
+  <div class="card rc">
+   <div class="rh"><h3>Espaços de 1º círculo</h3><label class="mxi">máx <input id="f-s1max" type="number" inputmode="numeric" min="0" data-k="s1max"></label></div>
+   <div class="pips" id="s1Pips"></div>
+   <div class="rh"><h3>Espaços de 2º círculo</h3><label class="mxi">máx <input id="f-s2max" type="number" inputmode="numeric" min="0" data-k="s2max"></label></div>
+   <div class="pips" id="s2Pips"></div>
+   <span class="lbl">Toque para gastar ou devolver. Tracejado: criado com pontos.</span>
+  </div>
+  <div class="card rc">
+   <div class="rh"><h3>Pontos de feitiçaria</h3><label class="mxi">máx <input id="f-ptsmax" type="number" inputmode="numeric" min="0" data-k="ptsMax"></label></div>
+   <div class="pips" id="ptPips"></div>
+   <div class="cv">
+    <button data-cv="p1">2 pts → espaço 1º</button>
+    <button data-cv="p2">3 pts → espaço 2º</button>
+    <button data-cv="s1">Espaço 1º → 1 pt</button>
+    <button data-cv="s2">Espaço 2º → 2 pts</button>
+   </div>
+  </div>
+  <div class="card rc">
+   <h3 style="font-size:22px">Estado</h3>
+   <label class="lbl" for="f-conc">Concentração ativa</label>
+   <div class="conc" id="concBox"><input id="f-conc" data-k="conc" placeholder="Nenhuma"><button id="bConc" aria-label="Encerrar concentração">Encerrar</button></div>
+   <div class="lbl" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Teste de concentração: <span data-h="d20"></span> <b style="color:var(--ink)" data-c="sv-con"></b> · CD 10 ou metade do dano</div>
+   <div class="tum"><span>Força do Túmulo</span><button class="tog" id="tum"></button></div>
+   <div class="tum"><span style="display:flex;align-items:center;gap:6px">Dados de vida <span data-h="d6"></span></span><span class="pips" id="dvPips"></span></div>
+   <div class="cv"><button id="bDV">Gastar dado de vida</button><button id="bLongo">Descanso longo</button></div>
+  </div>
+ </div>
+
+<style>
+.atk{display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto auto;gap:12px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+.ar .nm{font-family:Fondamento,serif;font-size:20px;line-height:1.15}
+.ar .o{font-size:14px;color:var(--mu)}
+.ar .o b{color:var(--ink);font-weight:500}
+.rb{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;min-height:44px;min-width:92px;display:grid;line-height:1.1;padding:4px 10px;text-align:center}
+.rb small{font-size:12px;color:var(--mu)}
+.rb strong{font:400 22px/1.1 Fondamento,serif}
+.rb.hit strong{color:var(--sv)}
+.rb.cdb{cursor:default;border-style:dashed}
+.rb.cdb:hover{border-color:var(--ln)}
+.die{width:30px;height:30px;vertical-align:middle;flex:none}
+.die text{font:700 13px Inter,sans-serif;text-anchor:middle}
+.dg{display:inline-flex;align-items:center;gap:3px}
+.dg small,.rb small{font-family:Inter,sans-serif}
+.rb strong{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.rb strong small{font-size:14px;color:var(--mu)}
+.rb{cursor:default}.rb:hover{border-color:var(--ln)}
+.rb.hit .die{width:28px;height:28px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:var(--mu);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend .cn{flex-basis:100%;text-align:right}
+.shoot{min-height:36px;margin-left:6px;font-size:13px;padding:0 10px;border-color:#6b2a39}
+.spc .dd .die{width:26px;height:26px}
+.toast .tv .die{width:52px;height:52px}
+.toast .tv small{font:400 30px Fondamento,serif;color:var(--mu)}
+.st .v .die{width:32px;height:32px}
+@media(max-width:700px){.legend .cn{text-align:left}.ar{grid-template-columns:minmax(0,1fr) auto auto}.ar .o{grid-column:1/-1;grid-row:2}}
+</style>
+ <div class="sec">
+  <div class="sh"><h2>Ataques</h2><span class="legend" id="legend"></span></div>
+  <div class="atk" id="atks"></div>
+ </div>
+
+<style>
+.logl{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--pn);border:1px solid var(--ln);font-size:14px}
+.lr b{font:400 22px/1 Fondamento,serif}
+.lr .d{color:var(--mu);font-size:13px}
+.lr.crit b{color:var(--au)}.lr.fail b{color:var(--ac)}
+.empty{grid-column:1/-1;color:var(--mu);font-size:14px;padding:12px;border:1px dashed var(--ln);border-radius:12px}
+</style>
+</section>
+
+<style>
+.spl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.spc{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.spc.cc{border-color:var(--sv);box-shadow:0 0 0 3px #bba7dd1f}
+.spc header{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.spc h3{font-size:23px}
+.spc .en{font-size:13px;color:var(--mu);font-style:italic}
+.tag{font-size:12px;border:1px solid var(--ln);border-radius:99px;padding:2px 9px;color:var(--mu);white-space:nowrap}
+.tag.l0{border-color:#4a3a5c}.tag.l1,.tag.l2{border-color:var(--sv);color:var(--sv)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mu)}
+.meta b{color:var(--ink);font-weight:500}
+.spc p{margin:0;font-size:15px}
+.spc .tip{font-size:14px;color:var(--mu);border-left:2px solid var(--ln);padding-left:10px}
+.cast{justify-self:start;border-color:var(--sv);color:var(--ink)}
+.cast:hover{background:#2e2340}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{min-height:36px;font-size:14px;border-radius:99px}
+.flt button[aria-pressed=true]{border-color:var(--sv);background:#2e2340}
+</style>
+<section class="pane" id="p-grimorio" role="tabpanel" aria-labelledby="t-grimorio" hidden>
+ <div class="sec">
+  <div class="sh"><h2>Grimório</h2>
+   <div class="flt" id="flt"><button data-fl="all" aria-pressed="true">Todas</button><button data-fl="0" aria-pressed="false">Truques</button><button data-fl="1" aria-pressed="false">1º círculo</button><button data-fl="2" aria-pressed="false">2º círculo</button></div>
+  </div>
+  <p class="lbl" style="margin:-4px 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
+  <div class="spl" id="spells"></div>
+ </div>
+ <div class="sec">
+  <div class="sh"><h2>Metamagia e pontos</h2></div>
+  <div class="card scroll">
+   <table class="stack">
+    <thead><tr><th>Uso</th><th>Custo</th><th>Quando vale</th></tr></thead>
+    <tbody>
+     <tr><td>Escuridão que só Nym enxerga</td><td>2 pontos</td><td>Fuga, emboscada, proteger o grupo de arqueiros</td></tr>
+     <tr><td>Duplicar um truque</td><td>1 ponto</td><td>Dois alvos feridos ou perigosos</td></tr>
+     <tr><td>Duplicar Raio de Bruxa</td><td>1 ponto</td><td>Dois brutos perto (combine o dano seguinte com o mestre)</td></tr>
+     <tr><td>Duplicar Força Fantasmagórica</td><td>2 pontos</td><td>Prender dois inimigos com uma concentração</td></tr>
+     <tr><td>Magia Elevada</td><td>3 pontos</td><td>Força Fantasmagórica ou Despedaçar no chefe</td></tr>
+     <tr><td>Criar espaço de 1º / 2º</td><td>2 / 3 pontos</td><td>Fim do dia, se sobrou ponto e faltou espaço</td></tr>
+    </tbody>
+   </table>
+   <p class="lbl" style="margin:10px 0 0">Só uma Metamagia por magia. Duplicada não serve em Despedaçar, Escuridão, Lâmina Sombria nem Ilusão Menor.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mu);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--ln)}
+td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mu);font-size:13px}.stack td:empty{display:none}}
+.attrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.at{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 8px 10px;text-align:center;display:grid;gap:6px;justify-items:center}
+.at .n{font-size:13px;color:var(--mu)}
+.at .m{font:400 40px/1 Fondamento,serif}
+.at input{width:62px;text-align:center;padding:3px;font-size:15px;border-radius:99px}
+.at .s{font-size:13px;color:var(--mu);padding:4px 10px;border-radius:99px;border:1px solid transparent}
+.at .s.pf{color:var(--ink);border-color:#4a3a5c}
+.skl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
+.sk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--ln)}
+.sk .dot{width:44px;min-height:44px;padding:0;background:none;border:0;display:grid;place-items:center}
+.sk .dot i{width:13px;height:13px;border-radius:50%;border:2px solid var(--sv)}
+.sk.on .dot i{background:var(--sv)}
+.sk .r{min-height:44px;align-items:center;background:none;border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;padding:0 6px;font-weight:400;border-radius:8px}
+.sk .r b{font-weight:600;font-variant-numeric:tabular-nums}
+.sk .a{font-size:12px;color:var(--mu);width:30px;text-align:right}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.feat article{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat p{margin:0;font-size:15px}
+.feat .o{font-size:12px;color:var(--sv)}
+.prf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+.prf dt{color:var(--mu);font-size:13px;padding-top:2px}.prf dd{margin:0}
+@media(max-width:900px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}.skl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skl{grid-template-columns:1fr}}
+</style>
+<section class="pane" id="p-personagem" role="tabpanel" aria-labelledby="t-personagem" hidden>
+ <div class="sec">
+  <div class="sh"><h2>Atributos</h2><span class="lbl" style="display:flex;align-items:center;gap:6px">Testes e resistências: <span data-h="d20"></span> + o bônus. Edite o valor e tudo se recalcula.</span></div>
+  <div class="attrs" id="attrs"></div>
+  <p class="lbl" style="margin-top:10px">Carisma 18 só com atributos rolados; com 17 a CD vira 13 e o ataque +5 sozinhos.</p>
+ </div>
+ <div class="sec">
+  <div class="sh"><h2>Perícias</h2><span class="lbl" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Role <span data-h="d20"></span> + o bônus. O círculo marca a proficiência (<span data-c="profS"></span>).</span></div>
+  <div class="card"><div class="skl" id="skills"></div></div>
+ </div>
+ <div class="sec">
+  <div class="sh"><h2>Características</h2><label class="lbl" style="display:flex;align-items:center;gap:6px">Bônus de proficiência <input id="f-prof" type="number" inputmode="numeric" min="0" data-k="prof" style="width:56px;text-align:center;padding:4px"></label></div>
+  <div class="feat" id="feats"></div>
+ </div>
+ <div class="sec">
+  <div class="sh"><h2>Proficiências e idiomas</h2></div>
+  <div class="card"><dl class="prf" style="margin:0">
+   <dt>Sentidos</dt><dd>Visão no escuro 36 m</dd>
+   <dt>Armas</dt><dd>Adaga, dardo, funda, bordão, besta leve</dd>
+   <dt>Armaduras</dt><dd>Nenhuma</dd>
+   <dt>Ferramentas</dt><dd>Kit de herbalismo</dd>
+   <dt>Idiomas</dt><dd>Comum, Dracônico, Anão, Halfling</dd>
+  </dl></div>
+ </div>
+</section>
+
+<style>
+.inv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln)}
+.it:last-child{border-bottom:0}
+.it input.n{background:transparent;border-color:transparent;padding:8px 6px}
+.it input.n:hover{border-color:var(--ln)}
+.it.zq input.n{color:var(--mu);text-decoration:line-through}
+.stp{display:grid;grid-template-columns:40px 56px 40px;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.stp button{border:0;border-radius:0;min-height:40px;padding:0;background:var(--pn2);font-size:18px}
+.stp button:hover{background:#2e2340}
+.stp input{border:0;border-radius:0;text-align:center;padding:4px;background:var(--pn);font-variant-numeric:tabular-nums}
+.it .del{background:none;border-color:transparent;color:var(--mu);padding:0;min-height:40px;font-size:20px}
+.it .del:hover{color:var(--ac)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:6px;margin-top:14px}
+.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.coin{display:grid;gap:6px;justify-items:center;text-align:center}
+.coin .dsc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 Fondamento,serif;color:#1a1208}
+.coin input{text-align:center;padding:8px 2px}
+.gold{margin-top:16px;padding:14px;border-radius:12px;background:var(--pn2);display:flex;justify-content:space-between;align-items:baseline}
+.gold b{font:400 30px/1 Fondamento,serif;color:var(--au)}
+@media(max-width:860px){.inv{grid-template-columns:1fr}}
+</style>
+<section class="pane" id="p-inventario" role="tabpanel" aria-labelledby="t-inventario" hidden>
+ <div class="inv">
+  <div class="card">
+   <div class="sh"><h2>Equipamento</h2><span class="lbl" data-c="itc"></span></div>
+   <div id="items"></div>
+   <form class="add" id="addF">
+    <input id="addN" placeholder="Adicionar item…" aria-label="Nome do novo item">
+    <input id="addQ" type="number" inputmode="numeric" min="0" value="1" aria-label="Quantidade" style="text-align:center">
+    <button>Adicionar</button>
+   </form>
+  </div>
+  <div class="card">
+   <div class="sh"><h2>Bolsa</h2></div>
+   <div class="coins">
+    <label class="coin"><span class="dsc" style="background:#c07a4b">PC</span><input id="f-pc" type="number" inputmode="numeric" min="0" data-k="c.pc" aria-label="Peças de cobre"></label>
+    <label class="coin"><span class="dsc" style="background:#c9ccd4">PP</span><input id="f-pp" type="number" inputmode="numeric" min="0" data-k="c.pp" aria-label="Peças de prata"></label>
+    <label class="coin"><span class="dsc" style="background:#b9b07a">PE</span><input id="f-pe" type="number" inputmode="numeric" min="0" data-k="c.pe" aria-label="Peças de electro"></label>
+    <label class="coin"><span class="dsc" style="background:#d9b46a">PO</span><input id="f-po" type="number" inputmode="numeric" min="0" data-k="c.po" aria-label="Peças de ouro"></label>
+    <label class="coin"><span class="dsc" style="background:#e6e9f0">PL</span><input id="f-pl" type="number" inputmode="numeric" min="0" data-k="c.pl" aria-label="Peças de platina"></label>
+   </div>
+   <div class="gold"><span class="lbl">Total em ouro</span><b><span data-c="gold"></span> PO</b></div>
+   <p class="lbl" style="margin:12px 0 0">10 PC = 1 PP · 10 PP = 1 PO · 2 PE = 1 PO · 1 PL = 10 PO</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.msw{display:flex;gap:6px;flex-wrap:wrap}
+.msw button{border-radius:99px;font-family:Fondamento,serif;font-size:18px}
+.msw button[aria-pressed=true]{border-color:var(--ac);background:#2e2340}
+.mv{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--ln);background:#0b090e;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mv.pinning{cursor:crosshair}
+.mv .ly{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
+.mv .ly img{display:block;width:100%;height:auto;pointer-events:none}
+.mpin{position:absolute;width:34px;height:44px;transform-origin:50% 100%;pointer-events:none}
+.mpin[hidden]{display:none}
+.mctl{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}
+.mctl button{width:44px;padding:0;background:#1b1522e6;font-size:20px}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mbar .on{border-color:var(--ac);background:#3a1622}
+.mv.full{position:fixed;inset:0;z-index:60;border-radius:0;border:0}
+.mhint{font-size:13px;color:var(--mu)}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.reg{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.reg h3{font-size:21px}
+.reg .t{font-size:14px;color:var(--sv)}
+.reg .d{font-size:14px;color:var(--mu)}
+</style>
+<section class="pane" id="p-mapas" role="tabpanel" aria-labelledby="t-mapas" hidden>
+ <div class="sec">
+  <div class="sh"><h2 id="mTitle"></h2><div class="msw" id="msw"><button data-map="edrath" aria-pressed="true">Edrath</button><button data-map="nhaldrath" aria-pressed="false">Nhaldrath</button></div></div>
+  <div class="mv" id="mv">
+   <div class="ly" id="mly"><img id="mimg" alt="" draggable="false"><svg class="mpin" id="mpin" viewBox="0 0 34 44" hidden aria-hidden="true"><path d="M17 43C17 43 3 26 3 16a14 14 0 0 1 28 0c0 10-14 27-14 27z" fill="#e4506a" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg></div>
+   <div class="mctl"><button id="mIn" aria-label="Aproximar">+</button><button id="mOut" aria-label="Afastar">−</button><button id="mRst" aria-label="Ver mapa inteiro" style="font-size:15px">⤢</button><button id="mFull" aria-label="Tela cheia" style="font-size:15px">⛶</button></div>
+  </div>
+  <div class="mbar"><button id="mPin">Marcar onde o Nym está</button><button id="mPinX" hidden>Tirar marcador</button><span class="mhint" id="mHint">Arraste para mover, use dois dedos ou a roda do mouse para aproximar. Toque duas vezes para ampliar.</span></div>
+ </div>
+ <div class="sec">
+  <div class="sh"><h2>Regiões</h2></div>
+  <div class="regs" id="regs"></div>
+ </div>
+ <div class="sec">
+  <label class="nc w" style="display:grid"><h3>Anotações deste mapa</h3><p class="hint">Rotas, perigos, o que o grupo já explorou.</p><textarea id="mNote" placeholder="Ex.: a estrada de Brumaforte para Engrenaforte tem bandidos."></textarea></label>
+ </div>
+</section>
+
+<style>
+.ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nc{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.nc h3{font-size:23px}
+.nc .hint{font-size:13px;color:var(--mu);margin:0}
+.nc textarea,.ent textarea{min-height:96px;resize:vertical;line-height:1.55;background:var(--pn2);overflow:hidden}
+.nc.w{grid-column:1/-1}
+.nc.w textarea{min-height:200px}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 22px}
+.subnav a{color:var(--mu);text-decoration:none;border:1px solid var(--ln);border-radius:99px;padding:8px 14px;font-size:14px}
+.subnav a:hover{color:var(--ink);border-color:var(--sv)}
+.ents{display:grid;gap:12px}
+.ent{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.ent .eh{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:8px;align-items:center}
+.ent .eh input{background:transparent;border-color:transparent}
+.ent .eh input:hover,.ent .eh input:focus{border-color:var(--ln)}
+.ent .eh .t{font:400 22px/1.1 Fondamento,serif;padding:6px 8px}
+.ent .eh input[type=date]{width:150px;font-size:14px;color:var(--mu);color-scheme:dark}
+.ent .rm{background:none;border-color:transparent;color:var(--mu);font-size:20px;padding:0}
+.ent .rm:hover{color:var(--ac)}
+.ent .role{font-size:14px;color:var(--sv)}
+.npcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.npcs .eh{grid-template-columns:minmax(0,1fr) 44px}
+.addb{border-color:var(--sv)}
+.srch{width:220px}
+@media(max-width:700px){.ng{grid-template-columns:1fr}.ent .eh{grid-template-columns:minmax(0,1fr) 44px}.ent .eh input[type=date]{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="pane" id="p-notas" role="tabpanel" aria-labelledby="t-notas" hidden>
+ <nav class="subnav" aria-label="Partes das notas"><a href="#notas-tracos">Quem é Nym</a><a href="#notas-historia">História do Nym</a><a href="#notas-diario">Diário da campanha</a><a href="#notas-pessoas">Pessoas e lugares</a></nav>
+
+ <div class="sec" id="notas-tracos">
+  <div class="sh"><h2>Quem é Nym</h2><span class="lbl">Traços que guiam a interpretação na mesa.</span></div>
+  <div class="ng">
+   <label class="nc"><h3>Personalidade</h3><p class="hint">Como Nym age e fala. Dois traços marcantes bastam.</p><textarea id="f-pers" data-k="n.pers" placeholder="Ex.: fala pouco e observa tudo antes de agir."></textarea></label>
+   <label class="nc"><h3>Ideais</h3><p class="hint">No que Nym acredita; o que o move.</p><textarea id="f-ide" data-k="n.ide" placeholder="Ex.: liberdade acima de qualquer lei."></textarea></label>
+   <label class="nc"><h3>Vínculos</h3><p class="hint">Pessoas, lugares ou promessas que importam.</p><textarea id="f-vin" data-k="n.vin" placeholder="Ex.: deve a vida a quem o encontrou na reclusão."></textarea></label>
+   <label class="nc"><h3>Defeitos</h3><p class="hint">Fraquezas que o mestre pode explorar.</p><textarea id="f-def" data-k="n.def" placeholder="Ex.: não confia em ninguém que mostre o próprio rosto."></textarea></label>
+   <label class="nc"><h3>Aparência e disfarces</h3><p class="hint">A forma verdadeira do changeling e os rostos que ele costuma usar.</p><textarea id="f-apar" data-k="n.apar" placeholder="Forma verdadeira, rostos favoritos, nomes falsos…"></textarea></label>
+   <label class="nc"><h3>Descoberta do Eremita</h3><p class="hint">O segredo que Nym encontrou na reclusão (combinar com o mestre).</p><textarea id="f-desc" data-k="n.desc"></textarea></label>
+  </div>
+ </div>
+
+ <div class="sec" id="notas-historia">
+  <div class="sh"><h2>História do Nym</h2><span class="lbl">De onde veio, o que viveu e por que está na aventura.</span></div>
+  <div class="ng">
+   <label class="nc w"><h3>Antes da campanha</h3><textarea id="f-hist" data-k="n.hist" placeholder="Origem, a reclusão, o que o fez voltar ao mundo…"></textarea></label>
+   <label class="nc"><h3>Objetivos</h3><p class="hint">O que Nym quer conseguir.</p><textarea id="f-obj" data-k="n.obj"></textarea></label>
+   <label class="nc"><h3>Segredos e mistérios</h3><p class="hint">O que ninguém do grupo sabe, ou o que Nym ainda não entende.</p><textarea id="f-seg" data-k="n.seg"></textarea></label>
+  </div>
+ </div>
+
+ <div class="sec" id="notas-diario">
+  <div class="sh"><h2>Diário da campanha</h2><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><input class="srch" id="sesQ" placeholder="Buscar no diário" aria-label="Buscar no diário"><button class="addb" id="addSes">Nova sessão</button></div></div>
+  <div class="ents" id="ses"></div>
+ </div>
+
+ <div class="sec" id="notas-pessoas">
+  <div class="sh"><h2>Pessoas e lugares</h2><button class="addb" id="addNpc">Adicionar</button></div>
+  <div class="npcs" id="npc"></div>
+ </div>
+</section>
+</main>
+<footer class="wrap" id="bk" hidden style="padding-block:0 60px;gap:8px;flex-wrap:wrap;align-items:center">
+ <span class="lbl" style="flex:1 1 260px">A ficha fica salva neste navegador. Baixe um backup de vez em quando para levar a outro aparelho.</span>
+ <button id="bkOut">Baixar backup</button>
+ <input id="bkIn" type="file" accept=".json,application/json" hidden aria-label="Arquivo de backup"><button type="button" id="bkInB">Carregar backup</button>
+</footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:50;width:min(440px,calc(100% - 32px));background:#221a2c;border:1px solid var(--sv);border-radius:18px;padding:14px 18px;box-shadow:0 20px 60px #000c;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast .tt{font-size:14px;color:var(--mu)}
+.toast .tv{grid-row:1/3;grid-column:2;font:400 56px/1 Fondamento,serif}
+.toast .td{font-size:14px}
+.toast.crit{border-color:var(--au)}.toast.crit .tv{color:var(--au)}
+.toast.fail{border-color:var(--ac)}.toast.fail .tv{color:var(--ac)}
+.toast.info .tv{font-size:34px}
+dialog{background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:18px;width:min(420px,calc(100% - 32px));padding:20px}
+dialog::backdrop{background:#000a}
+dialog h2{margin-bottom:6px}
+dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;display:flex;justify-content:space-between;gap:8px}
+.opts button span{color:var(--mu);font-size:14px}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
+<dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
+
+<script>
+{
+const AT=[['for','Força'],['des','Destreza'],['con','Constituição'],['int','Inteligência'],['sab','Sabedoria'],['car','Carisma']];
+const SK=[['Acrobacia','des'],['Adestrar Animais','sab'],['Arcanismo','int'],['Atletismo','for'],['Atuação','car'],['Enganação','car'],['Furtividade','des'],['História','int'],['Intimidação','car'],['Intuição','sab'],['Investigação','int'],['Medicina','sab'],['Natureza','int'],['Percepção','sab'],['Persuasão','car'],['Prestidigitação','des'],['Religião','int'],['Sobrevivência','sab']];
+const SAVES=['con','car'];
+const ITEMS=[['Besta leve',1],['Virotes',20],['Adagas',2],['Varinha (foco arcano)',1],['Kit de herbalismo',1],['Estojo de pergaminhos',1],['Cobertor de inverno',1],['Roupas comuns',1],['Mochila',1],['Saco de dormir',1],['Kit de refeição',1],['Pederneira',1],['Odre',1],['Corda de cânhamo (15 m)',1],['Tochas',10],['Rações',10]];
+const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:''},ses:[],npc:[],log:[]});
+const merge=(d,s)=>{for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))merge(d[k],s[k]);else d[k]=s[k]}return d};
+let S=DEF();
+const LK='nym-vesper-ficha';
+try{const l=localStorage.getItem(LK);if(l)S=merge(DEF(),JSON.parse(l))}catch(e){}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mod=v=>Math.floor((+v-10)/2);
+const sg=n=>n>=0?'+'+n:'−'+Math.abs(n);
+const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+const get=k=>k.split('.').reduce((o,p)=>o?.[p],S);
+const set=(k,v)=>{const p=k.split('.');let o=S;while(p.length>1)o=o[p.shift()];o[p[0]]=v};
+const A=()=>{const r={};AT.forEach(([k])=>r[k]=mod(S.a[k]));return r};
+const D=null;
+
+/* desfazer */
+const H=[];let snap=null;
+const push=()=>{H.push(JSON.stringify(S));if(H.length>50)H.shift();$('#undo').disabled=false};
+$('#undo').disabled=true;
+$('#undo').onclick=()=>{if(!H.length)return;S=merge(DEF(),JSON.parse(H.pop()));applyAll();save();$('#undo').disabled=!H.length};
+
+/* salvar */
+let db=null,ref=null,ready=false,tm=null,busy=false,again=false;
+const stt=(t,w)=>{$('#st').textContent=t;$('#save').classList.toggle('w',!!w)};
+async function flush(){
+ try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+ if(!ref||!ready){stt('Salvo neste navegador',true);return}
+ if(busy){again=true;return}
+ busy=true;stt('Salvando…',true);
+ try{await ref.set({state:JSON.stringify(S),at:Date.now()});stt('Salvo')}catch(e){stt('Salvo só neste navegador',true)}
+ busy=false;if(again){again=false;flush()}
+}
+const save=()=>{clearTimeout(tm);stt('Salvando…',true);tm=setTimeout(flush,600)};
+
+/* toast e registro */
+let tt=null;
+function show(title,val,det,tone){
+ const t=$('#toast');t.className='toast show '+(tone||'');$('#tT').textContent=title;$('#tV').innerHTML=val;$('#tD').textContent=det||'';
+ clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),4200);
+}
+$('#toast').onclick=()=>$('#toast').classList.remove('show');
+
+
+/* dados físicos */
+const SH={4:['20,3 37,35 3,35',29,'#e0a15a'],6:['6,6 34,6 34,34 6,34',25,'#7fd1a4'],8:['20,2 38,20 20,38 2,20',25,'#7fb0ee'],10:['20,2 37,16 20,38 3,16',23,'#ee8fb4'],12:['20,2 38,15 31,37 9,37 2,15',27,'#6fd0cf'],20:['20,2 36,11 36,29 20,38 4,29 4,11',25,'#bba7dd']};
+const die=s=>{const [p,y,col]=SH[s];return `<svg class="die" viewBox="0 0 40 40" role="img" aria-label="d${s}"><polygon points="${p}" fill="${col}22" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="${y}" fill="${col}">${s}</text></svg>`};
+const dieHTML=(n,s,b)=>`<span class="dg">${n>1?'<small>'+n+'×</small>':''}${die(s)}${b?'<small>'+sg(b)+'</small>':''}</span>`;
+const dieTxt=(n,s,b)=>n+'d'+s+(b?' '+sg(b):'');
+/* dados dos ataques e magias */
+const ATK=[
+ {n:'Toque Arrepiante',t:'sp',d:[1,8],ty:'necrótico',o:'Truque · 36 m · alvo não se cura até o seu próximo turno'},
+ {n:'Infestação',t:'cd',sv:'CON',d:[1,6],ty:'veneno',o:'Truque · 9 m · alvo anda 1,5 m em direção aleatória'},
+ {n:'Despedaçar',t:'cd',sv:'CON',d:[3,8],ty:'trovejante',o:'2º · 18 m · esfera de 3 m · passou = metade'},
+ {n:'Lâmina Sombria',t:'fin',d:[2,8],m:1,ty:'psíquico',o:'2º · ação bônus · conc. · vantagem no escuro/penumbra'},
+ {n:'Raio de Bruxa',t:'sp',d:[1,12],ty:'elétrico',o:'1º · 9 m · conc. · depois 1d12 automático com a ação'},
+ {n:'Força Fantasmagórica',t:'cd',sv:'INT',d:[1,6],ty:'psíquico',o:'2º · 18 m · conc. · 1d6 por turno, ilusão que só o alvo vê'},
+ {n:'Besta leve',t:'des',d:[1,8],m:1,ty:'perfurante',ammo:'Virotes',o:'24/96 m · duas mãos · gasta 1 virote'},
+ {n:'Adaga',t:'fin',d:[1,4],m:1,ty:'perfurante',o:'Acuidade · leve · arremesso 6/18 m'}];
+const SP=[
+ {n:'Toque Arrepiante',en:'Chill Touch',l:0,a:0,mt:'Ação · 36 m · V, S · 1 rodada',tx:'Mão fantasma gelada. Acertou: 1d8 necrótico; o alvo não recupera PV até o início do seu próximo turno. Morto-vivo atingido tem desvantagem para atacar você.',tp:'Com inimigo a 1,5 m, o ataque tem desvantagem. Ótimo contra quem se cura.'},
+ {n:'Infestação',en:'Infestation',l:0,a:1,mt:'Ação · 9 m · V, S, M · instantânea',tx:'Falhou na resistência de Constituição: 1d6 veneno e o alvo anda 1,5 m em direção aleatória (1d4: N, S, L, O), sem gastar movimento nem provocar ataque de oportunidade.',tp:'Use contra CA alta, ou com o alvo à beira de um penhasco. Mortos-vivos costumam ser imunes a veneno.'},
+ {n:'Ilusão Menor',en:'Minor Illusion',l:0,mt:'Ação · 9 m · S, M · 1 min',tx:'Um som ou a imagem de um objeto parado de até 1,5 m. Quem desconfiar gasta uma ação: Investigação contra CD {cd}. Tocar na imagem a revela.',tp:'Sem componente verbal: disfarçado, dá para lançar sem ninguém ouvir.'},
+ {n:'Prestidigitação',en:'Prestidigitation',l:0,mt:'Ação · 3 m · V, S · até 1 h',tx:'Pequenos efeitos: acender ou apagar tochas, limpar, esquentar ou temperar comida, marcar, faísca, cheiro, bibelô ilusório. Até 3 efeitos duradouros.',tp:'Apague as tochas inimigas: você enxerga 36 m no escuro e a Lâmina Sombria ganha vantagem.'},
+ {n:'Raio de Bruxa',en:'Witch Bolt',l:1,c:1,a:4,mt:'Ação · 9 m · V, S, M · conc. 1 min',tx:'Acertou: 1d12 elétrico. Nos turnos seguintes, use a ação para causar 1d12 automático. Acaba se usar a ação para outra coisa, o alvo passar de 9 m ou ficar atrás de cobertura total.',tp:'Num espaço de 2º, o primeiro dano vira 2d12.'},
+ {n:'Escuridão',en:'Darkness',l:2,c:1,pt:2,mt:'Ação · 18 m · V, M · conc. 10 min',tx:'Esfera de 4,5 m de raio que visão no escuro não atravessa. Lançada com 2 pontos, Nym enxerga dentro: vantagem para ele, desvantagem contra ele.',tp:'Aliados ficam cegos dentro. Combine um sinal com o grupo.'},
+ {n:'Força Fantasmagórica',en:'Phantasmal Force',l:2,c:1,a:5,mt:'Ação · 18 m · V, S, M · conc. 1 min',tx:'Falhou na resistência de Inteligência: só o alvo vê uma ilusão de até um cubo de 3 m e acredita nela. 1d6 psíquico por turno se puder ferir. Saída: ação + Investigação CD {cd}.',tp:'Funciona em mortos-vivos e constructos. Elevada (3 pontos) dá desvantagem no teste.'},
+ {n:'Lâmina Sombria',en:'Shadow Blade',l:2,c:1,mt:'Ação bônus · pessoal · V, S · conc. 1 min',tx:'Cria uma lâmina de sombra: ataque {fin}, 2d8 {fm} psíquico. Vantagem com o alvo na penumbra ou no escuro. Acuidade, leve, arremesso 6/18 m.',tp:'Usa Destreza, não Carisma. No turno em que a cria, a outra magia só pode ser um truque.'},
+ {n:'Despedaçar',en:'Shatter',l:2,a:2,mt:'Ação · 18 m · V, S, M · instantânea',tx:'Esfera de 3 m: resistência de Constituição; falhou 3d8 trovejante, passou metade. Pedra, cristal e metal têm desvantagem.',tp:'Pega aliados na área e faz muito barulho.'}];
+const FT=[
+ ['Conjuração','Feiticeiro','Carisma · CD {cd} · ataque {atk}. Magias conhecidas, sempre disponíveis. Ao subir de nível, pode trocar uma.'],
+ ['Fonte de Magia','Feiticeiro','Pontos de feitiçaria por descanso longo. Ação bônus: 2 pontos = espaço de 1º, 3 = espaço de 2º; ou gaste um espaço e ganhe pontos igual ao círculo.'],
+ ['Magia Duplicada','Metamagia','Magia que mira só 1 criatura (e não é pessoal) mira uma segunda. Custo = círculo; truque = 1.'],
+ ['Magia Elevada','Metamagia','3 pontos: 1 alvo tem desvantagem no primeiro teste de resistência contra a magia.'],
+ ['Olhos do Escuro','Magia das Sombras','Visão no escuro 36 m. Escuridão sempre conhecida; com 2 pontos, Nym enxerga dentro dela.'],
+ ['Força do Túmulo','Magia das Sombras','Ao cair a 0 PV: resistência de Carisma (d20 {sc}) contra CD 5 + dano. Passou: fica com 1 PV. Não vale contra radiante ou crítico. Só é gasta quando passa.'],
+ ['Metamorfo','Changeling','1 ação: muda aparência e voz, sem mudar de tamanho. Só copia quem já viu. Roupas não mudam. 1 ação para voltar.'],
+ ['Descoberta','Eremita','Nym descobriu algo único na reclusão. Anote na aba Notas depois de combinar com o mestre.']];
+
+/* construção estática */
+$('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
+$('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${s.l}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><div class="meta">${s.mt.split(' · ').map(x=>`<span>${x}</span>`).join('')}<b data-c="spk-${i}"></b><span class="dd" data-h="spdice-${i}"></span></div><p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
+$('#feats').innerHTML=FT.map((f,i)=>`<article><div class="o">${f[1]}</div><h3>${f[0]}</h3><p data-c="ft-${i}"></p></article>`).join('');
+$('#attrs').innerHTML=AT.map(([k,n])=>`<div class="at"><span class="n">${n}</span><span class="m" data-c="m-${k}"></span><input id="f-${k}" type="number" inputmode="numeric" min="1" max="30" data-k="a.${k}" aria-label="Valor de ${n}"><span class="s${SAVES.includes(k)?' pf':''}">${SAVES.includes(k)?'● ':''}resist. <span data-c="sv-${k}"></span></span></div>`).join('');
+$('#skills').innerHTML=SK.map(([n,a],i)=>`<div class="sk" id="sk${i}"><button class="dot" data-skp="${i}" aria-label="Proficiência em ${n}"><i></i></button><div class="r"><span>${n}</span><b data-c="sk-${i}"></b></div><span class="a">${a.toUpperCase()}</span></div>`).join('');
+
+/* rolagens */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-shoot],[data-skp],[data-hp],[data-cv],[data-cast],[data-fl]');if(!b)return;
+ const M=A(),P=num(S.prof);
+ if(b.dataset.shoot!=null){const a=ATK[+b.dataset.shoot],it=S.it.find(x=>x.n===a.ammo);if(!it||num(it.q)<=0){show(a.n,'—','Sem '+a.ammo.toLowerCase()+' no inventário','fail');return}push();it.q=num(it.q)-1;renderItems();recompute();save();show(a.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>','Dano '+dieTxt(a.d[0],a.d[1],dmM(a,M))+' perfurante · restam '+it.q,'')}
+ if(b.dataset.skp){push();const n=SK[+b.dataset.skp][0];S.sk=S.sk.includes(n)?S.sk.filter(x=>x!==n):[...S.sk,n];recompute();save()}
+ if(b.dataset.hp){hp(+b.dataset.hp)}
+ if(b.dataset.cv){conv(b.dataset.cv)}
+ if(b.dataset.cast){cast(+b.dataset.cast)}
+ if(b.dataset.fl){$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.spc').forEach(c=>c.hidden=b.dataset.fl!=='all'&&c.dataset.l!==b.dataset.fl)}
+});
+const hitB=(a,M,P)=>a.t==='sp'?P+M.car:a.t==='fin'?P+Math.max(M.for,M.des):P+M.des;
+const dmM=(a,M)=>a.t==='fin'?Math.max(M.for,M.des):M.des;
+
+/* PV */
+function hp(d){push();if(d<0){let x=-d;const t=Math.min(num(S.pvTemp),x);S.pvTemp=num(S.pvTemp)-t;x-=t;S.pv=Math.max(0,num(S.pv)-x)}else{S.pv=Math.min(num(S.pvMax),num(S.pv)+d);if(S.pv>0){S.ms=0;S.mf=0}}applyAll();save()}
+$('#bDano').onclick=()=>{const v=num($('#amt').value);if(v>0){const t0=S.pv;hp(-v);show('Dano recebido','−'+v,`PV ${t0} → ${S.pv}`,'fail')}$('#amt').value=''};
+$('#bCura').onclick=()=>{const v=num($('#amt').value);if(v>0){const t0=S.pv;hp(v);show('Cura','+'+v,`PV ${t0} → ${S.pv}`)}$('#amt').value=''};
+$('#amt').onkeydown=e=>{if(e.key==='Enter')$('#bDano').click()};
+$('#bDV').onclick=()=>{if(S.dv<=0){show('Dados de vida','—','Nenhum disponível','fail');return}push();S.dv--;applyAll();save();const m=mod(S.a.con);show('Gaste um dado de vida',die(6)+(m?'<small> '+sg(m)+'</small>':''),'Role o d6'+(m?' '+sg(m):'')+' e coloque o resultado em Cura.','')};
+
+/* recursos */
+function conv(t){const M=num(S.ptsMax);let msg='';
+ if(t==='p1'){if(S.pts<2)msg='Precisa de 2 pontos';else{push();S.pts-=2;S.s1++}}
+ if(t==='p2'){if(S.pts<3)msg='Precisa de 3 pontos';else{push();S.pts-=3;S.s2++}}
+ if(t==='s1'){if(S.s1<1)msg='Sem espaço de 1º';else if(S.pts>=M)msg='Pontos já no máximo';else{push();S.s1--;S.pts=Math.min(M,S.pts+1)}}
+ if(t==='s2'){if(S.s2<1)msg='Sem espaço de 2º';else if(S.pts>=M)msg='Pontos já no máximo';else{push();S.s2--;S.pts=Math.min(M,S.pts+2)}}
+ if(msg)show('Fonte de Magia','—',msg,'fail');else{recompute();save()}}
+$('#tum').onclick=()=>{push();S.tum=!S.tum;recompute();save()};
+$('#bConc').onclick=()=>{if(!S.conc)return;push();S.conc='';applyAll();save()};
+
+/* lançar */
+const dlg=$('#dlg');
+function ask(h,p,opts){$('#dH').textContent=h;$('#dP').textContent=p;const o=$('#dO');o.textContent='';
+ opts.forEach(([t,s,fn,dis])=>{const b=document.createElement('button');b.disabled=!!dis;const a=document.createElement('b');a.textContent=t;a.style.fontWeight='500';const c=document.createElement('span');c.textContent=s;b.append(a,c);b.onclick=()=>{dlg.close();fn&&fn()};o.append(b)});
+ const c=document.createElement('button');c.textContent='Cancelar';c.onclick=()=>dlg.close();o.append(c);
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+function cast(i){const s=SP[i];
+ if(!s.l)return resolve(s,0);
+ const o=[];
+ if(s.l<=1)o.push(['Espaço de 1º',`${S.s1} disponível(is)`,()=>{S.s1--;resolve(s,1)},S.s1<1]);
+ o.push(['Espaço de 2º',`${S.s2} disponível(is)`,()=>{S.s2--;resolve(s,2)},S.s2<1]);
+ if(s.pt)o.push(['2 pontos de feitiçaria',`Nym enxerga dentro · ${S.pts} pontos`,()=>{S.pts-=2;resolve(s,'pt')},S.pts<2]);
+ const cc=s.c&&S.conc?`Isso encerra a concentração em ${S.conc}.`:s.c?'Magia de concentração.':'';
+ ask('Lançar '+s.n,('Como pagar? '+cc).trim(),o.map(x=>[x[0],x[1],()=>{push();x[2]()},x[3]]));
+}
+function resolve(s,how){
+ let extra='';
+ if(s.c){if(S.conc&&S.conc!==s.n)extra=`Concentração em ${S.conc} encerrada. `;S.conc=s.n}
+ const M=A(),P=num(S.prof),cd=8+P+M.car;
+ if(s.a!=null){const a=ATK[s.a];
+  if(a.t==='cd')show(s.n,'CD '+cd,`${extra}Resistência de ${a.sv==='CON'?'Constituição':'Inteligência'}. Se falhar: ${a.d[0]}d${a.d[1]} ${a.ty}${a.n==='Despedaçar'?' (passou: metade)':''}.`,'info');
+  else{const up=how===2&&s.n==='Raio de Bruxa';show(s.n,die(20)+'<small> '+sg(hitB(a,M,P))+'</small>',`${extra}Ataque contra a CA. Acertou: ${up?2:a.d[0]}d${a.d[1]} ${a.ty}.`,'')}
+ }else show(s.n,'✦',(extra+(s.l?'Lançada'+(how==='pt'?' com 2 pontos':how?` com espaço de ${how}º`:''):'Truque usado')).trim(),'info');
+ applyAll();save();
+}
+
+/* notas: diário e pessoas */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,96)+'px'};
+const mk=(tag,props)=>Object.assign(document.createElement(tag),props);
+function renderSes(){
+ const box=$('#ses'),q=($('#sesQ').value||'').toLowerCase();box.textContent='';
+ const list=S.ses.filter(e=>!q||(e.t+' '+e.x).toLowerCase().includes(q));
+ if(!list.length){box.append(mk('div',{className:'empty',textContent:q?'Nada encontrado no diário.':'Nenhuma sessão ainda. Toque em "Nova sessão" depois de cada jogo para registrar o que aconteceu.'}));return}
+ list.forEach(e=>{const r=mk('article',{className:'ent'});r.dataset.id=e.id;r.dataset.l='ses';
+  const h=mk('div',{className:'eh'});
+  const d=mk('input',{type:'date',value:e.dt||''});d.dataset.lf='dt';d.setAttribute('aria-label','Data da sessão');
+  const t=mk('input',{className:'t',value:e.t||'',placeholder:'Título da sessão'});t.dataset.lf='t';t.setAttribute('aria-label','Título da sessão');
+  const x=mk('button',{type:'button',className:'rm',textContent:'×'});x.dataset.rm='1';x.setAttribute('aria-label','Apagar sessão');
+  h.append(d,t,x);
+  const tx=mk('textarea',{value:e.x||'',placeholder:'O que aconteceu, quem apareceu, o que ficou pendente…'});tx.dataset.lf='x';tx.setAttribute('aria-label','Resumo da sessão');
+  r.append(h,tx);box.append(r);grow(tx)});
+}
+function renderNpc(){
+ const box=$('#npc');box.textContent='';
+ if(!S.npc.length){box.append(mk('div',{className:'empty',textContent:'Ninguém registrado. Anote aliados, inimigos, mercadores e lugares importantes.'}));return}
+ S.npc.forEach(e=>{const r=mk('article',{className:'ent'});r.dataset.id=e.id;r.dataset.l='npc';
+  const h=mk('div',{className:'eh'});
+  const t=mk('input',{className:'t',value:e.n||'',placeholder:'Nome'});t.dataset.lf='n';t.setAttribute('aria-label','Nome');
+  const x=mk('button',{type:'button',className:'rm',textContent:'×'});x.dataset.rm='1';x.setAttribute('aria-label','Apagar');
+  h.append(t,x);
+  const ro=mk('input',{className:'role',value:e.r||'',placeholder:'Papel: aliado, inimigo, taverna, cidade…'});ro.dataset.lf='r';ro.setAttribute('aria-label','Papel');
+  const tx=mk('textarea',{value:e.x||'',placeholder:'O que Nym sabe, onde encontrar, o que deve…'});tx.dataset.lf='x';tx.setAttribute('aria-label','Notas');
+  r.append(h,ro,tx);box.append(r);grow(tx)});
+}
+['#ses','#npc'].forEach(id=>{const box=$(id);
+ box.addEventListener('focusin',()=>{snap=JSON.stringify(S)});
+ box.addEventListener('input',e=>{const el=e.target,r=el.closest('.ent');if(!r||!el.dataset.lf)return;const it=S[r.dataset.l].find(x=>x.id===r.dataset.id);if(!it)return;
+  if(snap){H.push(snap);snap=null;$('#undo').disabled=false}it[el.dataset.lf]=el.value;if(el.tagName==='TEXTAREA')grow(el);save()});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const r=b.closest('.ent'),L=r.dataset.l,it=S[L].find(x=>x.id===r.dataset.id);
+  ask('Apagar '+(L==='ses'?'esta sessão':'este registro')+'?',(it.t||it.n||'Sem título')+'. Dá para recuperar com Desfazer.',[['Apagar','',()=>{push();S[L]=S[L].filter(x=>x!==it);L==='ses'?renderSes():renderNpc();save()}]])});
+});
+$('#addSes').onclick=()=>{push();$('#sesQ').value='';S.ses.unshift({id:'s'+Date.now().toString(36),dt:today(),t:'Sessão '+(S.ses.length+1),x:''});renderSes();save();$('#ses textarea')?.focus()};
+$('#addNpc').onclick=()=>{push();S.npc.unshift({id:'n'+Date.now().toString(36),n:'',r:'',x:''});renderNpc();save();$('#npc input')?.focus()};
+$('#sesQ').oninput=renderSes;
+document.addEventListener('input',e=>{if(e.target.matches('.nc textarea'))grow(e.target)});
+$$('.subnav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({block:'start'})});
+
+/* mapas */
+const MAPS={
+ edrath:{t:'Edrath',src:'maps/edrath.jpg',alt:'Mapa de Edrath com as Montanhas de Arvendel ao centro',r:[
+  ['Reino de Valdora','Reino','Capital: Aldermere'],['Principado de Sylvaris','Principado','Capital: Lethariel'],['Domínio de Karhold','Domínio','Capital: Durn Khar'],
+  ['Montanhas de Arvendel','Montanhas','Com as Ruínas de Arvendel no coração da cordilheira'],['Brumaforte','Cidade importante','No cruzamento das rotas principais'],['Engrenaforte','Cidade livre','A leste, perto de Karhold'],['Campoverde','Cidade livre','Campos e moinhos perto da costa sul']]},
+ nhaldrath:{t:'Nhaldrath',src:'maps/nhaldrath.jpg',alt:'Mapa de Nhaldrath, as Terras do que Restou, com o vulcão de Dravak',r:[
+  ['Vaelthar','As Terras Veladas','Ao norte, nas montanhas'],['Kharvorn','O Reino das Montanhas Cinzentas',''],['Aelthir','O Reino das Folhas Prateadas','Floresta a oeste'],
+  ['Dravak','O Domínio das Cinzas','Terras vulcânicas ao sul'],['Merovant','As Ilhas Unidas',"Mero'sat, Caer'Veyra e Ost'vir"],['Eryndor','O Principado da Maré','Cidade-ilha ao sudeste'],['Mar Perolado','Mar de Edrath','O mar que banha Nhaldrath']]}};
+let curMap='edrath',mv={s:1,x:0,y:0},pinMode=false;
+const vw=$('#mv'),ly=$('#mly'),img=$('#mimg'),pin=$('#mpin');
+function mApply(){const W=vw.clientWidth,Hh=vw.clientHeight,lw=ly.offsetWidth*Math.min(6,Math.max(1,mv.s)),lh=ly.offsetHeight*Math.min(6,Math.max(1,mv.s));mv.s=Math.min(6,Math.max(1,mv.s));mv.x=lw<=W?(W-lw)/2:Math.min(0,Math.max(W-lw,mv.x));mv.y=lh<=Hh?(Hh-lh)/2:Math.min(0,Math.max(Hh-lh,mv.y));ly.style.transform=`translate(${mv.x}px,${mv.y}px) scale(${mv.s})`;pin.style.transform=`translate(-50%,-100%) scale(${1/mv.s})`}
+function mZoom(f,cx,cy){const ns=Math.min(6,Math.max(1,mv.s*f)),k=ns/mv.s;mv.x=cx-(cx-mv.x)*k;mv.y=cy-(cy-mv.y)*k;mv.s=ns;mApply()}
+function mSize(){if(vw.classList.contains('full'))vw.style.height='';else{const r=img.naturalWidth?img.naturalHeight/img.naturalWidth:.667;vw.style.height=Math.round(vw.clientWidth*r)+'px'}if(vw.classList.contains('full')){const r=img.naturalHeight/img.naturalWidth||.667;ly.style.width=Math.min(innerWidth,innerHeight/r)+'px'}else ly.style.width='100%';mApply()}
+const mRo=new ResizeObserver(()=>mSize());mRo.observe(vw);
+function renderMap(){const m=MAPS[curMap];$('#mTitle').textContent=m.t;if(img.getAttribute('src')!==m.src){img.src=m.src;img.alt=m.alt}
+ $$('#msw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.map===curMap));
+ const p=S.pin&&S.pin.m===curMap?S.pin:null;pin.toggleAttribute('hidden',!p);if(p){pin.style.left=p.x*100+'%';pin.style.top=p.y*100+'%'}
+ $('#mPinX').hidden=!S.pin;
+ const box=$('#regs');box.textContent='';m.r.forEach(([n,t,d])=>{const a=mk('article',{className:'reg'});a.append(mk('h3',{textContent:n}),mk('span',{className:'t',textContent:t}));if(d)a.append(mk('span',{className:'d',textContent:d}));box.append(a)});
+ const ta=$('#mNote');if(ta!==document.activeElement){ta.value=(S.mapn&&S.mapn[curMap])||''}
+ mApply()}
+img.onload=()=>{mSize()};
+$('#msw').onclick=e=>{const b=e.target.closest('[data-map]');if(!b)return;curMap=b.dataset.map;mv={s:1,x:0,y:0};renderMap();try{localStorage.setItem(LK+'-map',curMap)}catch(err){}};
+try{const lm=localStorage.getItem(LK+'-map');if(MAPS[lm])curMap=lm}catch(err){}
+$('#mIn').onclick=()=>mZoom(1.5,vw.clientWidth/2,vw.clientHeight/2);
+$('#mOut').onclick=()=>mZoom(1/1.5,vw.clientWidth/2,vw.clientHeight/2);
+$('#mRst').onclick=()=>{mv={s:1,x:0,y:0};mApply()};
+$('#mFull').onclick=()=>{vw.classList.toggle('full');document.body.style.overflow=vw.classList.contains('full')?'hidden':'';mv={s:1,x:0,y:0};mSize()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&vw.classList.contains('full'))$('#mFull').click()});
+$('#mPin').onclick=()=>{pinMode=!pinMode;vw.classList.toggle('pinning',pinMode);$('#mPin').classList.toggle('on',pinMode);$('#mPin').textContent=pinMode?'Toque no mapa para marcar':'Marcar onde o Nym está'};
+$('#mPinX').onclick=()=>{push();S.pin=null;renderMap();save()};
+$('#mNote').addEventListener('focus',()=>{snap=JSON.stringify(S)});
+$('#mNote').addEventListener('input',e=>{if(snap){H.push(snap);snap=null;$('#undo').disabled=false}S.mapn=S.mapn||{};S.mapn[curMap]=e.target.value;grow(e.target);save()});
+const pts=new Map();let st0=null,moved=false;
+const rel=e=>{const r=vw.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+vw.addEventListener('pointerdown',e=>{if(e.target.closest('.mctl'))return;vw.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));moved=false;st0={...mv,p:[...pts.values()].map(p=>({...p}))}});
+vw.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));const P=[...pts.values()];
+ if(P.length===1&&st0.p.length===1){const dx=P[0].x-st0.p[0].x,dy=P[0].y-st0.p[0].y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;mv.x=st0.x+dx;mv.y=st0.y+dy;mApply()}
+ else if(P.length>=2){moved=true;if(st0.p.length<2)st0={...mv,p:P.map(p=>({...p}))};const d0=Math.hypot(st0.p[0].x-st0.p[1].x,st0.p[0].y-st0.p[1].y),d1=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y);const cx=(P[0].x+P[1].x)/2,cy=(P[0].y+P[1].y)/2,c0x=(st0.p[0].x+st0.p[1].x)/2,c0y=(st0.p[0].y+st0.p[1].y)/2;const ns=Math.min(6,Math.max(1,st0.s*d1/d0)),k=ns/st0.s;mv.s=ns;mv.x=cx-(c0x-st0.x)*k;mv.y=cy-(c0y-st0.y)*k;mApply()}});
+const up=e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);
+ if(!pts.size&&!moved&&pinMode){const w=ly.getBoundingClientRect(),x=(e.clientX-w.left)/w.width,y=(e.clientY-w.top)/w.height;if(x>=0&&x<=1&&y>=0&&y<=1){push();S.pin={m:curMap,x,y};$('#mPin').click();renderMap();save()}}
+ st0={...mv,p:[...pts.values()].map(q=>({...q}))}};
+vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
+vw.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e);mZoom(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
+vw.addEventListener('dblclick',e=>{const p=rel(e);mZoom(2,p.x,p.y)});
+
+/* itens */
+function renderItems(){
+ const box=$('#items');box.textContent='';
+ S.it.forEach(it=>{
+  const r=document.createElement('div');r.className='it'+(num(it.q)<=0?' zq':'');r.dataset.id=it.id;
+  const n=document.createElement('input');n.className='n';n.value=it.n;n.dataset.f='n';n.setAttribute('aria-label','Nome do item');
+  const st=document.createElement('div');st.className='stp';
+  const m=document.createElement('button');m.type='button';m.textContent='−';m.dataset.f='m';m.setAttribute('aria-label','Diminuir');
+  const q=document.createElement('input');q.type='number';q.inputMode='numeric';q.min='0';q.value=it.q;q.dataset.f='q';q.setAttribute('aria-label','Quantidade de '+it.n);
+  const p=document.createElement('button');p.type='button';p.textContent='+';p.dataset.f='p';p.setAttribute('aria-label','Aumentar');
+  st.append(m,q,p);
+  const d=document.createElement('button');d.type='button';d.textContent='×';d.className='del';d.dataset.f='d';d.setAttribute('aria-label','Remover '+it.n);
+  r.append(n,st,d);box.append(r)});
+ const c=$('[data-c="itc"]');if(c)c.textContent=S.it.length+' itens';
+}
+const itemOf=el=>S.it.find(x=>x.id===el.closest('.it')?.dataset.id);
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=itemOf(b);if(!it)return;push();const r=b.closest('.it');
+ if(b.dataset.f==='m'){it.q=Math.max(0,num(it.q)-1);r.querySelector('.stp input').value=it.q;r.classList.toggle('zq',it.q<=0)}
+ else if(b.dataset.f==='p'){it.q=num(it.q)+1;r.querySelector('.stp input').value=it.q;r.classList.toggle('zq',false)}
+ else if(b.dataset.f==='d'){S.it=S.it.filter(x=>x!==it);renderItems()}
+ save()});
+$('#items').addEventListener('focusin',()=>{snap=JSON.stringify(S)});
+$('#items').addEventListener('input',e=>{const el=e.target,it=itemOf(el);if(!it)return;if(snap){H.push(snap);snap=null;$('#undo').disabled=false}
+ if(el.dataset.f==='n')it.n=el.value;else{it.q=Math.max(0,num(el.value));el.closest('.it').classList.toggle('zq',it.q<=0)}save()});
+$('#addF').onsubmit=e=>{e.preventDefault();const n=$('#addN').value.trim();if(!n)return;push();S.it.push({id:'i'+Date.now().toString(36),n,q:Math.max(0,num($('#addQ').value))});$('#addN').value='';$('#addQ').value=1;renderItems();save()};
+
+/* campos ligados */
+document.addEventListener('focusin',e=>{if(e.target.dataset?.k)snap=JSON.stringify(S)});
+document.addEventListener('input',e=>{const el=e.target,k=el.dataset?.k;if(!k)return;if(snap){H.push(snap);if(H.length>50)H.shift();snap=null;$('#undo').disabled=false}
+ set(k,el.type==='number'?(el.value===''?0:num(el.value)):el.value);
+ if(k==='nivel'){const n=Math.max(1,num(S.nivel));S.dvMax=n;S.dv=Math.min(S.dv,n)}
+ recompute();save()});
+
+/* círculos */
+function pips(box,cur,max,cls,key){
+ const total=Math.max(max,cur);box.textContent='';
+ for(let i=0;i<total;i++){const b=document.createElement('button');b.type='button';b.className='pip '+cls+(i<cur?' on':'')+(i>=max?' ex':'');b.setAttribute('aria-label',(i<cur?'Disponível ':'Gasto ')+(i+1));b.onclick=()=>{push();S[key]=i<cur?i:i+1;recompute();save()};box.append(b)}
+}
+
+const C=2*Math.PI*52;
+function recompute(){
+ const M=A(),P=num(S.prof),cd=8+P+M.car,atk=P+M.car,fin=P+Math.max(M.for,M.des);
+ const c=(k,v)=>$$(`[data-c="${k}"]`).forEach(e=>e.textContent=v);
+ AT.forEach(([k])=>{c('m-'+k,sg(M[k]));c('sv-'+k,sg(M[k]+(SAVES.includes(k)?P:0)))});
+ SK.forEach(([n,a],i)=>{const on=S.sk.includes(n);c('sk-'+i,sg(M[a]+(on?P:0)));$('#sk'+i).classList.toggle('on',on);$(`[data-skp="${i}"]`).setAttribute('aria-pressed',on)});
+ c('profS','+'+P);$$('[data-h="d20"]').forEach(e=>{if(!e.firstChild)e.innerHTML=die(20)});$$('[data-h="d6"]').forEach(e=>{if(!e.firstChild)e.innerHTML=die(6)});
+ c('ini',sg(M.des));c('pp',10+M.sab+(S.sk.includes('Percepção')?P:0));c('cd',cd);c('atkM',sg(atk));c('saveCar',sg(M.car+P));
+ const fm=v=>v?(v>0?'+'+v:'−'+Math.abs(v)):'';
+ const h=(k,v)=>$$(`[data-h="${k}"]`).forEach(e=>e.innerHTML=v);
+ ATK.forEach((a,i)=>{
+  if(a.t==='cd'){c('akl-'+i,'alvo resiste');h('ak-'+i,'CD '+cd+' <small>'+a.sv+'</small>')}else{c('akl-'+i,'acerto');h('ak-'+i,die(20)+' '+sg(hitB(a,M,P)))}
+  h('dm-'+i,dieHTML(a.d[0],a.d[1],a.m?dmM(a,M):0));$('#ah'+i).classList.toggle('cdb',a.t==='cd')});
+ const am=S.it.find(x=>x.n==='Virotes');c('ammo',am?am.q:0);
+ const rep=t=>t.replaceAll('{atk}',sg(atk)).replaceAll('{cd}',cd).replaceAll('{fin}',sg(fin)).replaceAll('{fm}',fm(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P));
+ SP.forEach((s,i)=>{c('spd-'+i,rep(s.tx));const a=s.a!=null?ATK[s.a]:null;c('spk-'+i,a?(a.t==='cd'?'CD '+cd+' '+a.sv:'ataque '+sg(hitB(a,M,P))):'');$(`[data-sp="${i}"]`).classList.toggle('cc',S.conc===s.n);
+  h('spdice-'+i,a?dieHTML(a.d[0],a.d[1],0):'');
+  const btn=$(`[data-cast="${i}"]`);if(s.l)btn.disabled=!(S.s2>0||(s.l<=1&&S.s1>0)||(s.pt&&S.pts>=2))});
+ FT.forEach((f,i)=>c('ft-'+i,rep(f[2])));
+ c('gold',(num(S.c.pc)/100+num(S.c.pp)/10+num(S.c.pe)/2+num(S.c.po)+num(S.c.pl)*10).toLocaleString('pt-BR',{maximumFractionDigits:2}));
+ const mx=Math.max(1,num(S.pvMax)),f=Math.max(0,Math.min(1,num(S.pv)/mx)),ft=Math.min(1,(num(S.pv)+num(S.pvTemp))/mx);
+ const rH=$('#rH'),rT=$('#rT');rH.style.strokeDasharray=rT.style.strokeDasharray=C;rH.style.strokeDashoffset=C*(1-f);rT.style.strokeDashoffset=C*(1-ft);
+ rH.style.stroke=f<=.25?'#ff3355':'var(--ac)';
+ $('#zero').hidden=num(S.pv)>0;
+ pips($('#dvPips'),S.dv,num(S.dvMax),'','dv');
+ pips($('#msPips'),S.ms,3,'','ms');
+ pips($('#mfPips'),S.mf,3,'x','mf');
+ pips($('#s1Pips'),S.s1,num(S.s1max),'','s1');
+ pips($('#s2Pips'),S.s2,num(S.s2max),'','s2');
+ pips($('#ptPips'),S.pts,num(S.ptsMax),'x','pts');
+ $('#tum').textContent=S.tum?'Usada':'Disponível';$('#tum').classList.toggle('on',!S.tum);
+ $('#concBox').classList.toggle('on',!!S.conc);$('#bConc').disabled=!S.conc;
+}
+function applyAll(){
+ $$('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.k);el.value=v??''});
+ renderItems();renderSes();renderNpc();renderMap();recompute();$$('.nc textarea').forEach(grow);
+}
+
+/* descanso longo */
+$('#bLongo').onclick=()=>ask('Descanso longo','Recupera PV, espaços, pontos, Força do Túmulo e metade dos dados de vida. Zera PV temporários, testes contra a morte e concentração; espaços criados com pontos somem.',[['Descansar','8 horas',()=>{push();S.pv=num(S.pvMax);S.pvTemp=0;S.s1=num(S.s1max);S.s2=num(S.s2max);S.pts=num(S.ptsMax);S.tum=false;S.conc='';S.ms=0;S.mf=0;S.dv=Math.min(num(S.dvMax),S.dv+Math.max(1,Math.floor(num(S.dvMax)/2)));show('Descanso longo','✦','Tudo recuperado','info');applyAll();save()}]]);
+
+/* abas */
+const go=(t,sc)=>{if(sc){const y=$('.bar').offsetTop;if(scrollY>y)scrollTo({top:y})}$$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);if(t==='notas')$$('#p-notas textarea').forEach(grow);if(t==='mapas'){mSize();grow($('#mNote'))}};
+$$('.tab').forEach(t=>t.onclick=()=>{go(t.dataset.t,1);t.scrollIntoView({inline:'nearest',block:'nearest'});if(location.hash!=='#'+t.dataset.t)history.replaceState(null,'','#'+t.dataset.t)});
+const h0=location.hash.slice(1);if(['combate','grimorio','personagem','inventario','mapas','notas'].includes(h0))go(h0);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if($(`.tab[data-t="${h}"]`))go(h)});
+
+$('#legend').innerHTML=[4,6,8,10,12,20].map(n=>`<span>${die(n)}<small>d${n}</small></span>`).join('')+'<small class="cn">Crítico (20 natural): role o dobro de dados de dano.</small>';
+applyAll();
+stt('Salvo neste navegador',true);
+
+/* backup fora do Claude */
+if(!window.claude?.use){const f=$('#bk');f.hidden=false;f.style.display='flex';
+ $('#bkOut').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ficha-nym-'+today()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ $('#bkInB').onclick=()=>$('#bkIn').click();
+ $('#bkIn').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(typeof d!=='object'||!d.a)throw 0;push();S=merge(DEF(),d);applyAll();save();show('Backup carregado','✦',file.name,'info')}catch(err){show('Backup','—','Arquivo inválido','fail')}e.target.value=''};
+}
+/* nuvem */
+(async()=>{
+ if(!window.claude?.use){ready=true;stt('Salvo neste navegador');return}
+ const to=setTimeout(()=>{if(!ready)stt('Nuvem indisponível',true)},10000);
+ try{
+  db=await claude.use('db');
+  if(!db){clearTimeout(to);ready=true;stt('Salvo neste navegador',true);return}
+  ref=db.doc('ficha/nym');
+  const s=await ref.get();clearTimeout(to);
+  if(s.exists){try{S=merge(DEF(),JSON.parse(s.data().state));applyAll()}catch(e){}ready=true;stt('Salvo')}
+  else if(!s.metadata?.fromCache){ready=true;flush()}
+  else stt('Sem conexão; salvando neste navegador',true);
+ }catch(e){clearTimeout(to);stt('Nuvem indisponível',true)}
+})();
+}
+</script>
+</body>
+</html>
