@@ -11,6 +11,10 @@ Ficha de personagem digital e interativa para **Nym Vesper**, feiticeiro da Magi
 - Escrever personalidade, ideais, vínculos, defeitos, história, diário de sessões e pessoas e lugares
 
 ## Como os dados são salvos
-Tudo fica salvo no navegador em que você usa a ficha. Use **Baixar backup** no fim da página para guardar uma cópia ou levar a ficha a outro aparelho, e **Carregar backup** para restaurar.
+A ficha salva no navegador e, com a **sincronização** ligada, também num gist privado da sua conta do GitHub. Assim, o que você muda no celular aparece no computador e vice-versa.
+
+Para ligar em cada aparelho: toque no indicador de salvamento (no topo) ou em **Sincronização** no fim da página e cole uma chave de acesso do GitHub criada em https://github.com/settings/personal-access-tokens/new com apenas **Gists: Read and write**. A chave fica só naquele navegador e é enviada apenas ao GitHub.
+
+**Baixar backup** e **Carregar backup** continuam disponíveis no fim da página.
 
 Feito com Claude.

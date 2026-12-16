@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ficha do Nym Vesper</title>
 <meta name="claude:search" content="Ficha de personagem digital e interativa de D&D 5e para Nym Vesper, feiticeiro da Magia das Sombras. Mostra qual dado físico usar em cada ataque com ícones de polígonos, gasta espaços de magia ao lançar, controla PV, moedas e quantidades de itens, e recalcula valores ao editar atributos. Inclui traços de personalidade, história do personagem, diário de sessões e lista de pessoas e lugares, e mapas de Edrath e Nhaldrath com zoom e marcador da posição do personagem. Visual de grimório noturno com letras caligráficas Fondamento.">
@@ -134,7 +136,7 @@ button:disabled{opacity:.4;cursor:default}
    <button class="tab" role="tab" id="t-mapas" data-t="mapas" aria-selected="false">Mapas</button>
    <button class="tab" role="tab" id="t-notas" data-t="notas" aria-selected="false">Notas</button>
   </div>
-    <span class="save" id="save"><i></i><span id="st">Carregando</span></span>
+    <button class="save" id="save" type="button" title="Sincronização"><i></i><span id="st">Carregando</span></button>
   <button id="undo" title="Desfazer a última alteração" aria-label="Desfazer">↶<span class="ut"> Desfazer</span></button>
  </div>
 </nav>
@@ -516,7 +518,8 @@ tr:last-child td{border-bottom:0}
 </section>
 </main>
 <footer class="wrap" id="bk" hidden style="padding-block:0 60px;gap:8px;flex-wrap:wrap;align-items:center">
- <span class="lbl" style="flex:1 1 260px">A ficha fica salva neste navegador. Baixe um backup de vez em quando para levar a outro aparelho.</span>
+ <span class="lbl" style="flex:1 1 260px" id="bkTxt">A ficha fica salva neste navegador. Ative a sincronização para ter os mesmos dados no celular e no computador.</span>
+ <button id="bkSync" style="border-color:var(--sv)">Sincronização</button>
  <button id="bkOut">Baixar backup</button>
  <input id="bkIn" type="file" accept=".json,application/json" hidden aria-label="Arquivo de backup"><button type="button" id="bkInB">Carregar backup</button>
 </footer>
@@ -592,6 +595,23 @@ main.wrap{padding-top:32px;padding-bottom:120px}
 @media(max-width:700px){.ar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}.ar .nm{grid-column:1/-1}.ar .o{grid-column:1/-1!important;grid-row:2!important}.legend .cn{margin-left:0;text-align:left;flex-basis:100%!important}}
 @media(max-width:420px){.spc .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.spc .meta div:nth-child(2){border-right:0}.spc .meta div:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
 </style>
+<dialog id="sdlg">
+ <h2>Sincronizar entre aparelhos</h2>
+ <p>A ficha fica guardada num gist privado da sua conta do GitHub. Faça isto uma vez em cada aparelho:</p>
+ <ol class="steps">
+  <li>Crie uma chave em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>. Dê um nome, escolha a validade e, em <b>Account permissions</b>, marque <b>Gists: Read and write</b>. Nada mais.</li>
+  <li>Copie a chave gerada e cole abaixo.</li>
+ </ol>
+ <label class="lbl" for="sTok">Chave de acesso</label>
+ <input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…" style="margin:6px 0 10px">
+ <p class="lbl" id="sMsg" style="margin:0 0 12px">A chave fica só neste navegador e é enviada apenas ao GitHub.</p>
+ <div class="opts" style="grid-template-columns:1fr 1fr;display:grid">
+  <button id="sGo" style="border-color:var(--sv)">Conectar</button>
+  <button id="sOff">Desconectar</button>
+  <button id="sClose" style="grid-column:1/-1">Fechar</button>
+ </div>
+</dialog>
+<style>.steps{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--mu)}.steps li{margin-bottom:8px}.steps a{color:var(--sv);word-break:break-all}.steps b{color:var(--ink);font-weight:500}button.save{background:none;border:0;min-height:36px;padding:0 6px}</style>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
 <dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
 
@@ -633,7 +653,7 @@ async function flush(){
  try{await ref.set({state:JSON.stringify(S),at:Date.now()});stt('Salvo')}catch(e){stt('Salvo só neste navegador',true)}
  busy=false;if(again){again=false;flush()}
 }
-const save=()=>{clearTimeout(tm);stt('Salvando…',true);tm=setTimeout(flush,600)};
+const save=()=>{S.at=Date.now();dirty=true;clearTimeout(tm);stt('Salvando…',true);tm=setTimeout(flush,600)};let dirty=false;
 
 /* toast e registro */
 let tt=null;
@@ -927,6 +947,44 @@ if(!window.claude?.use){const f=$('#bk');f.hidden=false;f.style.display='flex';
  $('#bkOut').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ficha-nym-'+today()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
  $('#bkInB').onclick=()=>$('#bkIn').click();
  $('#bkIn').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(typeof d!=='object'||!d.a)throw 0;push();S=merge(DEF(),d);applyAll();save();show('Backup carregado','✦',file.name,'info')}catch(err){show('Backup','—','Arquivo inválido','fail')}e.target.value=''};
+}
+/* sincronização via gist */
+const GK=LK+'-gh',FN='ficha-nym-vesper.json';let G=null,gBusy=false,gTm=null;
+try{G=JSON.parse(localStorage.getItem(GK))}catch(e){}
+const GH=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+G.tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()});
+async function gFind(){
+ for(let p=1;p<=10;p++){const l=await GH('/gists?per_page=100&page='+p);const g=l.find(x=>x.files&&x.files[FN]);if(g)return g.id;if(l.length<100)break}
+ return null}
+async function gPull(){const g=await GH('/gists/'+G.id);const f=g.files[FN];if(!f)throw new Error('arquivo sumiu');let t=f.content;if(f.truncated)t=await fetch(f.raw_url,{cache:'no-store'}).then(r=>r.text());return JSON.parse(t)}
+async function gPush(){if(!G?.id)return;gBusy=true;stt('Sincronizando…',true);
+ try{await GH('/gists/'+G.id,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:JSON.stringify(S)}}})});dirty=false;stt('Sincronizado')}
+ catch(e){stt(e.status===401?'Chave inválida':'Sem conexão; salvo neste aparelho',true)}gBusy=false}
+async function gSync(){if(!G?.id||gBusy)return;if(dirty){clearTimeout(gTm);return gPush()}
+ try{gBusy=true;const r=await gPull();gBusy=false;
+  if((r.at||0)>(S.at||0)){S=merge(DEF(),r);try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}applyAll();stt('Sincronizado')}
+  else if((r.at||0)<(S.at||0)){await gPush()}else stt('Sincronizado')}
+ catch(e){gBusy=false;stt(e.status===401?'Chave inválida':'Sem conexão; salvo neste aparelho',true)}}
+async function gConnect(tok){G={tok};$('#sMsg').textContent='Conectando…';
+ try{let id=await gFind();
+  if(id){G.id=id;const r=await gPull();if((r.at||0)>=(S.at||0)){S=merge(DEF(),r);applyAll()}else await gPush()}
+  else{const c=await GH('/gists',{method:'POST',body:JSON.stringify({description:'Ficha do Nym Vesper (sincronização)',public:false,files:{[FN]:{content:JSON.stringify(S)}}})});G.id=c.id}
+  localStorage.setItem(GK,JSON.stringify(G));localStorage.setItem(LK,JSON.stringify(S));dirty=false;
+  $('#sMsg').textContent='Conectado. Este aparelho agora sincroniza sozinho.';stt('Sincronizado');syncUI()}
+ catch(e){G=null;$('#sMsg').textContent=e.status===401?'Chave recusada pelo GitHub. Confira se copiou inteira.':e.status===403||e.status===404?'A chave não tem permissão de Gists (Read and write).':'Não deu para falar com o GitHub. Tente de novo.'}}
+function syncUI(){const on=!!G?.id;$('#sOff').disabled=!on;$('#sGo').textContent=on?'Trocar chave':'Conectar';
+ $('#bkTxt').textContent=on?'Sincronização ativa: as mudanças aparecem em qualquer aparelho conectado.':'A ficha fica salva neste navegador. Ative a sincronização para ter os mesmos dados no celular e no computador.'}
+const sdlg=$('#sdlg');
+const openSync=()=>{$('#sTok').value='';syncUI();if(G?.id)$('#sMsg').textContent='Conectado. As mudanças sincronizam sozinhas.';try{sdlg.showModal()}catch(e){sdlg.setAttribute('open','')}};
+$('#sGo').onclick=()=>{const t=$('#sTok').value.trim();if(!t){$('#sMsg').textContent='Cole a chave primeiro.';return}gConnect(t)};
+$('#sOff').onclick=()=>{G=null;try{localStorage.removeItem(GK)}catch(e){}$('#sMsg').textContent='Desconectado. Os dados continuam neste aparelho e no gist.';stt('Salvo neste navegador',true);syncUI()};
+$('#sClose').onclick=()=>sdlg.close();
+if(!window.claude?.use){$('#save').onclick=openSync;$('#bkSync').onclick=openSync;
+ const _flush=flush;flush=async function(){await _flush();if(G?.id){clearTimeout(gTm);gTm=setTimeout(gPush,1200)}};
+ if(G?.id)gSync();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gSync()});
+ addEventListener('focus',gSync);
+ setInterval(()=>{if(document.visibilityState==='visible')gSync()},20000);
+ syncUI();
 }
 /* nuvem */
 (async()=>{
