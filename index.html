@@ -636,7 +636,7 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
  .vit{grid-template-columns:112px minmax(0,1fr)!important;gap:14px!important;padding:14px!important;justify-items:stretch!important;border-radius:18px}
  .ring{width:112px!important;height:112px!important}
  #f-pv{font-size:34px!important;width:80px!important}
- .ring .mx{font-size:10.5px!important;gap:1px!important}
+ .ring .mx{font-size:10.5px!important;gap:3px!important}
  .ring .mx input{width:26px!important;font-size:12.5px!important}
  .hpc{width:auto!important;gap:8px!important}
  .hpc .q button,.amt button{min-height:42px;padding:0 6px}
@@ -717,6 +717,12 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 .bd.k{border-color:var(--sv);color:var(--ink)}
 .op button.ln{justify-self:start;margin-top:6px}
 @media(max-width:700px){.pkl{max-height:none}.pr{padding:10px}.pr button{min-width:0;padding:0 12px;font-size:14px}}
+.ring .mx{gap:4px!important}
+.ab{text-decoration:underline dotted 1.5px;text-decoration-color:#bba7dd99;text-underline-offset:3px;cursor:help;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.die{-webkit-touch-callout:none;cursor:help}
+#tip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 24px));background:#2a2136;border:1px solid var(--sv);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.45;box-shadow:0 14px 40px #000b;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font:600 13px Inter,sans-serif;color:var(--sv);margin-bottom:2px}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -811,6 +817,7 @@ main.wrap{padding-top:32px;padding-bottom:120px}
  <div class="pkl" id="pkList"></div>
  <button id="pkX" style="width:100%;margin-top:12px">Pronto</button>
 </dialog>
+<div id="tip" role="tooltip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="tt" id="tT"></span><span class="tv" id="tV"></span><span class="td" id="tD"></span></div>
 <dialog id="dlg"><h2 id="dH"></h2><p id="dP"></p><div class="opts" id="dO"></div></dialog>
 
@@ -1201,7 +1208,7 @@ function buildSpells(force){
  SP=CAT.filter(c=>c.sub||kn.has(c.id)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n,'pt'));
  ATK=[];SP.forEach(s=>{s.a=null;if(s.k){s.a=ATK.length;ATK.push({...s.k,n:s.n})}});WPN.forEach(w=>ATK.push(w));
  $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
- $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
+ $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${s.en}</div></div><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):j===2?x.replace(/\b([VSM])\b/g,m=>`<abbr class="ab" data-t="${COMP[m]}">${m}</abbr>`):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
  const lv=[...new Set(SP.map(s=>s.l))].sort();if(spFl!=='all'&&!lv.includes(+spFl))spFl='all';
  $('#flt').innerHTML=`<button data-fl="all" aria-pressed="${spFl==='all'}">Todas</button>`+lv.map(l=>`<button data-fl="${l}" aria-pressed="${spFl===String(l)}">${l?l+'º círculo':'Truques'}</button>`).join('');
  $$('.spc').forEach(c=>c.hidden=spFl!=='all'&&c.dataset.l!==spFl);
@@ -1233,6 +1240,41 @@ const pk=$('#pick');
 $('#pkOpen').onclick=()=>{renderPick();try{pk.showModal()}catch(e){pk.setAttribute('open','')}};
 $('#pkLv').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;pkL=+b.dataset.pl;renderPick()};
 $('#pkX').onclick=()=>pk.close();pk.addEventListener('click',e=>{if(e.target===pk)pk.close()});
+/* siglas: tocar e segurar mostra o significado */
+const COMP={V:'Verbal: Nym precisa falar para conjurar.',S:'Somático: precisa gesticular, com uma mão livre.',M:'Material: precisa de um componente ou do foco arcano (a varinha).'};
+const GLO={PV:['Pontos de Vida','Quanto dano Nym aguenta. Em 0, ele cai.'],CA:['Classe de Armadura','O número que o inimigo precisa alcançar no d20 para acertar Nym.'],CD:['Classe de Dificuldade','O número que o alvo precisa tirar no teste de resistência para escapar da sua magia.'],
+ PC:['Peças de Cobre','10 PC = 1 PP'],PP:['Peças de Prata','10 PP = 1 PO'],PE:['Peças de Electro','2 PE = 1 PO'],PO:['Peças de Ouro','A moeda principal'],PL:['Peças de Platina','1 PL = 10 PO'],
+ FOR:['Força',''],DES:['Destreza',''],CON:['Constituição',''],INT:['Inteligência',''],SAB:['Sabedoria',''],CAR:['Carisma','O atributo de magia do feiticeiro.'],XP:['Pontos de Experiência','Acumulados para subir de nível.'],
+ 'conc.':['Concentração','Só uma magia de concentração por vez. Ao levar dano, faça um teste de Constituição para mantê-la.'],pts:['Pontos de feitiçaria',''],pt:['Ponto de feitiçaria',''],'máx':['Máximo',''],'máx.':['Máximo',''],'resist.':['Teste de resistência','Rolagem para evitar ou reduzir um efeito.']};
+const ABRX=/(?<![\p{L}\d])(\d+d\d+|d(?:4|6|8|10|12|20)|PV|PC|PP|PE|PO|PL|CA|CD|FOR|DES|CON|INT|SAB|CAR|XP|conc\.|pts?|máx\.?|resist\.)(?![\p{L}\d])/gu;
+function abMean(t){if(GLO[t])return GLO[t];let m=t.match(/^(\d+)d(\d+)$/);if(m)return[t,`Role ${m[1]} dado${m[1]>1?'s':''} de ${m[2]} lados${m[1]>1?' e some':''}.`];m=t.match(/^d(\d+)$/);if(m)return[t,`Dado de ${m[1]} lados.`];return null}
+const AB_SKIP='abbr,script,style,svg,textarea,input,select,option,.tab,.bnav,#tip,#toast,.mhp,[data-noab]';
+function abbrIn(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+ const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(AB_SKIP))return NodeFilter.FILTER_REJECT;ABRX.lastIndex=0;return ABRX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ list.forEach(n=>{const t=n.nodeValue,f=document.createDocumentFragment();let last=0;ABRX.lastIndex=0;let m;
+  while((m=ABRX.exec(t))){const mean=abMean(m[1]);if(!mean)continue;f.append(t.slice(last,m.index));const a=document.createElement('abbr');a.className='ab';a.textContent=m[1];a.dataset.t=mean[0]+(mean[1]?': '+mean[1]:'');f.append(a);last=m.index+m[1].length}
+  if(last){f.append(t.slice(last));n.replaceWith(f)}})}
+let abQ=new Set(),abR=0;
+const abMO=new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>abQ.add(n)));if(!abR)abR=requestAnimationFrame(()=>{abR=0;const q=[...abQ];abQ.clear();q.forEach(n=>{if(n.isConnected)abbrIn(n)})})});
+abMO.observe(document.body,{childList:true,subtree:true});
+abbrIn(document.body);
+const tipEl=$('#tip');let tipT=null,lpT=null,lpOn=false,lpX=0,lpY=0;
+function tip(el){let txt=el.dataset.t;if(!txt&&el.classList.contains('die'))txt='Dado de '+(el.getAttribute('aria-label')||'').slice(1)+' lados.';if(!txt)return;
+ const i=txt.indexOf(': ');tipEl.textContent='';if(i>0){tipEl.append(Object.assign(document.createElement('b'),{textContent:txt.slice(0,i)}),txt.slice(i+2))}else tipEl.textContent=txt;
+ tipEl.classList.add('on');const r=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight;
+ let x=Math.max(12,Math.min(innerWidth-tw-12,r.left+r.width/2-tw/2)),y=r.top-th-10;if(y<12)y=r.bottom+10;tipEl.style.left=x+'px';tipEl.style.top=y+'px';
+ clearTimeout(tipT);tipT=setTimeout(()=>tipEl.classList.remove('on'),5000)}
+const tipHide=()=>{tipEl.classList.remove('on')};
+document.addEventListener('pointerdown',e=>{tipHide();lpOn=false;const t=e.target.closest&&e.target.closest('.ab,.die');if(!t)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{lpOn=true;tip(t);if(navigator.vibrate)try{navigator.vibrate(10)}catch(err){}},420)},true);
+document.addEventListener('pointermove',e=>{if(lpT&&Math.hypot(e.clientX-lpX,e.clientY-lpY)>8){clearTimeout(lpT);lpT=null}},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(lpT);lpT=null},true));
+document.addEventListener('click',e=>{if(lpOn){e.stopPropagation();e.preventDefault();lpOn=false}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ab,.die'))e.preventDefault()});
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest&&e.target.closest('.ab,.die');if(t){clearTimeout(lpT);lpT=setTimeout(()=>tip(t),350)}});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;if(e.target.closest&&e.target.closest('.ab,.die')){clearTimeout(lpT);tipHide()}});
+addEventListener('scroll',tipHide,{passive:true});
+try{if(!localStorage.getItem(LK+'-dica-ab')){setTimeout(()=>{show('Dica','✦','Toque e segure uma sigla sublinhada (PV, CD, CON…) ou um dado para ver o que significa.','info')},1500);localStorage.setItem(LK+'-dica-ab','1')}}catch(e){}
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
