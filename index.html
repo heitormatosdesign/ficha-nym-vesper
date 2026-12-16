@@ -595,6 +595,13 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
 .opts button span{color:var(--mu);font-size:14px}
 </style>
 <style>
+.glow{position:relative;animation:glow 1.8s ease-in-out infinite;border-radius:14px}
+.ring.glow,#f-nivel.glow{border-radius:50%}
+.pips.glow{justify-self:start;width:max-content;max-width:100%;padding:4px;margin:-4px;border-radius:99px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #bba7dd00}50%{box-shadow:0 0 0 3px #bba7dd99,0 0 26px 6px #bba7dd66}}
+.tab.hg::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sv);margin-left:6px;vertical-align:middle;animation:dot 1.8s ease-in-out infinite}
+@keyframes dot{50%{box-shadow:0 0 10px 3px #bba7dd99}}
+@media (prefers-reduced-motion:reduce){.glow{box-shadow:0 0 0 3px #bba7dd99!important}}
 main.wrap{padding-top:32px;padding-bottom:120px}
 .sec{margin-bottom:36px}
 .sh{margin-bottom:14px}
@@ -974,13 +981,22 @@ function levelUp(){const n=num(S.nivel),nx=n+1;if(!LV[n]||!LV[nx])return;const m
  const o=$('#dO');o.textContent='';const inp=mk('input',{type:'number',inputMode:'numeric',min:'1',max:'6',placeholder:'Resultado do d6'});inp.setAttribute('aria-label','Resultado do d6');
  const go=hp=>{dlg.close();push();const [p0,pt0,,,sl0]=LV[n],[p1,pt1,,,sl1]=LV[nx];S.nivel=nx;S.prof=p1;S.ptsMax=num(S.ptsMax)+(pt1-pt0);S.pts=Math.min(S.ptsMax,num(S.pts)+(pt1-pt0));
   [1,2,3,4].forEach((L,i)=>{const d=sl1[i]-sl0[i];S['s'+L+'max']=num(S['s'+L+'max'])+d;S['s'+L]=num(S['s'+L])+d});
-  S.pvMax=num(S.pvMax)+hp;S.pv=num(S.pv)+hp;S.dvMax=nx;S.dv=num(S.dv)+1;applyAll();save();renderEvo();show('Nível '+nx,'✦',`+${hp} PV. Veja abaixo o que escolher.`,'info')};
+  S.pvMax=num(S.pvMax)+hp;S.pv=num(S.pv)+hp;S.dvMax=nx;S.dv=num(S.dv)+1;S.glow=['nivel','pv','dv','pts','evo',...(p1!==p0?['prof']:[]),...[1,2,3,4].filter((L,i)=>sl1[i]!==sl0[i]).map(L=>'s'+L)];renderEvo();applyAll();save();show('Nível '+nx,'✦',`+${hp} PV. O que mudou está brilhando; toque para apagar.`,'info')};
  const b1=mk('button');b1.append(mk('b',{textContent:'Usar a média'}),mk('span',{textContent:'+'+Math.max(1,4+m)+' PV'}));b1.onclick=()=>go(Math.max(1,4+m));
  const b2=mk('button');b2.append(mk('b',{textContent:'Usar o que rolei'}),mk('span',{textContent:'d6'+(m?' '+sg(m):'')}));b2.onclick=()=>{const v=num(inp.value);if(v<1||v>6){inp.focus();return}go(Math.max(1,v+m))};
  const c=mk('button',{textContent:'Cancelar'});c.onclick=()=>dlg.close();
  o.append(inp,b2,b1,c);try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
 $('#lvUp').onclick=levelUp;
 
+/* brilho do que mudou ao subir de nível */
+const GL={nivel:()=>[$('#f-nivel')],pv:()=>[$('.vit .ring')],dv:()=>[$('#dvPips')],pts:()=>[$('#ptPips'),$('#f-ptsmax')],prof:()=>[$('[data-c="cd"]').closest('.st'),$('[data-c="atkM"]').closest('.st'),$('#f-prof')],s1:()=>[$('#s1Pips')],s2:()=>[$('#s2Pips')],s3:()=>[$('#s3Pips')],s4:()=>[$('#s4Pips')],evo:()=>[$('#tl .lvl.next')||$('#evNow')]};
+function applyGlow(){const on=new Set(S.glow||[]);
+ $$('.glow').forEach(e=>e.classList.remove('glow'));
+ on.forEach(k=>(GL[k]?GL[k]():[]).forEach(e=>{if(e){e.classList.add('glow');e.dataset.gk=k}}));
+ $$('.tab').forEach(t=>{const p=$('#p-'+t.dataset.t);t.classList.toggle('hg',!!p&&!!p.querySelector('.glow'))});
+}
+function unglow(e){const g=e.target.closest&&e.target.closest('.glow');if(!g||!S.glow)return;const k=g.dataset.gk;S.glow=S.glow.filter(x=>x!==k);applyGlow();save();try{localStorage.setItem(LK,JSON.stringify(S))}catch(err){}}
+document.addEventListener('pointerdown',unglow,true);document.addEventListener('focusin',unglow,true);
 /* itens */
 function renderItems(){
  const box=$('#items');box.textContent='';
@@ -1056,7 +1072,7 @@ function recompute(){
 }
 function applyAll(){
  $$('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.k);el.value=v??''});
- renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();$$('.nc textarea').forEach(grow);
+ renderItems();renderSes();renderNpc();renderMap();renderEvo();recompute();applyGlow();$$('.nc textarea').forEach(grow);
 }
 
 /* descanso longo */
