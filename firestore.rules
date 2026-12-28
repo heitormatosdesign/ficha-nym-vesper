@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /fichas/{id} {
+      allow get: if id.matches('^[ne][A-Za-z0-9_-]{32}$');
+      allow update: if id.matches('^[ne][A-Za-z0-9_-]{32}$')
+        && request.resource.data.keys().hasOnly(['s', 'at'])
+        && request.resource.data.s is string
+        && request.resource.data.s.size() > 1
+        && request.resource.data.s.size() < 900000
+        && request.resource.data.at is int;
+    }
+  }
+}

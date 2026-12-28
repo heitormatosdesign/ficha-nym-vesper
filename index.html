@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120e17">
@@ -933,21 +933,17 @@ main.wrap{padding-top:32px;padding-bottom:120px}
 </style>
 <dialog id="sdlg">
  <h2>Sincronizar entre aparelhos</h2>
- <p>A ficha fica guardada num gist privado da sua conta do GitHub. Faça isto uma vez em cada aparelho:</p>
- <ol class="steps">
-  <li>Crie uma chave em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>. Dê um nome, escolha a validade e, em <b>Account permissions</b>, marque <b>Gists: Read and write</b>. Nada mais.</li>
-  <li>Copie a chave gerada e cole abaixo.</li>
- </ol>
- <label class="lbl" for="sTok">Chave de acesso</label>
- <input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…" style="margin:6px 0 10px">
- <p class="lbl" id="sMsg" style="margin:0 0 12px">A chave fica só neste navegador e é enviada apenas ao GitHub.</p>
- <div class="opts" style="grid-template-columns:1fr 1fr;display:grid">
-  <button id="sGo" style="border-color:var(--sv)">Conectar</button>
-  <button id="sOff">Desconectar</button>
-  <button id="sClose" style="grid-column:1/-1">Fechar</button>
+ <p id="sTx"></p>
+ <div id="sIn"><label class="lbl" for="sTok">Link pessoal</label>
+ <div style="display:flex;gap:8px;margin:6px 0 10px"><input id="sTok" autocomplete="off" spellcheck="false" placeholder="https://…#ficha=…"><button id="sGo" style="border-color:var(--sv);flex:none">Ligar</button></div></div>
+ <p class="lbl" id="sMsg" role="status" style="margin:0 0 12px"></p>
+ <div class="opts">
+  <button id="sCopy" style="border-color:var(--sv)" hidden>Copiar link pessoal</button>
+  <button id="sOff">Desligar neste aparelho</button>
+  <button id="sClose">Fechar</button>
  </div>
 </dialog>
-<style>.steps{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--mu)}.steps li{margin-bottom:8px}.steps a{color:var(--sv);word-break:break-all}.steps b{color:var(--ink);font-weight:500}button.save{background:none;border:0;min-height:36px;padding:0 6px}</style>
+<style>#sdlg [hidden]{display:none!important}.steps{margin:0 0 14px;padding-left:20px;font-size:15px;color:var(--mu)}.steps li{margin-bottom:8px}.steps a{color:var(--sv);word-break:break-all}.steps b{color:var(--ink);font-weight:500}button.save{background:none;border:0;min-height:36px;padding:0 6px}</style>
 <nav class="bnav" id="bnav" aria-label="Navegação">
  <button data-b="combate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l9 9M3 5l2-2M14 12l-2 2 5 5 2-2-5-5zM19 3l-9 9M21 5l-2-2M10 12l2 2-5 5-2-2 5-5z"/></svg><span>Combate</span></button>
  <button data-b="grimorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M12 6l1 2.5 2.5 1-2.5 1L12 13l-1-2.5L8.5 9.5 11 8.5z"/></svg><span>Magias</span></button>
@@ -1086,7 +1082,7 @@ async function flush(){
  try{await ref.set({state:JSON.stringify(S),at:Date.now()});stt('Salvo')}catch(e){stt('Salvo só neste navegador',true)}
  busy=false;if(again){again=false;flush()}
 }
-const save=()=>{S.at=Date.now();dirty=true;clearTimeout(tm);stt('Salvando…',true);tm=setTimeout(flush,600)};let dirty=false;
+const save=()=>{S.at=Math.max(Date.now(),(S.at||0)+1);dirty=true;clearTimeout(tm);stt('Salvando…',true);tm=setTimeout(flush,600)};let dirty=false;
 
 /* toast e registro */
 let tt=null;
@@ -1900,42 +1896,72 @@ if(!window.claude?.use){const f=$('#bk');f.hidden=false;f.style.display='flex';
  $('#bkInB').onclick=()=>$('#bkIn').click();
  $('#bkIn').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(typeof d!=='object'||!d.a)throw 0;push();S=merge(DEF(),d);applyAll();save();show('Backup carregado','✦',file.name,'info')}catch(err){show('Backup','—','Arquivo inválido','fail')}e.target.value=''};
 }
-/* sincronização via gist */
-const GK=LK+'-gh',FN='ficha-nym-vesper.json';let G=null,gBusy=false,gTm=null;
-try{G=JSON.parse(localStorage.getItem(GK))}catch(e){}
-const GH=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+G.tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()});
-async function gFind(){
- for(let p=1;p<=10;p++){const l=await GH('/gists?per_page=100&page='+p);const g=l.find(x=>x.files&&x.files[FN]);if(g)return g.id;if(l.length<100)break}
- return null}
-async function gPull(){const g=await GH('/gists/'+G.id);const f=g.files[FN];if(!f)throw new Error('arquivo sumiu');let t=f.content;if(f.truncated)t=await fetch(f.raw_url,{cache:'no-store'}).then(r=>r.text());return JSON.parse(t)}
-async function gPush(){if(!G?.id)return;gBusy=true;stt('Sincronizando…',true);
- try{await GH('/gists/'+G.id,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:JSON.stringify(S)}}})});dirty=false;stt('Sincronizado')}
- catch(e){stt(e.status===401?'Chave inválida':'Sem conexão; salvo neste aparelho',true)}gBusy=false}
-async function gSync(){if(!G?.id||gBusy)return;if(dirty){clearTimeout(gTm);return gPush()}
- try{gBusy=true;const r=await gPull();gBusy=false;
-  if((r.at||0)>(S.at||0)){S=merge(DEF(),r);try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}applyAll();stt('Sincronizado')}
-  else if((r.at||0)<(S.at||0)){await gPush()}else stt('Sincronizado')}
- catch(e){gBusy=false;stt(e.status===401?'Chave inválida':'Sem conexão; salvo neste aparelho',true)}}
-async function gConnect(tok){G={tok};$('#sMsg').textContent='Conectando…';
- try{let id=await gFind();
-  if(id){G.id=id;const r=await gPull();if((r.at||0)>=(S.at||0)){S=merge(DEF(),r);applyAll()}else await gPush()}
-  else{const c=await GH('/gists',{method:'POST',body:JSON.stringify({description:'Ficha do Nym Vesper (sincronização)',public:false,files:{[FN]:{content:JSON.stringify(S)}}})});G.id=c.id}
-  localStorage.setItem(GK,JSON.stringify(G));localStorage.setItem(LK,JSON.stringify(S));dirty=false;
-  $('#sMsg').textContent='Conectado. Este aparelho agora sincroniza sozinho.';stt('Sincronizado');syncUI()}
- catch(e){G=null;$('#sMsg').textContent=e.status===401?'Chave recusada pelo GitHub. Confira se copiou inteira.':e.status===403||e.status===404?'A chave não tem permissão de Gists (Read and write).':'Não deu para falar com o GitHub. Tente de novo.'}}
-function syncUI(){const on=!!G?.id;$('#sOff').disabled=!on;$('#sGo').textContent=on?'Trocar chave':'Conectar';
- $('#bkTxt').textContent=on?'Sincronização ativa: as mudanças aparecem em qualquer aparelho conectado.':'A ficha fica salva neste navegador. Ative a sincronização para ter os mesmos dados no celular e no computador.'}
+/* sincronização por link pessoal (Firestore). O endereço do projeto é público; o segredo é o código que vem no link */
+const FB='https://firestore.googleapis.com/v1/projects/fichas-dnd-ebb2a/databases/(default)/documents/fichas/',NK=LK+'-nuvem',IDRX=/^n[A-Za-z0-9_-]{32}$/;
+let N=null,B=null,nBusy=false,nAgain=false,nTm=null,lastIn=0;
+const jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},jdel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+jdel(LK+'-gh');/* a chave antiga do GitHub não é mais usada */
+const wasSaved=!!jget(LK)?.at;
+N=jget(NK);if(N&&!IDRX.test(N.id||''))N=null;if(N)B=jget(NK+'-base');
+const isO=x=>x&&typeof x==='object'&&!Array.isArray(x),byId=a=>Array.isArray(a)&&a.length>0&&a.every(x=>isO(x)&&x.id);
+function eq(a,b,top){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ const k=new Set([...Object.keys(a),...Object.keys(b)]);if(top)k.delete('at');for(const x of k)if(!eq(a[x],b[x]))return false;return true}
+/* junta o que mudou aqui (l) e lá (r) a partir da última versão em comum (b); na mesma informação, vale a deste aparelho */
+function merge3(b,l,r){if(eq(l,b))return r;if(eq(r,b))return l;
+ if(isO(l)&&isO(r)){const o={},bb=isO(b)?b:{};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge3(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+ if(Array.isArray(l)&&Array.isArray(r)&&[l,r,b].some(byId)&&[l,r].every(x=>!x.length||byId(x))){const ix=a=>new Map((Array.isArray(a)?a:[]).map(x=>[x.id,x])),mb=ix(b),ml=ix(l),mr=ix(r),ids=[...mr.keys()].filter(i=>!ml.has(i)&&!mb.has(i)).concat([...ml.keys()],[...mr.keys()].filter(i=>!ml.has(i)&&mb.has(i)));
+  return ids.map(i=>merge3(mb.get(i),ml.get(i),mr.get(i))).filter(x=>x!==undefined)}
+ return l}
+const cp=x=>JSON.parse(JSON.stringify(x));
+async function fb(q,opt){const r=await fetch(FB+N.id+q,{cache:'no-store',...opt});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()}
+const nSave=()=>{jset(NK,N);jset(NK+'-base',B)};
+async function nPush(){const snap=cp(S),d=await fb('?currentDocument.updateTime='+encodeURIComponent(N.ut),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(snap)},at:{integerValue:String(snap.at||Date.now())}}})});N.ut=d.updateTime;B=snap;nSave()}
+const typing=()=>Date.now()-lastIn<4000&&/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
+document.addEventListener('input',()=>{lastIn=Date.now()},true);
+const readDoc=d=>{const s=d.fields?.s?.stringValue;return s?merge(DEF(),JSON.parse(s)):null};
+const nErr=e=>stt(e.status===404||e.status===403?'Link inválido; salvo neste aparelho':'Sem conexão; salvo neste aparelho',true);
+async function nSync(){if(!N?.id||!N.ut)return;if(nBusy){nAgain=true;return}nBusy=true;
+ try{for(let t=0;t<4;t++){
+   const m=await fb('?mask.fieldPaths=at');
+   if(m.updateTime!==N.ut){const d=await fb(''),r=readDoc(d);
+    if(r){const x=merge3(B||r,cp(S),r);
+     if(!eq(x,S,1)){if(typing()){clearTimeout(nTm);nTm=setTimeout(nSync,4500);stt('Sincronizando…',true);return}
+      x.at=Math.max(S.at||0,r.at||0);S=cp(x);jset(LK,S);applyAll()}
+     B=r}
+    N.ut=d.updateTime;nSave()}
+   if(B&&eq(S,B,1))break;
+   stt('Sincronizando…',true);
+   try{await nPush();if(eq(S,B,1))break}catch(e){if(e.status!==400&&e.status!==409)throw e}}
+  stt('Sincronizado')}
+ catch(e){nErr(e)}
+ finally{nBusy=false;if(nAgain){nAgain=false;clearTimeout(nTm);nTm=setTimeout(nSync,300)}}}
+const idOf=t=>{const m=String(t||'').trim().match(/(?:ficha=|^)([A-Za-z0-9_-]{33})$/);return m&&IDRX.test(m[1])?m[1]:null};
+async function nLink(id){if(N?.id===id&&N.ut){nSync();return true}
+ const old=N,oldB=B;N={id};$('#sMsg').textContent='Conectando…';
+ try{const d=await fb(''),r=readDoc(d);
+  const fim=async(cloud)=>{N={id,ut:d.updateTime};if(cloud){S=cp(r);B=r;jset(LK,S);applyAll()}else B=null;nSave();if(!cloud){S.at=Date.now();jset(LK,S);await nPush().catch(()=>{})}
+   $('#sMsg').textContent='Conectado. Este aparelho agora sincroniza sozinho.';syncUI();stt('Sincronizado');show('Sincronização','✦','Pronto: este aparelho está ligado à ficha.','info');nSync()};
+  if(!r)await fim(false);
+  else if(!wasSaved&&!S.at||eq(r,S,1))await fim(true);
+  else{const dt=a=>a?new Date(a).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'sem data';N=old;B=oldB;try{sdlg.close()}catch(e){}
+   ask('Qual ficha vale?','Este aparelho já tem uma ficha salva, diferente da que está na nuvem. A escolhida passa a valer em todos os aparelhos.',[['A da nuvem',dt(r.at),()=>{jset(LK+'-antes',S);fim(true)}],['A deste aparelho',dt(S.at),()=>fim(false)]])}
+  return true}
+ catch(e){N=old;B=oldB;$('#sMsg').textContent=e.status===404||e.status===403||e.status===400?'Este link não vale mais. Peça um novo.':'Sem conexão. Tente de novo.';return false}}
+function syncUI(){const on=!!N?.ut;$('#sOff').disabled=!on;$('#sCopy').hidden=!on;$('#sIn').hidden=on;$('#sTx').textContent=on?'Este aparelho está ligado. Para usar a ficha em outro, copie o link e abra nele.':'Abra o link pessoal da ficha neste aparelho, ou cole o link abaixo. É uma vez só.';
+ $('#bkTxt').textContent=on?'Sincronização ativa: as mudanças aparecem em qualquer aparelho ligado.':'A ficha fica salva neste navegador. Para ter os mesmos dados em outro aparelho, use o link pessoal em Sincronização.'}
 const sdlg=$('#sdlg');
-const openSync=()=>{$('#sTok').value='';syncUI();if(G?.id)$('#sMsg').textContent='Conectado. As mudanças sincronizam sozinhas.';try{sdlg.showModal()}catch(e){sdlg.setAttribute('open','')}};
-$('#sGo').onclick=()=>{const t=$('#sTok').value.trim();if(!t){$('#sMsg').textContent='Cole a chave primeiro.';return}gConnect(t)};
-$('#sOff').onclick=()=>{G=null;try{localStorage.removeItem(GK)}catch(e){}$('#sMsg').textContent='Desconectado. Os dados continuam neste aparelho e no gist.';stt('Salvo neste navegador',true);syncUI()};
+const openSync=()=>{$('#sTok').value='';syncUI();$('#sMsg').textContent=N?.ut?'Quem tiver o link pode ver e mudar a ficha. Mande só para quem deve usar.':'';try{sdlg.showModal()}catch(e){sdlg.setAttribute('open','')}};
+$('#sGo').onclick=()=>{const id=idOf($('#sTok').value);if(!id){$('#sMsg').textContent='Esse não parece ser o link desta ficha.';return}nLink(id)};
+$('#sCopy').onclick=async()=>{const u=location.origin+location.pathname+'#ficha='+N.id;try{await navigator.clipboard.writeText(u);$('#sMsg').textContent='Link copiado. Quem tiver o link pode ver e mudar a ficha.'}catch(e){$('#sIn').hidden=false;$('#sTok').value=u;$('#sTok').select();$('#sMsg').textContent='Copie o link acima.'}};
+$('#sOff').onclick=()=>{N=null;B=null;jdel(NK);jdel(NK+'-base');syncUI();$('#sMsg').textContent='Desligado. Os dados continuam neste aparelho.';stt('Salvo neste navegador',true)};
 $('#sClose').onclick=()=>sdlg.close();
 if(!window.claude?.use){$('#save').onclick=openSync;$('#bkSync').onclick=openSync;
- const _flush=flush;flush=async function(){await _flush();if(G?.id){clearTimeout(gTm);gTm=setTimeout(gPush,1200)}};
- if(G?.id)gSync();
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gSync()});
- addEventListener('focus',gSync);
- setInterval(()=>{if(document.visibilityState==='visible')gSync()},20000);
+ const _flush=flush;flush=async function(){await _flush();if(N?.ut){clearTimeout(nTm);nTm=setTimeout(nSync,500)}};
+ const fromHash=()=>{const m=location.hash.match(/^#ficha=(.*)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);const id=idOf(m[1]);if(id)nLink(id).then(ok=>{if(!ok)show('Sincronização','—',$('#sMsg').textContent,'fail')});else show('Sincronização','—','Este link está incompleto. Copie de novo.','fail')};
+ addEventListener('hashchange',fromHash);fromHash();if(N?.ut)nSync();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nSync()});
+ addEventListener('focus',()=>nSync());addEventListener('online',()=>nSync());
+ setInterval(()=>{if(document.visibilityState==='visible')nSync()},10000);
  syncUI();
 }
 /* nuvem */
