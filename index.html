@@ -1307,6 +1307,7 @@ $('#addNpc').onclick=()=>{push();S.npc.unshift({id:'n'+Date.now().toString(36),n
 $('#addMis').onclick=()=>{push();S.mis.unshift({id:'m'+Date.now().toString(36),st:'a',t:'',g:'',r:'',x:''});renderMis();save();$('#mis input')?.focus()};
 $('#sesQ').oninput=renderSes;
 document.addEventListener('input',e=>{if(e.target.matches('.nc textarea'))grow(e.target)});
+document.fonts?.ready.then(()=>setTimeout(()=>$$('.nc textarea,.ent textarea').forEach(t=>{if(t.offsetParent)grow(t)}),50));
 $$('.subnav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({block:'start'})});
 
 /* mapas */
