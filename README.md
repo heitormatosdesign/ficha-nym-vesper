@@ -8,6 +8,10 @@ Ficha de personagem digital e interativa para **Nym Vesper**, feiticeiro da Magi
 - Ver qual dado físico usar em cada ataque e magia (d4 triângulo, d6 quadrado, d8 losango, d10 pipa, d12 pentágono, d20 hexágono)
 - Gastar espaços de magia e pontos de feitiçaria ao lançar, e marcar concentração
 - Controlar moedas e a quantidade de cada item
+- Consultar ações, ações bônus e reações do turno, marcar condições, exaustão e inspiração
+- Tocar em Modo ajuda para ver o que cada número significa
+- Calcular a CA pela defesa em uso e gastar moedas com troco automático
+- Acompanhar missões e baixar a ficha em PDF, básica ou completa
 - Escrever personalidade, ideais, vínculos, defeitos, história, diário de sessões e pessoas e lugares
 
 ## Como os dados são salvos
