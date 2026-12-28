@@ -340,9 +340,9 @@ main{padding-block:24px 120px}
     <tbody>
      <tr><td>Escuridão que só Nym enxerga</td><td>2 pontos</td><td>Fuga, emboscada, proteger o grupo de arqueiros</td></tr>
      <tr><td>Duplicar um truque</td><td>1 ponto</td><td>Dois alvos feridos ou perigosos</td></tr>
-     <tr><td>Duplicar Raio de Bruxa</td><td>1 ponto</td><td>Dois brutos perto (combine o dano seguinte com o mestre)</td></tr>
-     <tr><td>Duplicar Força Fantasmagórica</td><td>2 pontos</td><td>Prender dois inimigos com uma concentração</td></tr>
-     <tr><td>Magia Elevada</td><td>3 pontos</td><td>Força Fantasmagórica ou Despedaçar no chefe</td></tr>
+     <tr data-kn="raio"><td>Duplicar Raio de Bruxa</td><td>1 ponto</td><td>Dois brutos perto (combine o dano seguinte com o mestre)</td></tr>
+     <tr data-kn="forca"><td>Duplicar Força Fantasmagórica</td><td>2 pontos</td><td>Prender dois inimigos com uma concentração</td></tr>
+     <tr><td>Magia Elevada</td><td>3 pontos</td><td>Magia que pede resistência, contra o chefe (Despedaçar, por exemplo)</td></tr>
      <tr><td>Criar espaço de 1º / 2º</td><td>2 / 3 pontos</td><td>Fim do dia, se sobrou ponto e faltou espaço</td></tr>
     </tbody>
    </table>
@@ -737,6 +737,7 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
 dialog.pick{width:min(640px,calc(100% - 32px));max-width:none}
 .pkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .circw{background:#3a1622;border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+tr[hidden]{display:none!important}
 .pkc{flex-wrap:wrap;display:flex;gap:8px;font-size:13px}
 .pkc span{border:1px solid var(--ln);border-radius:99px;padding:3px 10px;color:var(--ink)}
 .pkc .ov{border-color:var(--ac);color:#ffc2cd}
@@ -1053,7 +1054,7 @@ const AT=[['for','Força'],['des','Destreza'],['con','Constituição'],['int','I
 const SK=[['Acrobacia','des'],['Adestrar Animais','sab'],['Arcanismo','int'],['Atletismo','for'],['Atuação','car'],['Enganação','car'],['Furtividade','des'],['História','int'],['Intimidação','car'],['Intuição','sab'],['Investigação','int'],['Medicina','sab'],['Natureza','int'],['Percepção','sab'],['Persuasão','car'],['Prestidigitação','des'],['Religião','int'],['Sobrevivência','sab']];
 const SAVES=['con','car'];
 const ITEMS=[['Besta leve',1],['Virotes',20],['Adagas',2],['Varinha (foco arcano)',1],['Kit de herbalismo',1],['Estojo de pergaminhos',1],['Cobertor de inverno',1],['Roupas comuns',1],['Mochila',1],['Saco de dormir',1],['Kit de refeição',1],['Pederneira',1],['Odre',1],['Corda de cânhamo (15 m)',1],['Tochas',10],['Rações',10]];
-const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,kn:['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'],pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:'',auto:'',conceito:''},def:'man',insp:false,cond:[],exa:0,por:'',mis:[],ses:[],npc:[],log:[]});
+const DEF=()=>({v:1,nivel:3,xp:900,a:{for:13,des:12,con:10,int:8,sab:14,car:18},prof:2,ca:11,desloc:9,pv:14,pvMax:14,pvTemp:0,dv:3,dvMax:3,ms:0,mf:0,s1:4,s1max:4,s2:2,s2max:2,s3:0,s3max:0,s4:0,s4max:0,kn:['toque','infest','ilusao','presti','raio','escudo','lamina','despedacar'],pts:3,ptsMax:3,tum:false,conc:'',c:{pc:0,pp:0,pe:0,po:5,pl:0},sk:['Enganação','Intimidação','Intuição','Medicina','Persuasão','Religião'],it:ITEMS.map((x,i)=>({id:'i'+i,n:x[0],q:x[1]})),n:{pers:'',ide:'',vin:'',def:'',desc:'',hist:'',apar:'',obj:'',seg:'',auto:'',conceito:''},def:'man',insp:false,cond:[],exa:0,por:'',mis:[],ses:[],npc:[],log:[]});
 const merge=(d,s)=>{for(const k in s){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))merge(d[k],s[k]);else d[k]=s[k]}return d};
 let S=DEF();
 const LK='nym-vesper-ficha';
@@ -1481,7 +1482,7 @@ const CAT=[
  {id:'linguas',n:'Línguas',en:'Tongues',l:3,mt:'Ação · toque · V, M · 1 h',tx:'Uma criatura entende qualquer idioma falado, e quem a ouve também a entende.',tp:'Interpretação com qualquer povo.'},
  {id:'confusao',n:'Confusão',en:'Confusion',l:4,c:1,sv:'SAB',mt:'Ação · 27 m · V, S, M · conc. 1 min',tx:'Esfera de 3 m de raio: quem falhar na resistência de Sabedoria age ao acaso, rolando 1d10 a cada turno, e fica sem reações.',tp:'Caos num grupo inimigo.'}];
 const WPN=[{n:'Besta leve',t:'des',d:[1,8],m:1,ty:'perfurante',ammo:'Virotes',o:'24/96 m · duas mãos · gasta 1 virote'},{n:'Adaga',t:'fin',d:[1,4],m:1,ty:'perfurante',o:'Acuidade · leve · arremesso 6/18 m'},{n:'Desarmado',t:'for',flat:1,m:1,ty:'concussão',o:'Soco, chute ou cabeçada · 1,5 m · não rola dado de dano'}];
-const KN0=['toque','infest','ilusao','presti','raio','forca','lamina','despedacar'];
+const KN0=['toque','infest','ilusao','presti','raio','escudo','lamina','despedacar'];
 let ATK=[],SP=[],knSig='',spFl='all';
 const ML=['Tempo','Alcance','Componentes','Duração'];
 function buildSpells(force){
@@ -1495,6 +1496,7 @@ function buildSpells(force){
  const lv=[...new Set(SP.map(s=>s.l))].sort();if(spFl!=='all'&&!lv.includes(+spFl))spFl='all';
  $('#flt').innerHTML=`<button data-fl="all" aria-pressed="${spFl==='all'}">Todas</button>`+lv.map(l=>`<button data-fl="${l}" aria-pressed="${spFl===String(l)}">${l?l+'º círculo':'Truques'}</button>`).join('');
  $$('.spc').forEach(c=>c.hidden=spFl!=='all'&&c.dataset.l!==spFl);
+ $$('tr[data-kn]').forEach(r=>r.hidden=!kn.has(r.dataset.kn));
  renderPick();renderEvoSpells();
 }
 /* limites pelo nível */
