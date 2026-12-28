@@ -329,6 +329,7 @@ main{padding-block:24px 120px}
   </div>
   <div class="flt" id="flt" style="margin-bottom:10px"></div>
   <p class="lbl" style="margin:0 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
+  <p class="circw" id="circW" hidden></p>
   <div class="spl" id="spells"></div>
  </div>
  <div class="sec">
@@ -735,7 +736,8 @@ dialog p{color:var(--mu);font-size:15px;margin:0 0 14px}
 .pkb{border-color:var(--sv);background:#2e2340}
 dialog.pick{width:min(640px,calc(100% - 32px));max-width:none}
 .pkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.pkc{display:flex;gap:8px;font-size:13px}
+.circw{background:#3a1622;border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+.pkc{flex-wrap:wrap;display:flex;gap:8px;font-size:13px}
 .pkc span{border:1px solid var(--ln);border-radius:99px;padding:3px 10px;color:var(--ink)}
 .pkc .ov{border-color:var(--ac);color:#ffc2cd}
 #pkLv{margin-bottom:10px}
@@ -1498,12 +1500,18 @@ function buildSpells(force){
 /* limites pelo nível */
 function lim(){const n=num(S.nivel),r=LV[n]||LV[Math.max(3,Math.min(10,n))]||LV[3];let mx=0;r[4].forEach((v,i)=>{if(v>0)mx=i+1});if(n>=9)mx=5;return{c:r[2],s:r[3],mx}}
 function cnt(){const kn=new Set(S.kn||[]);let c=0,s=0;CAT.forEach(x=>{if(kn.has(x.id)&&!x.sub){x.l?s++:c++}});return{c,s}}
+/* por nível entram 1 magia nova e 1 troca: no máximo 2 magias do círculo mais alto por nível desde que ele abriu */
+function circ(){const n=num(S.nivel),kn=new Set(S.kn||[]),tot=lim().s;
+ return[[2,3],[3,5],[4,7]].filter(([,f])=>n>=f).map(([L,f])=>({L,q:CAT.filter(x=>kn.has(x.id)&&!x.sub&&x.l>=L).length,mx:Math.min(tot,2*(n-f+1))})).filter(r=>r.mx<tot)}
+const circMsg=()=>circ().filter(r=>r.q>r.mx).map(r=>`${r.q} magias de ${r.L}º círculo${r.L<4?' ou maior':''}, e no nível ${num(S.nivel)} o máximo é ${r.mx}.`).join(' ');
 let pkL=0;
 function learn(id){const x=CAT.find(c=>c.id===id);if(!x||(S.kn||[]).includes(id))return;const L=lim(),C=cnt();push();S.kn=[...S.kn,id];buildSpells();recompute();save();
- const over=x.l?C.s+1>L.s:C.c+1>L.c;show(x.n,'✦',over?`Aprendida. Você passou do limite (${x.l?L.s+' magias':L.c+' truques'}): esqueça uma, a não ser que um talento dê magia extra.`:'Aprendida e já está no Grimório'+(x.k?' e nos Ataques':'')+'.',over?'fail':'info')}
+ const over=x.l?C.s+1>L.s:C.c+1>L.c,cm=x.l>1?circMsg():'';show(x.n,'✦',cm?'Aprendida, mas são '+cm+' Troque uma por outra de círculo menor.':over?`Aprendida. Você passou do limite (${x.l?L.s+' magias':L.c+' truques'}): esqueça uma, a não ser que um talento dê magia extra.`:'Aprendida e já está no Grimório'+(x.k?' e nos Ataques':'')+'.',over||cm?'fail':'info')}
 function forget(id){const x=CAT.find(c=>c.id===id);if(!x)return;push();S.kn=S.kn.filter(k=>k!==id);buildSpells();recompute();save();show(x.n,'✦','Esquecida. Escolha outra no lugar.','info')}
 function renderPick(){const box=$('#pkList');if(!box)return;const L=lim(),C=cnt(),kn=new Set(S.kn||[]);
  const cc=$('#pkCount');cc.textContent='';const a=mk('span',{className:C.c>L.c?'ov':'',textContent:`Truques ${C.c} de ${L.c}`}),b=mk('span',{className:C.s>L.s?'ov':'',textContent:`Magias ${C.s} de ${L.s}`});cc.append(a,b);
+ circ().forEach(r=>cc.append(mk('span',{className:r.q>r.mx?'ov':'',textContent:`${r.L}º círculo${r.L<4?'+':''} ${r.q} de ${r.mx}`})));
+ const w=$('#circW'),cm=circMsg();w.hidden=!cm;w.textContent=cm?'Nym conhece '+cm+' Troque em Escolher magias. Escuridão vem da subclasse e não conta.':'';
  $$('#pkLv button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pl===pkL));
  box.textContent='';
  CAT.filter(x=>x.l===pkL&&!x.sub).sort((p,q)=>(kn.has(q.id)-kn.has(p.id))||(q.rec||0)-(p.rec||0)||p.n.localeCompare(q.n,'pt')).forEach(x=>{
