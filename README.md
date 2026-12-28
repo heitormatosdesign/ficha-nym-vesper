@@ -7,6 +7,7 @@ Ficha de personagem digital e interativa para **Nym Vesper**, feiticeiro da Magi
 - Editar atributos e proficiência; modificadores, perícias, CD e ataques se recalculam
 - Ver qual dado físico usar em cada ataque e magia (d4 triângulo, d6 quadrado, d8 losango, d10 pipa, d12 pentágono, d20 hexágono)
 - Gastar espaços de magia e pontos de feitiçaria ao lançar, e marcar concentração
+- Escolher entre 113 magias até o 4º círculo, com busca por nome ou escola
 - Controlar moedas e a quantidade de cada item
 - Consultar ações, ações bônus e reações do turno, marcar condições, exaustão e inspiração
 - Tocar em Modo ajuda para ver o que cada número significa
