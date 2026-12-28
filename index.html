@@ -276,7 +276,7 @@ main{padding-block:24px 120px}
 @media(max-width:700px){.legend .cn{text-align:left}.ar{grid-template-columns:minmax(0,1fr) auto auto}.ar .o{grid-column:1/-1;grid-row:2}}
 </style>
  <div class="sec">
-  <div class="sh"><h2>Ataques</h2><span class="atkhint">Toque e segure um ataque para ver como ele funciona.</span></div>
+  <div class="sh"><h2>Ataques</h2><span class="atkhint">Toque e segure um ataque para ver o que ele faz.</span></div>
   <div class="legend" id="legend"></div>
   <div class="atk" id="atks"></div>
  </div>
@@ -330,7 +330,7 @@ main{padding-block:24px 120px}
    <button class="pkb" id="pkOpen">Escolher magias</button>
   </div>
   <div class="flt" id="flt" style="margin-bottom:10px"></div>
-  <p class="lbl" style="margin:0 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
+  <p class="lbl" style="margin:0 0 14px">"Lançar" gasta o espaço ou os pontos, marca a concentração e mostra quais dados pegar. <b>Toque e segure uma magia</b> para ver o que ela faz no inimigo. Carisma: CD <span data-c="cd"></span>, ataque <span data-c="atkM"></span>.</p>
   <p class="circw" id="circW" hidden></p>
   <div class="spl" id="spells"></div>
  </div>
@@ -866,6 +866,9 @@ button.fg{color:#ffc2cd;border-color:#6b2a39}
 #pr .b-end{text-align:center;margin-top:16mm;font:italic 12.5pt Georgia,serif;color:#3b2f48;break-inside:avoid}
 #pr .b-end i{display:block;font-style:normal;color:#b9aecb;margin-bottom:4mm}
 #pr .b-end small{display:block;font:8pt Inter,Arial,sans-serif;color:#9b8fae;margin-top:6mm;font-style:normal}
+.cena{background:var(--pn2);border-radius:14px;padding:14px 16px;margin:4px 0 12px}.cena p{margin:0!important;color:var(--ink)!important;font-size:15.5px;line-height:1.6}.cena h3{font-size:20px;color:var(--sv);margin:12px 0 4px}
+.pr,.act[data-sid] summary{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.spc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ar{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
 dialog.ainfo{width:min(560px,calc(100% - 32px));max-width:none}
 .ai-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
@@ -1099,7 +1102,7 @@ body:not([data-tab=combate]) #pend{display:none}
 </style>
 <dialog id="pick" class="sheet pick"><div class="grab"></div>
  <div class="pkh"><h2>Escolher magias</h2><div class="pkc" id="pkCount"></div></div>
- <p class="lbl" style="margin:4px 0 10px">Ao subir de nível você aprende as novas e pode trocar 1: toque em Esquecer numa e Aprender em outra.</p>
+ <p class="lbl" style="margin:4px 0 10px">Toque e segure uma magia para ver como ela é. Ao subir de nível você aprende as novas e pode trocar 1: toque em Esquecer numa e Aprender em outra.</p>
  <div class="flt" id="pkLv"><button data-pl="0">Truques</button><button data-pl="1">1º</button><button data-pl="2">2º</button><button data-pl="3">3º</button><button data-pl="4">4º</button></div>
  <input id="pkQ" type="search" placeholder="Buscar em todos os círculos" aria-label="Buscar magia pelo nome ou escola" autocomplete="off">
  <div class="pkl" id="pkList"></div>
@@ -1606,7 +1609,7 @@ function buildSpells(force){
  SP=CAT.filter(c=>c.sub||kn.has(c.id)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n,'pt'));
  ATK=[];SP.forEach(s=>{s.a=null;if(s.k){s.a=ATK.length;ATK.push({...s.k,n:s.n,d:[s.k.d[0]*(s.l?1:tier),s.k.d[1]]})}});WPN.forEach(w=>ATK.push(w));
  $('#atks').innerHTML=ATK.map((a,i)=>`<div class="ar" data-ai="${i}"><div class="nm">${a.n}</div><div class="o">${a.o}${a.ammo?` <button class="shoot" data-shoot="${i}">Disparar · <span data-c="ammo"></span> ${a.ammo.toLowerCase()}</button>`:''}</div><div class="rb hit" id="ah${i}"><small data-c="akl-${i}"></small><strong data-h="ak-${i}"></strong></div><div class="rb"><small>dano</small><strong data-h="dm-${i}"></strong></div></div>`).join('');
- $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}"><header><div><h3>${s.n}</h3><div class="en">${enOf(s)}</div></div><div class="tgs"><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span><span class="tag${tCls(s.mt.split(' · ')[0])}">${s.mt.split(' · ')[0]}</span></div></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):j===2?x.replace(/\b([VSM])\b/g,m=>`<abbr class="ab" data-t="${COMP[m]}">${m}</abbr>`):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
+ $('#spells').innerHTML=SP.map((s,i)=>`<article class="spc" data-l="${s.l}" data-sp="${i}" data-sid="${s.id}"><header><div><h3>${s.n}</h3><div class="en">${enOf(s)}</div></div><div class="tgs"><span class="tag l${Math.min(s.l,2)}">${s.l?s.l+'º círculo':'Truque'}${s.c?' · conc.':''}</span><span class="tag${tCls(s.mt.split(' · ')[0])}">${s.mt.split(' · ')[0]}</span></div></header><dl class="meta">${s.mt.split(' · ').map((x,j)=>`<div><dt>${ML[j]}</dt><dd>${j===3?x.replace('conc. ',''):j===2?x.replace(/\b([VSM])\b/g,m=>`<abbr class="ab" data-t="${COMP[m]}">${m}</abbr>`):x}</dd></div>`).join('')}</dl>${s.a!=null?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div><div><span>Dano</span><span class="dd" data-h="spdice-${i}"></span> <small>${ATK[s.a].ty}</small></div></div>`:s.sv?`<div class="sx"><div><span>Teste</span><b data-c="spk-${i}"></b></div></div>`:''}<p data-c="spd-${i}"></p><p class="tip">${s.tp}</p><button class="cast" data-cast="${i}">${s.l?'Lançar':'Usar truque'}</button></article>`).join('');
  const lv=[...new Set(SP.map(s=>s.l))].sort();if(spFl!=='all'&&!lv.includes(+spFl))spFl='all';
  $('#flt').innerHTML=`<button data-fl="all" aria-pressed="${spFl==='all'}">Todas</button>`+lv.map(l=>`<button data-fl="${l}" aria-pressed="${spFl===String(l)}">${l?l+'º círculo':'Truques'}</button>`).join('');
  $$('.spc').forEach(c=>c.hidden=spFl!=='all'&&c.dataset.l!==spFl);
@@ -1633,7 +1636,7 @@ function renderPick(){const box=$('#pkList');if(!box)return;const L=lim(),C=cnt(
  box.textContent='';const Q=pkS();
  const Ls=CAT.filter(x=>!x.sub&&(Q?nrm([x.n,enOf(x)].join(' ')).includes(Q):x.l===pkL));if(!Ls.length)box.append(mk('p',{className:'lbl',textContent:'Nenhuma magia com esse nome até o 4º círculo.'}));
  Ls.sort((p,q)=>(Q?p.l-q.l:0)||(kn.has(q.id)-kn.has(p.id))||(q.rec||0)-(p.rec||0)||p.n.localeCompare(q.n,'pt')).forEach(x=>{
-  const r=mk('div',{className:'pr'+(kn.has(x.id)?' kn':'')});const t=mk('div');const h=mk('b',{textContent:x.n});t.append(h,mk('small',{textContent:' '+enOf(x)}));
+  const r=mk('div',{className:'pr'+(kn.has(x.id)?' kn':'')});r.dataset.sid=x.id;const t=mk('div');const h=mk('b',{textContent:x.n});t.append(h,mk('small',{textContent:' '+enOf(x)}));
   const bd=mk('div',{className:'badges'});if(kn.has(x.id))bd.append(mk('span',{className:'bd k',textContent:'Conhecida'}));if(x.rec)bd.append(mk('span',{className:'bd r',textContent:'Boa para o Nym'}));if(Q)bd.append(mk('span',{className:'bd',textContent:x.l?x.l+'º círculo':'Truque'}));if(x.c)bd.append(mk('span',{className:'bd',textContent:'conc.'}));if(FORA.includes(x.id))bd.append(mk('span',{className:'bd',textContent:'Fora da lista do portal'}));
   const mais=mk('details',{className:'pkd'});mais.append(mk('summary',{textContent:'O que faz'}),mk('p',{textContent:x.mt}),mk('p',{textContent:repTx(x.tx)}));t.append(bd,mk('p',{textContent:x.tp}),mais);
   const btn=mk('button');if(kn.has(x.id)){btn.textContent='Esquecer';btn.className='fg';btn.onclick=()=>forget(x.id)}else if(x.l>L.mx){btn.textContent='Nível '+({1:1,2:3,3:5,4:7}[x.l]||'?');btn.disabled=true}else{btn.textContent='Aprender';btn.className='ln';btn.onclick=()=>learn(x.id)}
@@ -1775,6 +1778,136 @@ $('#bioB').onclick=bioSheet;
 const AINM={for:'Força',des:'Destreza',con:'Constituição',int:'Inteligência',sab:'Sabedoria',car:'Carisma'};
 function repTx(t){const M=A(),P=num(S.prof),cdA=at=>8+P+M[at];
  return String(t||'').replaceAll('{atk}',sg(P+M.car)).replaceAll('{cd}',cdA('car')).replaceAll('{fin}',sg(P+Math.max(M.for,M.des))).replaceAll('{fm}',(v=>v?(v>0?'+'+v:'−'+Math.abs(v)):'')(Math.max(M.for,M.des))).replaceAll('{sc}',sg(M.car+P)).replaceAll('{cdint}',cdA('int')).replaceAll('{cdsab}',cdA('sab')).replaceAll('{atkint}',sg(P+M.int)).replaceAll('{atksab}',sg(P+M.sab))}
+/* o que se vê na cena e o que acontece com o alvo; abre ao tocar e segurar a magia */
+const CENA={
+toque:['Uma mão esquelética e translúcida surge no ar ao lado do inimigo e fecha os dedos sobre ele. O toque é de um frio de túmulo.','O frio suga a força vital: a pele perde a cor onde a mão tocou. Até o seu próximo turno nada o cura, nem poção nem magia. Se for morto-vivo, a mão fica agarrada nele e atrapalha os golpes contra você.'],
+infest:['Uma nuvem de pulgas, ácaros e outros parasitas aparece do nada em cima do inimigo.','Os bichos entram pela roupa e pela armadura e picam com veneno. Ele se debate e cambaleia 1,5 m para um lado qualquer, sem escolher para onde.'],
+ilusao:['Um som brota do lugar que você quiser, ou a imagem de um objeto aparece ali, parada e perfeita aos olhos.','Quem vê ou ouve acredita que é real. A imagem não tem peso nem cheiro: a mão que a toca atravessa, e aí a mentira acaba.'],
+presti:['Um estalo de dedos e acontece um truque pequeno: faíscas, um sopro de vento, uma vela que apaga.','Não machuca ninguém. Serve para impressionar, limpar a roupa, mudar o gosto da comida ou apagar uma tocha na hora certa.'],
+lasca:['Nada aparece no ar. Você encara o alvo e crava uma farpa de energia mental na cabeça dele.','Uma pontada atravessa o pensamento e o deixa zonzo. Por um instante a mente fica aberta: a próxima magia que ele precisar resistir pega mais fácil.'],
+mao:['Uma mão fantasmagórica e flutuante aparece onde você aponta e obedece aos seus gestos.','Ela gira maçanetas, puxa alavancas, pega chaves e despeja frascos de longe. Não tem força para atacar.'],
+mensagem:['Você aponta o dedo e sussurra; a voz some da sua boca e aparece no ouvido de outra pessoa.','Só ela escuta, como se você estivesse ao lado, e pode responder cochichando. Ninguém em volta percebe a conversa.'],
+raioFogo:['Uma labareda salta da sua mão e risca o ar em linha reta até o alvo.','O fogo estoura no corpo e queima pele, roupa e armadura. Se bater em algo inflamável que ninguém segura, como palha ou cortina, começa um incêndio.'],
+raioGelo:['Um feixe azul-claro sai dos seus dedos e deixa um rastro de geada no ar.','O frio corta e uma crosta de gelo prende as pernas. Os movimentos ficam duros e ele anda 3 m a menos até o seu próximo turno.'],
+toqueChoc:['Raios estalam em volta da sua mão, e você encosta no inimigo.','A descarga corre pelo corpo e trava os músculos. Atordoado pelo choque, ele não consegue reagir, e você pode se afastar sem levar um golpe. Armadura de metal só ajuda a eletricidade.'],
+lamTrov:['Sua arma vibra com um zumbido grave ao acertar, e uma energia pulsante fica em volta do alvo.','Além do corte, ele fica envolto num trovão prestes a estourar. Se der um passo por vontade própria, a energia explode nele.'],
+raio:['Um arco de energia azulada liga a sua mão ao inimigo e continua crepitando entre vocês.','Ele leva o choque e segue preso à corrente. A cada turno você pode manter a descarga, e o raio fere de novo sem precisar mirar, até ele fugir do alcance ou se esconder.'],
+escudo:['Uma barreira invisível se acende na sua frente no instante do golpe.','A lâmina ou flecha bate no ar e desvia. A proteção fica até o seu próximo turno, e os Mísseis Mágicos se desfazem nela.'],
+misseis:['Três dardos de luz se formam em volta de você e disparam, fazendo curvas até o alvo.','Eles perseguem e sempre acertam, mesmo quem se esquiva ou usa armadura pesada. Cada dardo é um impacto de pura força, e você pode espalhar entre vários inimigos.'],
+silImg:['Uma imagem grande toma forma: uma parede, uma criatura, uma fogueira. Ela se move como você mandar, mas em silêncio.','Os inimigos reagem ao que veem: desviam da parede falsa, atacam o monstro que não existe. Quem toca nela, ou a examina com calma, percebe a ilusão e passa a ver através dela.'],
+raioEnf:['Um raio esverdeado e doentio sai da sua mão.','O veneno entra pela pele e revira o estômago. Se o corpo não aguentar, ele fica envenenado: enjoado e fraco, erra mais golpes até o fim do seu próximo turno.'],
+ondaTrov:['Você solta uma onda de choque com um estrondo que se ouve a 90 m.','A pancada de ar atinge todos à sua frente. Quem não firma o corpo é ferido e jogado 3 m para longe; objetos soltos voam junto.'],
+absorver:['No instante em que o fogo, o raio ou o gelo chega, você o prende e o puxa para dentro de si.','Você sofre só metade daquele dano. A energia fica guardada e, no seu próximo golpe corpo a corpo, sai toda em cima do inimigo.'],
+escuridao:['Um breu mágico se espalha a partir de um ponto e engole a luz das tochas e até a das estrelas.','Quem está dentro fica cego, mesmo enxergando no escuro: ataca às cegas e não vê de onde vem o golpe. Se você usou 2 pontos de feitiçaria, enxerga tudo ali como se nada houvesse.'],
+forca:['Você planta uma imagem na mente de uma única criatura. Para os outros, nada aconteceu.','Ela vê, ouve e sente algo que só existe para ela: uma fera, um poço de lava, uma jaula. Acredita a ponto de se ferir a cada turno, e inventa explicação para o que não faz sentido.'],
+lamina:['Sombras se juntam na sua mão e formam uma espada feita de escuridão sólida.','Ela não corta a carne, fere a mente: o inimigo sente uma dor fria e profunda sem marca na pele. No escuro ele mal vê a lâmina chegar, e por isso é mais fácil acertar.'],
+despedacar:['Um zumbido agudo cresce num ponto à sua escolha e estoura de repente.','A vibração sacode ossos e órgãos de todos ali perto. Vidro, cristal e pedra racham, e criaturas feitas desses materiais sofrem ainda mais.'],
+passoNeb:['Uma névoa prateada envolve você por um segundo e você já não está mais ali.','Você reaparece até 9 m adiante, num lugar que consegue ver. Escapa de quem te cercou, atravessa um abismo ou sobe num telhado, sem levar golpe por sair.'],
+imobilizar:['Você aponta, e o corpo do inimigo trava no meio do movimento.','Ele fica duro como estátua: consciente, mas sem se mexer nem falar. Quem o ataca de perto acerta em cheio, sempre como crítico. A cada turno ele luta para se soltar.'],
+imgEsp:['Três cópias idênticas de você surgem ao seu redor e trocam de lugar sem parar.','O inimigo não sabe quem é o verdadeiro. Muitos golpes acertam uma cópia, que se desfaz no ar no lugar de você.'],
+invis:['A pessoa tocada vai sumindo, junto com tudo o que veste e carrega.','Ninguém a vê, embora ainda faça barulho e deixe pegadas. No momento em que ela ataca ou lança uma magia, reaparece.'],
+sugestao:['Você diz uma frase com um peso mágico na voz, e ela soa muito sensata.','O alvo toma a ideia como dele e vai cumpri-la: entregar o cavalo, abandonar o posto, ir para casa. Pedidos claramente suicidas quebram o encanto.'],
+teia:['Fios grossos e pegajosos cobrem o lugar, presos entre paredes, árvores ou no chão.','Quem é pego gruda e mal se mexe: não anda, ataca mal e vira alvo fácil. Só se solta fazendo força. Fogo queima a teia e fere quem estiver nela.'],
+raioArd:['Três raios de fogo saem da sua mão, um atrás do outro.','Cada raio é um jato de chama concentrada que queima onde bate. Podem ir todos no mesmo inimigo ou um em cada.'],
+acoite:['Um chicote invisível de energia psíquica estala dentro da cabeça do alvo.','A dor embaralha o raciocínio. Ele não consegue reagir e, no próximo turno, só faz uma coisa: ou anda, ou age, ou usa a ação bônus.'],
+padrao:['Um redemoinho de cores hipnóticas gira no ar por um momento.','Quem olha fica de boca aberta, parado, sem atacar nem se mover. Só volta a si se for ferido ou se alguém o sacudir.'],
+contra:['No meio do gesto do inimigo, você quebra a trama da magia dele.','As palavras saem, mas nada acontece: a magia falha e a ação dele é perdida. Magias mais poderosas que o 3º círculo exigem que você passe num teste.'],
+medo:['Você projeta em cada inimigo a imagem do que ele mais teme.','Tomados pelo pânico, eles largam o que têm nas mãos e correm para longe de você. Só tentam se recompor quando já não conseguem te ver.'],
+bolaFogo:['Uma faísca voa do seu dedo até o ponto escolhido e explode num rugido de chamas.','O fogo toma tudo num raio de 6 m e contorna os cantos. Quem não se joga para fora é queimado em cheio; mesmo quem se protege sai chamuscado. Objetos inflamáveis pegam fogo.'],
+velocidade:['Um aliado passa a se mover como um borrão.','Ele corre o dobro, desvia melhor e ainda faz uma ação a mais por turno. Quando a magia acaba, o corpo cobra: ele fica um turno inteiro exausto, sem agir.'],
+passoTrov:['Você desaparece e, no lugar vazio, estoura um trovão.','Os inimigos que estavam em volta levam a explosão enquanto você já está a até 27 m dali. Dá para levar um aliado junto. O barulho se ouve a 90 m.'],
+voo:['A pessoa tocada sai do chão e passa a voar.','Ela fica fora do alcance de quem luta no chão e cruza muros e abismos. Se a sua concentração quebrar no alto, ela cai.'],
+lentidao:['O tempo parece engrossar em volta de até seis inimigos.','Eles se movem como dentro d’água: andam a metade, defendem pior e não reagem. No turno, agem ou usam a ação bônus, nunca as duas, e dão um golpe só. Magias podem demorar um turno a mais para sair.'],
+invisMaior:['A pessoa tocada some, e continua sumida mesmo lutando.','O inimigo leva golpes de alguém que não vê: erra mais contra ela e é acertado com mais facilidade.'],
+porta:['Você dá um passo e está em outro lugar, a até 150 m.','Não precisa enxergar o destino, basta descrevê-lo: “60 m para cima”. Pode levar um aliado. Se o lugar estiver ocupado, a magia falha e machuca os dois.'],
+assassino:['Você alcança os pesadelos do alvo e dá forma ao pior deles. Só ele vê.','Apavorado, ele ataca mal e, a cada turno em que não vence o próprio medo, a mente se fere como se o monstro fosse real.'],
+polimorfia:['O corpo do alvo se dobra, encolhe ou incha e vira outro animal.','Vira uma fera de verdade, com o corpo e a cabeça dela: um ogro pode virar uma ovelha. Não fala nem conjura. Quando a vida da forma animal chega a zero, volta ao normal.','No alvo'],
+banimento:['O alvo é arrancado do mundo com um estalo.','Ele some para um lugar vazio, sem poder fazer nada, e volta ao mesmo ponto quando a magia acaba. Se for de outro plano e você aguentar 1 minuto, ele é mandado para casa de vez.'],
+luzes:['Até quatro luzes flutuantes aparecem, como tochas, lanternas ou vagalumes, ou se juntam numa silhueta brilhante.','Elas iluminam de leve e vão para onde você mandar. À distância, podem parecer um grupo de pessoas chegando.'],
+luz:['O objeto tocado passa a brilhar, na cor que você quiser.','Ilumina como uma tocha, sem calor nem fumaça. Cobrir o objeto esconde a luz.'],
+reparar:['Você junta as partes quebradas, e a rachadura se fecha sem deixar marca.','Conserta um elo partido, um rasgo na capa ou uma chave quebrada. Não devolve magia a um item que a perdeu.'],
+amizade:['Um brilho sutil no rosto e na voz deixa você irresistivelmente simpático.','A pessoa ouve você com boa vontade por 1 minuto. Depois percebe que foi manipulada e fica furiosa.'],
+rajVen:['Você estende a mão e sopra uma nuvem de gás tóxico da palma.','O gás entra pela boca e pelos olhos e queima por dentro. Quem prende o fôlego a tempo escapa sem nada.'],
+espAcid:['Uma bolha de ácido voa da sua mão e estoura no alvo.','O líquido chia e corrói pele e metal. Se houver outro inimigo colado nele, os dois são atingidos.'],
+arcana:['Uma camada invisível de força mágica se molda ao corpo, como uma segunda pele.','Lâminas escorregam nela como se houvesse uma armadura, sem peso e sem barulho. Acaba se a pessoa vestir uma armadura de verdade.'],
+sono:['Um torpor mágico cai sobre a área, como areia fina nos olhos.','Os mais feridos ou mais fracos desabam primeiro, dormindo, sem chance de resistir. Acordam ao levar dano ou se alguém gastar uma ação para sacudi-los.','No inimigo'],
+disfarce:['Sua imagem ondula, e você passa a parecer outra pessoa, com outras roupas.','É só aparência: um chapéu falso não segura a mão de quem encosta. Quem desconfiar e olhar com atenção pode descobrir.'],
+enfeit:['Seus olhos encontram os dele, e o olhar do outro amolece.','Ele passa a ver você como um bom conhecido: baixa a arma, conversa, faz favores razoáveis. Se você ou o grupo o ferir, acaba. Depois, ele sabe o que você fez.'],
+orbe:['Uma esfera de energia do tamanho de um punho se forma e voa até o alvo.','Ela estoura com o elemento que você escolheu: corrói com ácido, congela, queima, eletrocuta, envenena ou explode num trovão.'],
+maosFla:['Você junta os polegares, abre os dedos, e um leque de fogo sai das mãos.','As chamas varrem todos à sua frente. Quem não pula para o lado é queimado em cheio, e objetos soltos pegam fogo.'],
+quedaS:['A queda fica lenta de repente, como a de uma pluma.','Até cinco pessoas descem devagar e pousam de pé, sem se machucar.'],
+detMag:['Seus sentidos se abrem, e a magia em volta passa a formigar na pele.','Você percebe se há magia por perto e, olhando com atenção, vê um brilho em volta da pessoa ou objeto e reconhece o tipo de magia.'],
+nevoa:['Uma névoa grossa brota de um ponto e se espalha, contornando as paredes.','Dentro dela ninguém vê nada, nem você. Inimigos perdem os alvos de vista, e fica fácil fugir ou se esconder. Vento forte a dispersa.'],
+recuo:['Suas pernas ganham uma rapidez sobrenatural.','Você corre de novo a cada turno usando só a ação bônus, e ainda sobra a ação para lançar magia ou atacar.'],
+vitFal:['Um frio de cemitério percorre você e se firma como uma casca de vida emprestada.','Os próximos golpes gastam essa vida falsa antes de ferir você de verdade.'],
+compr:['Palavras estranhas passam a fazer sentido no seu ouvido e sob os seus dedos.','Você entende qualquer língua falada e lê textos que tocar. Não consegue falar essas línguas nem decifrar códigos.'],
+detPen:['Você se concentra e começa a ouvir murmúrios de pensamento.','Capta o que está na superfície da mente do outro. Se forçar para ir mais fundo, ele sente a invasão e pode lutar para te expulsar.'],
+cegueira:['Uma palavra sua apaga um dos sentidos do inimigo.','Cego, ele erra golpes e não vê os que chegam; surdo, não ouve nada. A cada turno o corpo tenta se recuperar.'],
+nublar:['Seu contorno treme e se desfoca, como visto através do calor.','O inimigo não sabe bem onde mirar e erra muito mais.'],
+alterar:['Seu corpo muda de verdade, não é ilusão.','Você pode ganhar guelras e dedos com membranas, outro rosto e outra voz, ou garras e presas para lutar.'],
+levit:['O alvo sai do chão e sobe devagar.','Fica suspenso no ar, sem ter onde se apoiar: só se mexe empurrando uma parede ou teto. Um guerreiro sem arco fica inútil lá em cima. No fim, desce suavemente.','No alvo'],
+verInv:['Seus olhos ganham um brilho, e o que estava escondido aparece.','Você enxerga pessoas e coisas invisíveis, e vê também espíritos do Plano Etéreo, pálidos e translúcidos.'],
+arrombar:['Você aponta para a tranca, e três batidas fortes ecoam no ar.','Fechaduras, trancas e correntes se abrem na hora. Mas todo mundo a até 90 m escuta.'],
+dissipar:['Um gesto seco, e a magia ao redor do alvo se desfaz como fumaça.','Bênçãos, maldições, ilusões e escudos do inimigo somem. As mais poderosas exigem um teste.'],
+relamp:['Um raio sai do seu corpo e atravessa o campo em linha reta, com um clarão.','A eletricidade passa por todos no caminho e contrai os músculos com violência. Quem se joga para o lado leva metade. Coisas inflamáveis pegam fogo.'],
+linguas:['As palavras saem na sua língua e chegam na do ouvinte.','A pessoa tocada entende qualquer idioma falado, e todos que têm um idioma entendem o que ela diz.'],
+confusao:['Um turbilhão de delírios invade a mente dos inimigos.','Eles perdem o controle: um fica parado babando, outro anda sem rumo, outro ataca quem estiver mais perto, até um amigo. A cada turno tentam recuperar a razão.'],
+certeiro:['Você aponta o dedo e lê, num relance, as falhas na defesa do alvo.','Nada o fere agora. No seu próximo turno, seu primeiro ataque contra ele tem muito mais chance de acertar.','No inimigo'],
+fogueira:['Chamas mágicas brotam do chão, sem precisar de lenha.','Quem está ali, ou passa por ali, é queimado. O fogo continua aceso e obriga o inimigo a dar a volta.'],
+golpeTrov:['Você bate as mãos e solta um estouro que se ouve a 30 m.','O impacto acerta todos em volta, inclusive aliados, com uma pancada de som nos ouvidos e no peito.'],
+protLam:['Você traça um símbolo de proteção no ar.','Por um instante, espadas, flechas e martelos perdem metade da força ao te atingir.'],
+soarMortos:['Um sino fúnebre badala no ar em volta do inimigo, como se anunciasse o enterro dele.','O som arranca um pedaço da vida dele. Se já estiver ferido, o sino soa mais fundo e o estrago é maior.'],
+picada:['Uma geada súbita cobre o inimigo da cabeça aos pés.','Os dedos endurecem no cabo da arma. Além da dor do frio, o próximo golpe dele sai lento e torto.'],
+causarMedo:['Você desperta no inimigo a certeza de que vai morrer.','Ele treme, ataca mal e não tem coragem de chegar mais perto de você. A cada turno tenta vencer o medo.'],
+facaGelo:['Um caco de gelo afiado se forma na sua mão, e você o arremessa.','A lâmina perfura o alvo e explode em estilhaços gelados, que ferem ele e quem estiver ao lado. Mesmo errando, ela estoura.'],
+leque:['Um leque de luzes coloridas e ofuscantes jorra da sua mão.','Os mais fracos ou feridos ficam cegos pelo clarão, sem chance de resistir: erram golpes e não veem os seus chegando.','No inimigo'],
+salto:['As pernas da pessoa tocada ganham uma mola invisível.','Ela pula o triplo da distância normal, o bastante para vencer uma fenda ou alcançar um telhado baixo.'],
+tremor:['Você bate no chão, e a terra sacode em volta.','Os inimigos perdem o equilíbrio, se machucam e caem. O solo solto racha e fica difícil de atravessar.'],
+aprimorar:['Um traço de animal passa por quem você toca: a força do touro, a graça do gato, a presença da águia.','Durante uma hora, a pessoa se sai muito melhor nos testes daquele atributo.'],
+aumentar:['O alvo cresce até o dobro ou encolhe pela metade, com roupa e armas junto.','Grande, bate mais forte e empurra com facilidade. Pequeno, a arma vira brinquedo e os golpes perdem força.','No alvo'],
+coroa:['Uma coroa torta de ferro negro aparece na cabeça do alvo, e a loucura brilha nos olhos dele.','Antes de andar, ele golpeia quem você mandar, até o próprio companheiro. A cada turno você precisa manter o controle, e ele tenta se livrar.'],
+espinho:['Você crava um espinho de energia na mente do inimigo, sem um som.','A dor é aguda, e o espinho fica lá: enquanto durar, você sente onde ele está e nenhum esconderijo ou invisibilidade o protege de você.'],
+lufada:['Um vendaval contínuo sai de você em linha reta.','Os inimigos são empurrados 4,5 m e mal conseguem avançar contra o vento. Tochas e velas apagam, e gases se espalham.'],
+nuvemAdg:['Dezenas de adagas giratórias enchem um pequeno espaço no ar.','Quem entra ou fica ali é retalhado, sem chance de desviar. Prender o inimigo no lugar piora tudo para ele.','No inimigo'],
+patas:['Mãos e pés passam a grudar em qualquer superfície.','A pessoa anda pela parede e pelo teto com as mãos livres, fora do alcance de quem está no chão.'],
+pirotec:['Você faz uma chama próxima explodir em fogos ou em fumaça.','Com fogos, o clarão cega quem está perto. Com fumaça, uma nuvem negra cobre tudo e ninguém enxerga dentro dela.'],
+soproDr:['A garganta de quem você toca se enche de energia elemental, como a de um dragão.','Os inimigos à frente levam um sopro em cone do elemento escolhido, e isso pode se repetir a cada turno. Quem se esquiva leva metade.'],
+ventoProt:['Um vento forte passa a girar em volta de você e te acompanha.','Flechas são desviadas no ar, e quem se aproxima luta contra a ventania. Dentro do círculo não se ouve nada.'],
+visaoEsc:['Os olhos de quem você toca se adaptam ao breu.','Ela passa a ver no escuro até 18 m, em tons de cinza.'],
+andarAgua:['A superfície da água fica firme sob os pés.','Até dez pessoas caminham sobre rio, lama, neve ou até lava, que ainda queima.'],
+clariv:['Um olho ou ouvido invisível se abre num lugar distante.','Você vê ou ouve o que acontece lá, sem que os outros percebam nada, a não ser quem enxerga o invisível.'],
+gasosa:['O corpo se desfaz numa nuvem de névoa.','A pessoa flutua, passa por frestas e fechaduras, e as armas comuns pouco a ferem. Nessa forma não ataca, não fala e não lança magia.'],
+imgMaior:['Uma ilusão completa surge: tem som, cheiro e até calor.','Os inimigos fogem do dragão, tossem com a fumaça e evitam o fogo, mas nada disso machuca. Quem encosta percebe que é falso.'],
+infInim:['Você embaralha a percepção de uma criatura até todos parecerem ameaças.','Ela não sabe mais quem é aliado: ataca ao acaso, inclusive os amigos. Cada ferida dá a ela uma chance de voltar a si.'],
+luzDia:['Uma esfera de luz clara como o meio-dia se abre no ar.','Acaba com esconderijos nas sombras e desfaz escuridões mágicas mais fracas. Não conta como luz do sol para ferir vampiros.'],
+nevasca:['Neve e granizo desabam numa área enorme.','Ninguém enxerga lá dentro, o chão vira gelo e as pessoas escorregam e caem. Conjuradores se atrapalham e perdem a magia que mantinham.'],
+nevoaFet:['Uma nuvem amarelada e podre toma o lugar.','Quem respira passa o turno vomitando e cambaleando, sem conseguir agir. Além disso, ninguém enxerga dentro dela.'],
+piscar:['Você começa a sumir e reaparecer entre este mundo e o Plano Etéreo.','Enquanto está do outro lado, os golpes passam pelo vazio. Você volta no começo do seu turno, pronto para atacar.'],
+protEner:['Uma aura na cor do elemento escolhido envolve a pessoa.','Fogo, frio, raio, ácido ou trovão passam a feri-la só pela metade.'],
+respAgua:['O ar passa a vir da própria água.','Até dez pessoas respiram no fundo de um lago como em terra, por um dia inteiro.'],
+soneca:['Um sono leve e bom cai sobre até três companheiros.','Se dormirem os 10 minutos, acordam como se tivessem descansado uma hora. Só funciona uma vez entre descansos longos.'],
+domBesta:['Você encara o animal, e a vontade dele se curva à sua.','A fera obedece às suas ordens mentais: para, ataca quem você quiser, protege o grupo. Cada ferida dá a ela uma chance de se libertar.'],
+enfMonst:['Seu encanto alcança até a mente de uma criatura estranha.','O monstro passa a tratar você como amigo e deixa de atacar você. Se o grupo o ferir, acaba. No fim, ele sabe o que aconteceu.'],
+malogro:['Você estende a mão, e a vida do alvo é sugada para fora do corpo.','A pele resseca e murcha, os músculos definham. Plantas viram pó. Mortos-vivos e máquinas não sentem nada.'],
+murFogo:['Uma parede de chamas se ergue do chão, alta e impossível de ver através.','Queima quem é pego quando surge e continua queimando quem fica perto do lado quente ou tenta atravessar. Divide os inimigos em dois.'],
+pelePedra:['A pele de quem você toca fica dura e cinzenta como rocha.','Espadas, flechas e pancadas comuns só causam metade do estrago. Armas mágicas ainda ferem normalmente.'],
+radNaus:['Uma luz esverdeada e doentia se espalha pelo lugar.','Ela queima e adoece: quem fica ali vai ficando exausto a cada turno, até morrer se não sair. Também faz os corpos brilharem, então ninguém fica invisível.'],
+tempGelo:['Pedras de gelo do tamanho de punhos despencam do céu.','O granizo esmaga e congela ao mesmo tempo. O chão fica coberto de gelo e difícil de atravessar.'],
+familiar:['Um espírito toma a forma de um animal pequeno e se apresenta a você.','Ele obedece, fala com você por pensamento e empresta os olhos e ouvidos para espiar. Não ataca. Se morrer, some, e você pode chamá-lo de novo.'],
+identificar:['Você segura o objeto, e o saber sobre ele se revela na sua mente.','Descobre o que o item mágico faz, como usar e quantas cargas tem. Tocando uma pessoa, descobre que magias a afetam.'],
+graxa:['Uma camada de gordura escorregadia cobre o chão.','Quem está ali ou passa por ali escorrega e cai, e se levantar custa metade do movimento. Quem ataca um inimigo caído de perto acerta mais fácil.'],
+riso:['Tudo de repente parece hilário para o alvo.','Ele desaba no chão gargalhando, sem conseguir se levantar nem agir. A cada turno, e sempre que é ferido, tenta recuperar o fôlego.'],
+esfera:['Uma bola de fogo do tamanho de uma pessoa agachada aparece e rola por onde você mandar.','Ela queima quem fica ao lado e pode ser jogada contra um inimigo a cada turno. Pula pequenos obstáculos e incendeia o que for inflamável.'],
+truqueCorda:['A corda sobe sozinha no ar e, na ponta, abre-se um espaço invisível.','Até oito pessoas sobem e se escondem lá dentro por uma hora. De fora ninguém vê a entrada; de dentro, dá para espiar. Quando acaba, tudo cai.']};
+Object.entries({badalar:'soarMortos',respingo:'espAcid',trovoada:'golpeTrov',onda:'ondaTrov',maos:'maosFla',armadura:'arcana',detectar:'detMag',idiomas:'compr',queda:'quedaS',vidaFalsa:'vitFal',espelho:'imgEsp',relampago:'relamp'}).forEach(([a,b])=>CENA[a]=CENA[b]);
+const cenaHTML=s=>{const c=CENA[s.id];if(!c)return'';const l=c[2]||(s.k||s.sv||s.id==='misseis'?'No inimigo':'Na prática');return `<div class="cena"><p>${esc(c[0])}</p><h3>${l}</h3><p>${esc(c[1])}</p></div>`};
+/* magia sem ataque: mesma folha dos ataques, com a cena no topo */
+function spInfo(s){const i=ATK.findIndex((a,j)=>s.a===j);if(SP.includes(s)&&s.a!=null&&i>=0)return atkInfo(i);
+ const M=A(),P=num(S.prof),cd=8+P+M['car'],row=(k,h)=>`<div class="ai-r"><div class="ai-k">${k}</div><div class="ai-v">${h}</div></div>`,L=['Tempo','Alcance','Componentes','Duração'];
+ $('#aiT').textContent=s.n;$('#aiS').textContent=(s.l?s.l+'º círculo':'Truque')+(s.c?' · concentração':'')+' · '+s.en;
+ const sv=s.sv||s.k&&s.k.sv;
+ $('#aiB').innerHTML=cenaHTML(s)+(sv?row('Quem rola',`<p>O alvo faz teste de <b>${SVN[sv]}, CD ${cd}</b>. Se tirar menos, a magia pega.</p>`):s.k&&s.k.t==='sp'?row('Para acertar',`<p>Role ${die(20)} <b>${sg(P+M['car'])}</b> contra a CA do alvo.</p>`):'')+row('Regra',`<p>${esc(repTx(s.tx))}</p>`)+row('Como lançar',`<div class="ai-mt">${s.mt.split(' · ').map((x,j)=>`<span><small>${L[j]||''}</small>${esc(x)}</span>`).join('')}</div>`)+(s.c?row('Concentração','<p>Só uma magia de concentração por vez. Ao levar dano, role resistência de Constituição contra 10 ou metade do dano (o maior); falhou, a magia acaba.</p>'):'')+(s.tp?row('Dica',`<p>${esc(repTx(s.tp))}</p>`):'');
+ const d=$('#ainfo');try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0}
 function atkInfo(i){const a=ATK[i];if(!a)return;const sp=SP.find(s=>s.a===i)||null;const M=A(),P=num(S.prof);
  const at=a.t==='fin'?(M.for>M.des?'for':'des'):a.t==='des'?'des':a.t==='for'?'for':(a.at||'car');
  const am=M[at],cd=8+P+am,hb=hitB(a,M,P),dm=a.m?dmM(a,M):0;
@@ -1795,13 +1928,13 @@ function atkInfo(i){const a=ATK[i];if(!a)return;const sp=SP.find(s=>s.a===i)||nu
  if(sp){row('Efeito completo',`<p>${esc(repTx(sp.tx))}</p>`);if(sp.c)row('Concentração','<p>Só uma magia de concentração por vez. Ao levar dano, role resistência de Constituição contra 10 ou metade do dano (o maior); falhou, a magia acaba.</p>');if(sp.tp)row('Dica',`<p>${esc(repTx(sp.tp))}</p>`)}
  else if(a.ammo){const it=S.it.find(x=>x.n===a.ammo);row('Munição',`<p>Cada disparo gasta 1 ${esc(a.ammo.toLowerCase().replace(/s$/,''))}. Restam <b>${it?esc(it.q):0}</b>. Use o botão Disparar para descontar.</p>`)}
  const d=$('#ainfo');$('#aiT').textContent=a.n;$('#aiS').textContent=sp?(sp.l?sp.l+'º círculo':'Truque')+(sp.c?' · concentração':'')+(sp.en?' · '+sp.en:''):'Ataque com arma';
- $('#aiB').innerHTML=rows.join('');try{d.showModal()}catch(e){d.setAttribute('open','')}}
+ $('#aiB').innerHTML=(sp?cenaHTML(sp):'')+rows.join('');d.scrollTop=0;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 let aiT=null,aiOn=false,aiX=0,aiY=0;
-document.addEventListener('pointerdown',e=>{aiOn=false;const r=e.target.closest&&e.target.closest('.ar');if(!r||e.target.closest('.ab,.die,button'))return;aiX=e.clientX;aiY=e.clientY;clearTimeout(aiT);aiT=setTimeout(()=>{aiOn=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}atkInfo(+r.dataset.ai)},450)},true);
+document.addEventListener('pointerdown',e=>{aiOn=false;const r=e.target.closest&&e.target.closest('.ar,.spc,.pr,.act[data-sid]');if(!r||e.target.closest('.ab,.die,button'))return;aiX=e.clientX;aiY=e.clientY;clearTimeout(aiT);aiT=setTimeout(()=>{aiOn=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(err){}if(r.classList.contains('ar'))atkInfo(+r.dataset.ai);else{const s=CAT.find(x=>x.id===r.dataset.sid);if(s)spInfo(s)}},450)},true);
 document.addEventListener('pointermove',e=>{if(aiT&&Math.hypot(e.clientX-aiX,e.clientY-aiY)>8){clearTimeout(aiT);aiT=null}},true);
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(aiT);aiT=null},true));
 document.addEventListener('click',e=>{if(aiOn){e.stopPropagation();e.preventDefault();aiOn=false}},true);
-document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ar'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ar,.spc,.pr,.act[data-sid]'))e.preventDefault()});
 $('#aiX').onclick=()=>$('#ainfo').close();$('#ainfo').addEventListener('click',e=>{if(e.target===$('#ainfo'))$('#ainfo').close()});
 /* itens */
 
@@ -1888,8 +2021,8 @@ function renderActs(M,P){
  const sk=n=>{const s=SK.find(x=>x[0]===n);return sg(M[s[1]]+(S.sk.includes(n)?P:0))};
  const sig=JSON.stringify([knSig,M,P,S.sk,S.desloc,num(S.nivel)>=6]);if(sig===acSig)return;acSig=sig;
  const rp=x=>x.replaceAll('{desloc}',String(num(S.desloc)).replace('.',',')).replaceAll('{furt}',sk('Furtividade')).replaceAll('{perc}',sk('Percepção')).replaceAll('{inv}',sk('Investigação')).replaceAll('{atl}',sk('Atletismo'));
- const it=(n,s,tx,tp,btn='')=>`<details class="act"><summary>${n}${s?`<small>${rp(s)}</small>`:''}</summary><div><p>${rp(tx)}</p>${tp?`<p class="lbl">${rp(tp)}</p>`:''}${btn}</div></details>`;
- const sp=pre=>SP.map((s,i)=>s.mt.startsWith(pre)?it(s.n,s.l+'º círculo',repTx(s.tx),repTx(s.tp),`<button type="button" data-cast="${i}">Lançar</button>`):'').join('');
+ const it=(n,s,tx,tp,btn='',sid='')=>`<details class="act"${sid?` data-sid="${sid}"`:''}><summary>${n}${s?`<small>${rp(s)}</small>`:''}</summary><div><p>${rp(tx)}</p>${tp?`<p class="lbl">${rp(tp)}</p>`:''}${btn}</div></details>`;
+ const sp=pre=>SP.map((s,i)=>s.mt.startsWith(pre)?it(s.n,s.l+'º círculo',repTx(s.tx),repTx(s.tp),`<button type="button" data-cast="${i}">Lançar</button>`,s.id):'').join('');
  const fin=Math.max(M.for,M.des);
  $('#acts').innerHTML=`<div><h3>Ações</h3><span class="lbl">Uma por turno.</span>${ACTS.map(a=>it(...a)).join('')}</div>
  <div><h3>Ações bônus</h3><span class="lbl">Uma por turno, só quando algo permite. Magias desta lista mudam conforme o que Nym conhece.</span>${sp('Ação bônus')}${it('Converter pontos e espaços','Fonte de Magia','Troque pontos de feitiçaria por espaços de magia, ou o contrário, nos botões de Pontos de feitiçaria.','Espaços criados somem no descanso longo.')}${num(S.nivel)>=6?it('Cão do Mau Agouro','3 pontos','Invoca o cão sombrio contra um alvo que você vê a até 36 m. A até 1,5 m dele, o alvo tem desvantagem nas resistências contra suas magias.','Invoque antes de uma magia forte, no mesmo turno.'):''}${it('Segunda adaga','d20 '+sg(P+fin),'Se usou a ação para atacar com uma adaga e tem outra na mão livre, ataque de novo: 1d4 perfurante, sem somar o modificador no dano.','')}</div>
@@ -1954,10 +2087,11 @@ $$('.stats .st').forEach((e,i)=>e.dataset.help=['ca','ini','desloc','cd','atk','
 $('.vit .ring').dataset.help='pv';$('.tmp').dataset.help='tmp';$$('.res .rc').slice(0,2).forEach((e,i)=>e.dataset.help=['esp','pts'][i]);$('#concBox').dataset.help='conc';
 $('#skills').addEventListener('click',e=>{const b=e.target.closest('[data-ski]');if(b&&!document.body.classList.contains('help'))helpOpen('sk-'+b.dataset.ski)});
 $$('[data-hm]').forEach(b=>b.onclick=()=>$('#helpB').click());
-const helpHit=e=>document.body.classList.contains('help')&&e.target.closest&&!e.target.closest('dialog,[data-hm]')&&e.target.closest('[data-help],.ar');
+const _sp=e=>e.target.closest('.spc');
+const helpHit=e=>document.body.classList.contains('help')&&e.target.closest&&!e.target.closest('dialog,[data-hm]')&&(e.target.closest('[data-help],.ar')||(!e.target.closest('button')&&_sp(e)));
 $('#helpB').onclick=()=>{const on=document.body.classList.toggle('help');$('#helpB').setAttribute('aria-pressed',on);$('#helpB').textContent=on?'Sair da ajuda':'Modo ajuda';$('#helpT').hidden=!on};
 document.addEventListener('mousedown',e=>{if(helpHit(e))e.preventDefault()},true);
-document.addEventListener('click',e=>{const h=helpHit(e);if(!h)return;e.preventDefault();e.stopPropagation();h.classList.contains('ar')?atkInfo(+h.dataset.ai):helpOpen(h.dataset.help)},true);
+document.addEventListener('click',e=>{const h=helpHit(e);if(!h)return;e.preventDefault();e.stopPropagation();h.classList.contains('ar')?atkInfo(+h.dataset.ai):h.classList.contains('spc')?spInfo(CAT.find(x=>x.id===h.dataset.sid)):helpOpen(h.dataset.help)},true);
 
 const C=2*Math.PI*52;
 function recompute(){
