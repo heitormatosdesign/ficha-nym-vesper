@@ -20,4 +20,6 @@ A ficha salva no navegador e, com a **sincronização** ligada, também num banc
 
 O link leva um código secreto: quem o tiver pode ver e mudar a ficha. Ele não fica neste repositório, e as regras do banco (`firestore.rules`) não permitem listar, criar nem apagar fichas.
 
+Ícones: [Phosphor](https://phosphoricons.com) (licença MIT).
+
 Feito com Claude.
