@@ -12,6 +12,7 @@ Ficha de personagem digital e interativa para **Nym Vesper**, feiticeiro da Magi
 - Consultar ações, ações bônus e reações do turno, marcar condições, exaustão e inspiração
 - Tocar em Modo ajuda para ver o que cada número significa
 - Calcular a CA pela defesa em uso e gastar moedas com troco automático
+- Girar e ampliar os mapas 3D de Edrath e Nhaldrath, com legenda interativa, e deixar marcadores de 10 cores com nome, símbolo e nota
 - Acompanhar missões e baixar a ficha em PDF, básica ou completa
 - Escrever personalidade, ideais, vínculos, defeitos, história, diário de sessões e pessoas e lugares
 
@@ -21,5 +22,7 @@ A ficha salva no navegador e, com a **sincronização** ligada, também num banc
 O link leva um código secreto: quem o tiver pode ver e mudar a ficha. Ele não fica neste repositório, e as regras do banco (`firestore.rules`) não permitem listar, criar nem apagar fichas.
 
 Ícones: [Phosphor](https://phosphoricons.com) (licença MIT).
+
+Mapas 3D: [three.js](https://threejs.org) (licença MIT); o código da cena está em `lib/mapa3d.src.js`.
 
 Feito com Claude.
